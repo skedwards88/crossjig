@@ -17,23 +17,16 @@ on:
   repository_dispatch:
     types: [update-word-lists]
 
-permissions:
-  contents: write # Required for bumping version (read-only required for deployment)
-  pages: write # Required for deployment
-  id-token: write # Required for deployment
-  actions: read # Required for deployment
-
 # Allow one concurrent deployment
 concurrency:
   group: "pages"
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # Required for bumping version
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -44,6 +37,12 @@ jobs:
           node-version: 26
           cache: "npm"
 
+      - name: Install requirements
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
       - name: Setup git config
         run: |
           git config --global user.name "skedwards88"
@@ -51,9 +50,6 @@ jobs:
 
       - name: Bump version
         run: npm version patch
-
-      - name: Install requirements
-        run: npm ci
 
       - name: Print packages
         run: npm list --depth=0
@@ -91,6 +87,18 @@ jobs:
           # To include dist/.well-known/assetlinks.json
           include-hidden-files: true
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
