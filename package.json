@@ -3,7 +3,7 @@
   "displayName": "Crossjig",
   "version": "3.0.75",
   "description": "",
-  "main": "index.js",
+  "main": "index.tsx",
   "scripts": {
     "test": "jest",
     "build": "webpack",
