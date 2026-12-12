@@ -1,10 +1,13 @@
 {
   "compilerOptions": {
     "jsx": "react-jsx",
-    "target": "es6",
+    "target": "es2023",
+    // letting lib be automatically set by target since TS isn't emitting, just type checking
     "module": "esnext",
-    "lib": ["es2021", "dom"],
+    "moduleResolution": "bundler",
     "types": ["jest", "node"],
+    "noEmit": true,
+    "isolatedModules": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
@@ -22,5 +25,6 @@
     // "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true
-  }
+  },
+  "include": ["./src/**/*"]
 }
