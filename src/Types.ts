@@ -1,10 +1,4 @@
-export type PieceWithoutLocation = {
-  letters: LetterOrEmpty[][];
-  id: number;
-  solutionTop: number; // the vertical location of the top of the piece in the "official" solved puzzle
-  solutionLeft: number; // the horizontal location of the left side of the piece in the "official" solved puzzle
-};
-export type PieceInPool = PieceWithoutLocation & {
+export type PoolLocation = {
   poolIndex: number; // The position of the piece in the pool. Undefined if the piece is on the board or being dragged.
   boardTop: undefined;
   boardLeft: undefined;
@@ -12,7 +6,7 @@ export type PieceInPool = PieceWithoutLocation & {
   dragGroupLeft: undefined;
 };
 
-export type PieceInBoard = PieceWithoutLocation & {
+export type BoardLocation = {
   poolIndex: undefined;
   boardTop: number; // The current vertical location of the top of the piece in the board. Undefined if the piece is in the pool or being dragged.
   boardLeft: number; // The current horizontal location of the left of the piece in the board. Undefined if the piece is in the pool or being dragged
@@ -20,13 +14,25 @@ export type PieceInBoard = PieceWithoutLocation & {
   dragGroupLeft: undefined;
 };
 
-export type PieceInDrag = PieceWithoutLocation & {
+export type DragLocation = {
   poolIndex: undefined;
   boardTop: undefined;
   boardLeft: undefined;
   dragGroupTop: number; // The vertical distance from the top of the piece to the top of the collection of pieces being dragged. Undefined if the piece is not being dragged.
   dragGroupLeft: number; // The horizontal distance from the left of the piece to the left of the collection of pieces being dragged. Undefined if the piece is not being dragged.
 };
+
+export type PieceWithoutLocation = {
+  letters: LetterOrEmpty[][];
+  id: number;
+  solutionTop: number; // the vertical location of the top of the piece in the "official" solved puzzle
+  solutionLeft: number; // the horizontal location of the left side of the piece in the "official" solved puzzle
+};
+export type PieceInPool = PieceWithoutLocation & PoolLocation;
+
+export type PieceInBoard = PieceWithoutLocation & BoardLocation;
+
+export type PieceInDrag = PieceWithoutLocation & DragLocation;
 
 export type PieceInGame = PieceInPool | PieceInBoard | PieceInDrag;
 
@@ -132,21 +138,15 @@ export type GameStateAdventure = BaseGameState & {
 export type GameState =
   GameStateRandom | GameStateDaily | GameStateCustom | GameStateAdventure;
 
+export type DayStats = {won: number; noHints: number};
+
 export type Stats = {
   lastDateWon?: string | undefined;
   streak: number;
   maxStreak: number;
   numHintlessInStreak: number;
   numHintsInStreak: number;
-  days: {
-    0: {won: number; noHints: number};
-    1: {won: number; noHints: number};
-    2: {won: number; noHints: number};
-    3: {won: number; noHints: number};
-    4: {won: number; noHints: number};
-    5: {won: number; noHints: number};
-    6: {won: number; noHints: number};
-  };
+  days: Record<DayNumber, DayStats>;
 };
 
 export type Letter =

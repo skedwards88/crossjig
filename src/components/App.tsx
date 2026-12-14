@@ -41,6 +41,12 @@ import {
 } from "@skedwards88/shared-components/src/logic/safeStorage";
 import {dailyReducer} from "../logic/dailyReducer";
 import {customCreationReducer} from "../logic/customCreationReducer";
+import {
+  isBoolean,
+  isNonNegativeNumber,
+  isYYYYMMDDString,
+  parseFromGuard,
+} from "@skedwards88/shared-components/src/logic/validators";
 
 const displayStates = [
   "game",
@@ -76,11 +82,14 @@ export default function App(): React.JSX.Element {
 
   // Determine when the player last visited the game
   // This is used to determine whether to show the rules instead of the game
-  const lastVisitedYYYYMMDD = getFromStorage<string>("crossjigLastVisited");
+  const lastVisitedYYYYMMDD = getFromStorage("crossjigLastVisited", (input) =>
+    parseFromGuard(input, isYYYYMMDDString),
+  );
   const hasVisitedEver = hasVisitedSince(lastVisitedYYYYMMDD, "20240429");
 
-  const savedHasSeenWhatsNew = getFromStorage<boolean>(
+  const savedHasSeenWhatsNew = getFromStorage(
     "crossjigHasSeenWhatsNew20240909",
+    (input) => parseFromGuard(input, isBoolean),
   );
 
   const [hasSeenWhatsNew, setHasSeenWhatsNew] = React.useState<boolean>(
@@ -97,14 +106,20 @@ export default function App(): React.JSX.Element {
   }, [lastVisited]);
 
   // Determine what view to show the user
-  const savedDisplay = getFromStorage<DisplayState>("crossjigDisplay");
+  const savedDisplay = getFromStorage("crossjigDisplay", (input) =>
+    parseFromGuard(input, (input): input is DisplayState =>
+      (displayStates as readonly unknown[]).includes(input),
+    ),
+  );
   const [display, setDisplay] = React.useState<DisplayState>(
     getInitialState(savedDisplay, hasVisitedEver, hasSeenWhatsNew, isCustom),
   );
 
   // Determine the opacity for the validity indicator
   const savedValidityOpacity =
-    getFromStorage<number>("crossjigValidityOpacity") ?? 0.15;
+    getFromStorage("crossjigValidityOpacity", (input) =>
+      parseFromGuard(input, isNonNegativeNumber),
+    ) ?? 0.15;
   const [validityOpacity, setValidityOpacity] =
     React.useState<number>(savedValidityOpacity);
 
@@ -509,19 +524,28 @@ export default function App(): React.JSX.Element {
     case "moreGames":
       return (
         <MoreGames
-          setDisplay={setDisplay}
+          closeAction={() => {
+            setDisplay("game");
+          }}
           games={["lexlet", "blobble", "wordfall", "gribbles", "logicGrid"]}
           googleLink={
             "https://play.google.com/store/apps/details?id=com.crossjig.twa&hl=en_US"
           }
           appleLink={"https://apps.apple.com/us/app/crossjig/id6749487838"}
+          userId={userId}
+          sessionId={sessionId}
         ></MoreGames>
       );
 
     case "installOverview":
       return (
         <InstallOverview
-          setDisplay={setDisplay}
+          closeAction={() => {
+            setDisplay("game");
+          }}
+          pwaInstallAction={() => {
+            setDisplay("pwaInstall");
+          }}
           installPromptEvent={installPromptEvent}
           showInstallButton={showInstallButton}
           handleInstall={handleInstall}
@@ -537,7 +561,9 @@ export default function App(): React.JSX.Element {
     case "pwaInstall":
       return (
         <PWAInstall
-          setDisplay={setDisplay}
+          closeAction={() => {
+            setDisplay("game");
+          }}
           googleAppLink={
             "https://play.google.com/store/apps/details?id=com.crossjig.twa&hl=en_US"
           }

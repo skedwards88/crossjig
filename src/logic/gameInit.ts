@@ -15,31 +15,12 @@ import type {
   Puzzle,
   Stats,
 } from "../Types";
-
-function validateSavedState(savedState: GameState): boolean {
-  if (typeof savedState !== "object" || savedState === null) {
-    return false;
-  }
-
-  const fieldsAreDefined =
-    Array.isArray(savedState.pieces) &&
-    savedState.pieces.length > 0 &&
-    savedState.gridSize != undefined &&
-    savedState.seed != undefined &&
-    savedState.numLetters != undefined &&
-    savedState.allPiecesAreUsed != undefined &&
-    savedState.gameIsSolved != undefined &&
-    savedState.gameIsSolvedReason != undefined &&
-    (!savedState.isDaily || savedState.stats != undefined) &&
-    (!savedState.isAdventure || savedState.currentLevel != undefined) &&
-    savedState.hintTally != undefined;
-
-  if (!fieldsAreDefined) {
-    return false;
-  }
-
-  return true;
-}
+import {
+  guardGameStateAdventure,
+  guardGameStateCustom,
+  guardGameStateDaily,
+  guardGameStateRandom,
+} from "./gameStateValidators";
 
 type BaseArgs = {
   seed: string;
@@ -97,14 +78,13 @@ function randomInit({
   seed?: string;
 }): GameStateRandom {
   const savedState = useSaved
-    ? getFromStorage<GameStateRandom>("crossjigState")
+    ? getFromStorage("crossjigState", guardGameStateRandom)
     : undefined;
 
   if (
     savedState &&
     // If a seed was given, it must match the saved seed in order to use saved state
     (!seed || savedState.seed === seed) &&
-    validateSavedState(savedState) &&
     !savedState.gameIsSolved
   ) {
     return {...savedState, isResumedFromSave: true};
@@ -135,14 +115,10 @@ function dailyInit({useSaved}: {useSaved: boolean}): GameStateDaily {
   const [seed, isCustom] = getDailySeed();
 
   const savedState = useSaved
-    ? getFromStorage<GameStateDaily>("dailyCrossjigState")
+    ? getFromStorage("dailyCrossjigState", guardGameStateDaily)
     : undefined;
 
-  if (
-    savedState?.seed &&
-    savedState.seed === seed &&
-    validateSavedState(savedState)
-  ) {
+  if (savedState?.seed === seed) {
     return {...savedState, isResumedFromSave: true};
   }
 
@@ -207,14 +183,13 @@ function customInit({
   let isCustom = true;
 
   const savedState = useSaved
-    ? getFromStorage<GameStateCustom | GameStateRandom>("crossjigState")
+    ? getFromStorage("crossjigState", guardGameStateCustom)
     : undefined;
 
   if (
     savedState &&
     // If a seed was given, it must match the saved seed in order to use saved state
     (!seed || savedState.seed === seed) &&
-    validateSavedState(savedState) &&
     !savedState.gameIsSolved
   ) {
     return {...savedState, isResumedFromSave: true};
@@ -268,16 +243,13 @@ function adventureInit({
   seed?: string;
 }): GameStateAdventure {
   if (useSaved) {
-    const savedState = getFromStorage<GameStateAdventure>(
+    const savedState = getFromStorage(
       "crossjigAdventureState",
+      guardGameStateAdventure,
     );
 
     // If we have valid saved state with the same seed (or any seed if not specified), use it
-    if (
-      savedState &&
-      validateSavedState(savedState) &&
-      (!seed || savedState.seed === seed)
-    ) {
+    if (savedState && (!seed || savedState.seed === seed)) {
       return {...savedState, isResumedFromSave: true};
     }
   }
