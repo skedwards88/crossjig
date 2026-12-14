@@ -1,5 +1,5 @@
 import {type CustomCreationReducerPayload} from "../logic/customCreationReducer";
-import type {DisplayState} from "../Types";
+import type {DisplayState} from "./App";
 
 export default function CustomShare({
   representativeString,

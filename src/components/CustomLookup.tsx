@@ -1,6 +1,7 @@
 import type {ReactNode} from "react";
 import {commonWords} from "@skedwards88/word_lists";
-import type {DisplayState, Letter} from "../Types";
+import type {Letter} from "../Types";
+import type {DisplayState} from "./App";
 import React from "react";
 
 const alphabet: Letter[] = [

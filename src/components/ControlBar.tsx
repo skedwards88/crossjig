@@ -1,8 +1,9 @@
 import Share from "@skedwards88/shared-components/src/components/Share";
 import {useMetadataContext} from "@skedwards88/shared-components/src/components/MetadataContextProvider";
-import type {DisplayState, GameState} from "../Types";
+import type {GameState} from "../Types";
 import type {GameReducerPayload} from "../logic/gameReducer";
 import type {DailyReducerPayload} from "../logic/dailyReducer";
+import type {DisplayState} from "./App";
 
 export default function ControlBar({
   dispatchGameState,

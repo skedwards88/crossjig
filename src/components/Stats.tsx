@@ -1,4 +1,5 @@
-import type {DayNumber, DisplayState, Stats as StatsType} from "../Types";
+import type {DayNumber, Stats as StatsType} from "../Types";
+import type {DisplayState} from "./App";
 
 function dayLetterFromNumber(
   number: DayNumber,

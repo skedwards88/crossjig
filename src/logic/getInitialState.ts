@@ -1,4 +1,4 @@
-import type {DisplayState} from "../Types";
+import type {DisplayState} from "../components/App";
 
 export function getInitialState(
   savedDisplay: DisplayState | undefined,

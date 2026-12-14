@@ -2,7 +2,7 @@ import packageJson from "../../package.json";
 import {isRunningStandalone} from "@skedwards88/shared-components/src/logic/isRunningStandalone";
 import Share from "@skedwards88/shared-components/src/components/Share";
 import {useMetadataContext} from "@skedwards88/shared-components/src/components/MetadataContextProvider";
-import type {DisplayState} from "../Types";
+import type {DisplayState} from "./App";
 
 export default function ExtendedMenu({
   setDisplay,

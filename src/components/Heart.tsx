@@ -1,4 +1,4 @@
-import type {DisplayState} from "../Types";
+import type {DisplayState} from "./App";
 
 export default function Heart({
   setDisplay,

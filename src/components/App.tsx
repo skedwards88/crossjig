@@ -39,9 +39,29 @@ import {
   getFromStorage,
   saveToStorage,
 } from "@skedwards88/shared-components/src/logic/safeStorage";
-import {type DisplayState} from "../Types";
 import {dailyReducer} from "../logic/dailyReducer";
 import {customCreationReducer} from "../logic/customCreationReducer";
+
+const displayStates = [
+  "game",
+  "rules",
+  "heart",
+  "settings",
+  "daily",
+  "dailyStats",
+  "custom",
+  "customError",
+  "customShare",
+  "customLookup",
+  "moreGames",
+  "installOverview",
+  "pwaInstall",
+  "extendedMenu",
+  "adventure",
+  "whatsNew",
+] as const;
+
+export type DisplayState = (typeof displayStates)[number];
 
 export default function App(): React.JSX.Element {
   const {userId, sessionId} = useMetadataContext();

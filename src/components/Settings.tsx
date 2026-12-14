@@ -1,5 +1,6 @@
 import type {GameReducerPayload} from "../logic/gameReducer";
-import type {CSSPropertiesWithVars, DisplayState, GameState} from "../Types";
+import type {CSSPropertiesWithVars, GameState} from "../Types";
+import type {DisplayState} from "./App";
 
 interface NewGameFormElements extends HTMLFormControlsCollection {
   numLetters: HTMLInputElement;

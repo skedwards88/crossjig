@@ -1,7 +1,8 @@
 import type {AdventureReducerPayload} from "../logic/adventure";
 import {type DailyReducerPayload} from "../logic/dailyReducer";
 import type {GameReducerPayload} from "../logic/gameReducer";
-import type {DisplayState, GameState} from "../Types";
+import type {GameState} from "../Types";
+import type {DisplayState} from "./App";
 import GameOver from "./GameOver";
 
 export default function Result({
