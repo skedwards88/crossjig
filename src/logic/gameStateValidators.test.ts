@@ -41,7 +41,7 @@ describe.each<{
     name: "guardGameStateRandom",
     guard: guardGameStateRandom,
     freshGame: freshRandomGame,
-    extraInvalidTests: [],
+    extraInvalidTests: [["isCustom", true]],
   },
   {
     name: "guardGameStateDaily",
@@ -53,7 +53,7 @@ describe.each<{
     name: "guardGameStateCustom",
     guard: guardGameStateCustom,
     freshGame: freshCustomGame,
-    extraInvalidTests: [],
+    extraInvalidTests: [["isCustom", false]],
   },
   {
     name: "guardGameStateAdventure",
@@ -63,6 +63,7 @@ describe.each<{
       ["currentLevel", -1],
       ["totalHints", 1.5],
       ["adventureComplete", "false"],
+      ["isCustom", true],
     ],
   },
 ])("$name", ({guard, freshGame, extraInvalidTests}) => {
@@ -120,7 +121,6 @@ describe.each<{
     ["dragState", null],
     ["dragState", {}],
     ["isCustomCreating", true],
-    ["isCustom", !freshGame.isCustom],
     ["isDaily", !freshGame.isDaily],
     ["isAdventure", !freshGame.isAdventure],
     ...extraInvalidTests,
