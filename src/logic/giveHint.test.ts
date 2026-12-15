@@ -236,7 +236,7 @@ describe("giveHint", () => {
       const originalPiece = state.pieces[index];
       const updatedPiece = result[index];
       // Pool pieces untouched
-      if (originalPiece.poolIndex != undefined) {
+      if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       } else {
         // board pieces moved to original solution
@@ -272,7 +272,7 @@ describe("giveHint", () => {
       const originalPiece = state.pieces[index];
       const updatedPiece = result[index];
       // Pool pieces untouched
-      if (originalPiece.poolIndex != undefined) {
+      if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       } else {
         // board pieces moved to original solution with offset top -1, left 2
@@ -312,7 +312,7 @@ describe("giveHint", () => {
       const originalPiece = state.pieces[index];
       const updatedPiece = result[index];
       // Pool pieces untouched
-      if (originalPiece.poolIndex != undefined) {
+      if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       } else {
         // board pieces moved to original solution with offset top 1, left -1
@@ -352,7 +352,7 @@ describe("giveHint", () => {
       const originalPiece = state.pieces[index];
       const updatedPiece = result[index];
       // Pool pieces untouched
-      if (originalPiece.poolIndex != undefined) {
+      if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       } else {
         // board pieces moved to original solution
@@ -392,7 +392,7 @@ describe("giveHint", () => {
       const originalPiece = state.pieces[index];
       const updatedPiece = result[index];
       // Pool pieces untouched
-      if (originalPiece.poolIndex != undefined) {
+      if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       } else {
         // board pieces moved to original solution
@@ -550,7 +550,7 @@ describe("giveHint", () => {
         expect(updatedPiece.poolIndex).toBe(2);
       }
       // other pool pieces untouched
-      else if (originalPiece.poolIndex != undefined) {
+      else if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       }
       // other board pieces moved to original solution
@@ -628,7 +628,7 @@ describe("giveHint", () => {
         expect(updatedPiece.poolIndex).toBe(2);
       }
       // other pool pieces untouched
-      else if (originalPiece.poolIndex != undefined) {
+      else if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       }
       // other board pieces moved to original solution
@@ -691,7 +691,7 @@ describe("giveHint", () => {
         expect(updatedPiece.poolIndex).toBe(2);
       }
       // other pool pieces untouched
-      else if (originalPiece.poolIndex != undefined) {
+      else if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       }
       // other board pieces moved to original solution with offset top -1, left 2
@@ -783,7 +783,7 @@ describe("giveHint", () => {
         expect(updatedPiece.poolIndex).toBe(2);
       }
       // other pool pieces untouched
-      else if (originalPiece.poolIndex != undefined) {
+      else if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       }
       // other board pieces moved to original solution with offset 0, 0
@@ -876,7 +876,7 @@ describe("giveHint", () => {
         expect(updatedPiece.poolIndex).toBe(undefined);
       }
       // other pool pieces untouched
-      else if (originalPiece.poolIndex != undefined) {
+      else if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       }
       // other board pieces moved to original solution with offset 0, 0
@@ -969,7 +969,7 @@ describe("giveHint", () => {
         expect(updatedPiece.poolIndex).toBe(undefined);
       }
       // other pool pieces untouched
-      else if (originalPiece.poolIndex != undefined) {
+      else if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       }
       // other board pieces moved to original solution with offset top -1, left 0
@@ -1044,7 +1044,7 @@ describe("giveHint", () => {
         expect(updatedPiece.boardTop).toBe(undefined);
         expect(updatedPiece.boardLeft).toBe(undefined);
         expect(updatedPiece.poolIndex).toBe(2);
-      } else if (originalPiece.poolIndex != undefined) {
+      } else if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       } else {
         expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
@@ -1116,7 +1116,7 @@ describe("giveHint", () => {
         expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
         expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
         expect(updatedPiece.poolIndex).toBe(undefined);
-      } else if (originalPiece.poolIndex != undefined) {
+      } else if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       } else {
         expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
@@ -1168,7 +1168,7 @@ describe("giveHint", () => {
       const originalPiece = state.pieces[index];
       const updatedPiece = result[index];
       //  pool pieces untouched
-      if (originalPiece.poolIndex != undefined) {
+      if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       }
       // other board pieces moved to original solution with offset top -1, left 2
@@ -1232,7 +1232,7 @@ describe("giveHint", () => {
       const originalPiece = state.pieces[index];
       const updatedPiece = result[index];
       //  other pool pieces untouched
-      if (originalPiece.poolIndex != undefined) {
+      if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       }
       // other board pieces moved to original solution
@@ -1282,7 +1282,7 @@ describe("giveHint", () => {
       const originalPiece = state.pieces[index];
       const updatedPiece = result[index];
       //  pool pieces untouched
-      if (originalPiece.poolIndex != undefined) {
+      if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       }
       // other board pieces moved to original solution
@@ -1350,7 +1350,7 @@ describe("giveHint", () => {
         expect(updatedPiece.poolIndex).toBe(2);
       }
       // other pool pieces untouched
-      else if (originalPiece.poolIndex != undefined) {
+      else if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       } else {
         // board pieces moved to original solution with offset 1, -1
@@ -1436,7 +1436,7 @@ describe("giveHint", () => {
         expect(updatedPiece.poolIndex).toBe(2);
       }
       // other pool pieces untouched
-      else if (originalPiece.poolIndex != undefined) {
+      else if (originalPiece.poolIndex != null) {
         expect(updatedPiece).toMatchObject(originalPiece);
       } else {
         // board pieces moved to original solution with offset 0, 0

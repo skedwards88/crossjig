@@ -78,7 +78,7 @@ export function getConnectedPieceIDs({
               neighboringIDs.forEach((neighboringID) => {
                 if (
                   !touchingIDs.has(neighboringID) &&
-                  neighboringID != idToCheck
+                  neighboringID !== idToCheck
                 ) {
                   touchingIDs.add(neighboringID);
                   idsToCheck.push(neighboringID);

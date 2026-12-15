@@ -7,7 +7,7 @@ import type {LetterOrEmpty} from "../Types";
 // while still keeping the grid square
 // and not making the grid smaller than 8x8
 export function resizeGrid(grid: LetterOrEmpty[][]): LetterOrEmpty[][] {
-  if (grid.some((row) => row.length != grid.length)) {
+  if (grid.some((row) => row.length !== grid.length)) {
     throw new Error("Input grid is not square");
   }
 

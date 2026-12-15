@@ -34,7 +34,7 @@ export default function Pool<T extends PieceInGame | PieceInCustom>({
 }): React.JSX.Element {
   const poolPieces = pieces.filter(
     (piece): piece is T & (PieceInPool | PieceInCustomPool) =>
-      piece.poolIndex != undefined,
+      piece.poolIndex != null,
   );
   poolPieces.sort((a, b) => a.poolIndex - b.poolIndex);
 
@@ -54,7 +54,7 @@ export default function Pool<T extends PieceInGame | PieceInCustom>({
   if (dragDestination?.where === "pool") {
     const draggedPieces = pieces.filter(
       (piece): piece is T & (PieceInDrag | PieceInCustomDrag) =>
-        piece.dragGroupTop != undefined,
+        piece.dragGroupTop != null,
     );
     pieceElements.splice(
       dragDestination.index,

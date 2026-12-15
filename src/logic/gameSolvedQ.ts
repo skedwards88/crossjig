@@ -48,7 +48,7 @@ export function gameSolvedQ(
   reason: string;
 } {
   const allPiecesAreUsed = pieces.every(
-    (piece) => piece.boardTop != undefined && piece.boardLeft != undefined,
+    (piece) => piece.boardTop != null && piece.boardLeft != null,
   );
 
   if (!allPiecesAreUsed) {

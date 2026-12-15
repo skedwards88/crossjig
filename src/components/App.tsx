@@ -372,7 +372,7 @@ export default function App(): React.JSX.Element {
 
     case "daily":
       // force reinitialize the daily state if the day has changed
-      if (dailyGameState.seed != getDailySeed()[0]) {
+      if (dailyGameState.seed !== getDailySeed()[0]) {
         dailyDispatchGameState({
           action: "newGame",
         });

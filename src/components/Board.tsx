@@ -46,7 +46,7 @@ export default function Board<T extends PieceInGame | PieceInCustom>({
 }): React.JSX.Element {
   const boardPieces = pieces.filter(
     (piece): piece is T & (PieceInBoard | PieceInCustomBoard) =>
-      piece.boardTop != undefined && piece.boardLeft != undefined,
+      piece.boardTop != null && piece.boardLeft != null,
   );
 
   const overlapGrid = customCreation

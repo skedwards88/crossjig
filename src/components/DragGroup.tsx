@@ -79,7 +79,7 @@ export default function DragGroup<T extends PieceInGame | PieceInCustom>({
     // don't start a multi-select.
     if (
       boardIsShifting ||
-      dragState.destination.where != "board" ||
+      dragState.destination.where !== "board" ||
       dragState.dragHasMoved
     ) {
       return undefined;
@@ -140,7 +140,7 @@ export default function DragGroup<T extends PieceInGame | PieceInCustom>({
   ): void => {
     // On iOS Safari, apparently the coordinates are (0, 0) when the pointer is lost,
     // not the pointer-up location.
-    if (event.clientX != 0 || event.clientY != 0) {
+    if (event.clientX !== 0 || event.clientY !== 0) {
       onPointerMove(event);
     }
     dispatchGameState({action: "dragEnd"});

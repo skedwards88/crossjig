@@ -27,7 +27,7 @@ function getHorizontalValidityGrid({
     let word = "";
     let indexes = [];
     for (const [columnIndex, letter] of row.entries()) {
-      if (letter != "") {
+      if (letter !== "") {
         word += letter;
         indexes.push(columnIndex);
       } else {

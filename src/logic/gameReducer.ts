@@ -28,7 +28,7 @@ function getCompletionData(currentState: GameState): {
   );
 
   return {
-    allPiecesAreUsed: gameIsSolvedReason != "All pieces must be used",
+    allPiecesAreUsed: gameIsSolvedReason !== "All pieces must be used",
     gameIsSolved,
     gameIsSolvedReason,
   };

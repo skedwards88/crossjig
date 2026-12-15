@@ -163,7 +163,7 @@ export function giveHint(currentState: GameState): PieceInGame[] {
       dragGroupLeft: undefined,
     };
 
-    if (boardLeft != newLeft || boardTop != newTop) {
+    if (boardLeft !== newLeft || boardTop !== newTop) {
       numRealigned++;
     }
 
@@ -203,8 +203,8 @@ export function giveHint(currentState: GameState): PieceInGame[] {
     // Find the duplicates within the duplicate group that are on the board
     const boardPieceIndexes = duplicateGroup.filter(
       (pieceIndex) =>
-        pieces[pieceIndex].boardTop != undefined &&
-        pieces[pieceIndex].boardLeft != undefined,
+        pieces[pieceIndex].boardTop != null &&
+        pieces[pieceIndex].boardLeft != null,
     );
 
     // if none of the pieces in the duplicate group are on the board, continue
@@ -225,7 +225,7 @@ export function giveHint(currentState: GameState): PieceInGame[] {
     // This is the pool indexes of the pieces in the pool (not the piece indexes of those pieces)
     const poolIndexes = duplicateGroup
       .map((pieceIndex) => realignedPieces[pieceIndex].poolIndex)
-      .filter((i) => i != undefined);
+      .filter((i) => i != null);
 
     boardPieceIndexes.forEach((boardPieceIndex) => {
       const {boardLeft, boardTop} = pieces[boardPieceIndex] as PieceInBoard;
@@ -245,10 +245,10 @@ export function giveHint(currentState: GameState): PieceInGame[] {
                   index,
                 ): realignment is {topDiff: number; leftDiff: number} =>
                   // TS needs this extra hint because it can't handle multiple && in filter
-                  realignment != undefined &&
+                  realignment != null &&
                   connectedPieceIds.includes(pieces[index].id),
               )
-            : realignments.filter((realignment) => realignment != undefined),
+            : realignments.filter((realignment) => realignment != null),
         );
 
       // Sort so that the one whose realignment is closest to the net commonestRealignment is first

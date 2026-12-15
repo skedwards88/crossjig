@@ -7,7 +7,7 @@ function getHorizontalWordsFromGrid(grid: LetterOrEmpty[][]): string[] {
   for (const row of grid) {
     let word = "";
     for (const letter of row) {
-      if (letter != "") {
+      if (letter !== "") {
         word += letter;
       } else {
         if (word.length > 1) {
