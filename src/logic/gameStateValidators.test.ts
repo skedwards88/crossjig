@@ -75,7 +75,6 @@ describe.each<{
     expect(guard(jsonified)).toStrictEqual(jsonified);
   });
 
-
   test.each([null, undefined, 1, "test", true, [], (): void => {}, {}])(
     "non-object or empty object is invalid: %p",
     (input) => {

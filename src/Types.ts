@@ -115,7 +115,7 @@ export type GameStateRandom = BaseGameState & {
 
 export type GameStateDaily = BaseGameState & {
   stats: Stats;
-  isCustom: false;
+  isCustom: boolean; // true when it is a custom daily puzzle
   isDaily: true;
   isAdventure: false;
 };

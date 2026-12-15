@@ -53,7 +53,7 @@ const gameStateCustomValidators: Validators<GameStateCustom> = {
 
 const gameStateDailyValidators: Validators<GameStateDaily> = {
   ...baseGameStateValidators,
-  isCustom: (input) => input === false,
+  isCustom: isBoolean,
   isDaily: (input) => input === true,
   isAdventure: (input) => input === false,
   stats: isStats,

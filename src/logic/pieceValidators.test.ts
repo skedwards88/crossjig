@@ -158,7 +158,6 @@ describe("isPieceInCustom", () => {
     [["QU"]],
     [["Qu"]],
     [["1"]],
-    [[""]],
     // valid for the game but not for custom:
     [
       ["A", "B"],
@@ -176,7 +175,7 @@ describe("isPieceInCustom", () => {
     ],
   ];
 
-  const validCustomLetters = [[["A"]]];
+  const validCustomLetters = [[["A"]], [[""]]];
 
   test.each([null, undefined, 1, "test", true, [], (): void => {}])(
     "non-object input is invalid: %p",

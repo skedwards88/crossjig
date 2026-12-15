@@ -17,7 +17,6 @@ describe("guardCustomCreationState", () => {
     expect(guardCustomCreationState(jsonified)).toStrictEqual(jsonified);
   });
 
-
   test.each([null, undefined, 1, "test", true, [], (): void => {}, {}])(
     "non-object or empty input is invalid: %p",
     (input) => {
@@ -25,12 +24,16 @@ describe("guardCustomCreationState", () => {
     },
   );
 
-  test.each(Object.keys(freshCustomCreation))("missing non-optional key is invalid: %s", (key) => {
-    const clone: Record<string, unknown> = structuredClone(freshCustomCreation);
+  test.each(Object.keys(freshCustomCreation))(
+    "missing non-optional key is invalid: %s",
+    (key) => {
+      const clone: Record<string, unknown> =
+        structuredClone(freshCustomCreation);
 
-    delete clone[key];
-    expect(guardCustomCreationState(clone)).toStrictEqual(undefined);
-  });
+      delete clone[key];
+      expect(guardCustomCreationState(clone)).toStrictEqual(undefined);
+    },
+  );
 
   test("extra key IS valid", () => {
     const withExtra = {...freshCustomCreation, extra: 1};

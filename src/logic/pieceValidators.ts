@@ -26,15 +26,21 @@ function isLetterOrEmpty(input: unknown): input is LetterOrEmpty {
   return input === "" || isLetter(input);
 }
 
-function isPieceLetters(input: unknown, maxPieceSize: number = 3): input is LetterOrEmpty[][] {
+function isPieceLetters(
+  input: unknown,
+  maxPieceSize: number = 3,
+  allowSoloEmpty: boolean = false,
+): input is LetterOrEmpty[][] {
   // must be 1-maxPieceSize rows of 1-maxPieceSize columns of letter or ""
-  // al rows must be same length, all columns must be same length
-  // [[""]] not allowed
+  // all rows must be same length, all columns must be same length
+  // [[""]] not allowed unless allowSoloEmpty is true (custom builder adds this placeholder piece during drag)
   return (
     isArrayOfArrayOf(input, isLetterOrEmpty, false) &&
     input.length <= maxPieceSize &&
-    input.every((row) => row.length <= maxPieceSize && row.length === input[0].length) &&
-    input.some((row) => row.some((cell) => cell !== ""))
+    input.every(
+      (row) => row.length <= maxPieceSize && row.length === input[0].length,
+    ) &&
+    (allowSoloEmpty || input.some((row) => row.some((cell) => cell !== "")))
   );
 }
 
@@ -46,7 +52,7 @@ const basePieceValidators: Validators<PieceWithoutLocation> = {
 };
 
 const baseCustomPieceValidators: Validators<PieceInCustomWithoutLocation> = {
-  letters: input => isPieceLetters(input, 1),
+  letters: (input) => isPieceLetters(input, 1, true),
   id: isNonNegativeInteger,
 };
 

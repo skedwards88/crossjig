@@ -52,7 +52,6 @@ describe("isStats", () => {
     expect(isStats(JSON.parse(JSON.stringify(validStats)))).toBe(true);
   });
 
-   
   test.each([null, undefined, 1, "test", true, [], (): void => {}])(
     "non-object input is invalid: %p",
     (input) => {
@@ -60,14 +59,13 @@ describe("isStats", () => {
     },
   );
 
-   
   test.each(
     Object.keys(validStats).filter(
       (key) => key !== "lastDateWon",
     ) as (keyof Stats)[],
   )("missing non-optional key is invalid: %s", (key) => {
     const clone = structuredClone(validStats);
-     
+
     delete clone[key];
     expect(isStats(clone)).toBe(false);
   });

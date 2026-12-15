@@ -2,8 +2,8 @@ import type {Validators} from "@skedwards88/shared-components/src/logic/validato
 import {
   isArrayOf,
   isBoolean,
+  isFiniteNumber,
   isNonNegativeInteger,
-  isNonNegativeNumber,
   validateObject,
 } from "@skedwards88/shared-components/src/logic/validators";
 import type {
@@ -15,8 +15,8 @@ import type {
 } from "../Types";
 
 const positionValidators: Validators<Position> = {
-  x: isNonNegativeNumber,
-  y: isNonNegativeNumber,
+  x: isFiniteNumber,
+  y: isFiniteNumber,
 };
 
 function isPosition(input: unknown): input is Position {
