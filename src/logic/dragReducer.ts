@@ -10,10 +10,10 @@ import type {
   DragState,
   LetterOrEmpty,
 } from "../Types";
-import {
-  type PieceInCustom,
-  type PieceInCustomDrag,
-  type CustomCreationState,
+import type {
+  PieceInCustom,
+  PieceInCustomDrag,
+  CustomCreationState,
 } from "./customCreationInit";
 import {updateCompletionState} from "./gameReducer";
 
@@ -107,8 +107,8 @@ function updateStateForDragStart<S extends GameState | CustomCreationState>({
 
   const newPieces = currentState.isCustomCreating
     ? updatePiecesForDragInCustomCreating({
-        piecesBeingDragged: piecesBeingDragged,
-        piecesNotBeingDragged: piecesNotBeingDragged,
+        piecesBeingDragged,
+        piecesNotBeingDragged,
         isDraggingFromPool: dragGroupBoardTop === undefined,
         dragGroupBoardTop,
         dragGroupBoardLeft,
@@ -573,9 +573,8 @@ export function dragReducer<S extends GameState | CustomCreationState>(
     // Drop all dragged pieces to `destination` and clear `dragState`.
     if (currentState.isCustomCreating) {
       return updateStateForDragEndInCustomCreating(currentState) as S;
-    } else {
-      return updateStateForDragEndNotInCustomCreating(currentState) as S;
     }
+    return updateStateForDragEndNotInCustomCreating(currentState) as S;
   } else if (payload.action === "shiftStart") {
     // Fired on pointerdown in an empty square on the board.
     //
@@ -589,10 +588,9 @@ export function dragReducer<S extends GameState | CustomCreationState>(
       pointerStartPosition,
       boardIsShifting: true,
     });
-  } else {
-    console.log(
-      `unknown action: ${(payload as unknown as {action: string}).action}`,
-    );
-    return currentState;
   }
+  console.log(
+    `unknown action: ${(payload as unknown as {action: string}).action}`,
+  );
+  return currentState;
 }

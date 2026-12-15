@@ -31,14 +31,16 @@ export default function ControlBar({
             numLetters: gameState.numLetters,
           });
         }}
-      ></button>
+      />
 
       <button
         id="hintIcon"
         className="controlButton"
         disabled={gameState.gameIsSolved}
-        onClick={() => dispatchGameState({action: "getHint"})}
-      ></button>
+        onClick={() => {
+          dispatchGameState({action: "getHint"});
+        }}
+      />
 
       {dailyIsSolved ? (
         <button
@@ -48,26 +50,32 @@ export default function ControlBar({
             dailyDispatchGameState({action: "clearStreakIfNeeded"});
             setDisplay("daily");
           }}
-        ></button>
+        />
       ) : (
         <button
           id="calendarIcon"
           className="controlButton"
-          onClick={() => setDisplay("daily")}
-        ></button>
+          onClick={() => {
+            setDisplay("daily");
+          }}
+        />
       )}
 
       <button
         id="settingsIcon"
         className="controlButton"
-        onClick={() => setDisplay("settings")}
-      ></button>
+        onClick={() => {
+          setDisplay("settings");
+        }}
+      />
 
       <button
         id="heartIcon"
         className="controlButton"
-        onClick={() => setDisplay("moreGames")}
-      ></button>
+        onClick={() => {
+          setDisplay("moreGames");
+        }}
+      />
 
       <Share
         id="shareIcon"
@@ -78,13 +86,15 @@ export default function ControlBar({
         origin="control bar"
         userId={userId}
         sessionId={sessionId}
-      ></Share>
+      />
 
       <button
         id="menuIcon"
         className="controlButton"
-        onClick={() => setDisplay("extendedMenu")}
-      ></button>
+        onClick={() => {
+          setDisplay("extendedMenu");
+        }}
+      />
     </div>
   );
 }

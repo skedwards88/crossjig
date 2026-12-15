@@ -17,5 +17,6 @@ export function parseUrlQuery():
   } else if (query) {
     const [seed, numLetters] = query.split("_");
     return {isCustom: false, seed, numLetters: parseInt(numLetters)};
-  } else return {isCustom: undefined, seed: undefined, numLetters: undefined};
+  }
+  return {isCustom: undefined, seed: undefined, numLetters: undefined};
 }

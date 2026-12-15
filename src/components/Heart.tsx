@@ -19,7 +19,7 @@ export default function Heart({
           </a>{" "}
           on GitHub or email TwistedTrailGames@gmail.com.
         </p>
-        <hr></hr>
+        <hr />
         <p>
           Thanks to the word frequency data sources attributed in{" "}
           <a href="https://github.com/skedwards88/word_lists">
@@ -27,13 +27,18 @@ export default function Heart({
           </a>
           .
         </p>
-        <hr></hr>
+        <hr />
         <p>
           <a href="./privacy.html">Privacy policy</a>
         </p>
         <small>tl;dr: We only collect anonymous data about usage.</small>
       </div>
-      <button className="close" onClick={() => setDisplay("game")}>
+      <button
+        className="close"
+        onClick={() => {
+          setDisplay("game");
+        }}
+      >
         Close
       </button>
     </div>

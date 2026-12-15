@@ -1,7 +1,7 @@
-import {type AdventureReducerPayload} from "../logic/adventure";
+import type {AdventureReducerPayload} from "../logic/adventure";
 import type {PieceInCustom} from "../logic/customCreationInit";
-import {type CustomCreationReducerPayload} from "../logic/customCreationReducer";
-import {type DailyReducerPayload} from "../logic/dailyReducer";
+import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
+import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {GameReducerPayload} from "../logic/gameReducer";
 import type {
   Letter as LetterType,
@@ -153,23 +153,25 @@ export default function Piece<T extends PieceInGame | PieceInCustom>({
             pieceRowIndex={rowIndex}
             pieceColIndex={colIndex}
             overlapping={
-              isOnBoard &&
-              overlapGrid &&
-              overlapGrid[(piece as PieceInBoard).boardTop + rowIndex][
-                (piece as PieceInBoard).boardLeft + colIndex
-              ] > 1
+              isOnBoard && overlapGrid
+                ? overlapGrid[(piece as PieceInBoard).boardTop + rowIndex][
+                    (piece as PieceInBoard).boardLeft + colIndex
+                  ] > 1
+                : null
             }
             isHorizontallyValid={
-              isOnBoard &&
-              horizontalValidityGrid?.[
-                (piece as PieceInBoard).boardTop + rowIndex
-              ]?.[(piece as PieceInBoard).boardLeft + colIndex]
+              isOnBoard
+                ? horizontalValidityGrid?.[
+                    (piece as PieceInBoard).boardTop + rowIndex
+                  ]?.[(piece as PieceInBoard).boardLeft + colIndex]
+                : null
             }
             isVerticallyValid={
-              isOnBoard &&
-              verticalValidityGrid?.[
-                (piece as PieceInBoard).boardTop + rowIndex
-              ]?.[(piece as PieceInBoard).boardLeft + colIndex]
+              isOnBoard
+                ? verticalValidityGrid?.[
+                    (piece as PieceInBoard).boardTop + rowIndex
+                  ]?.[(piece as PieceInBoard).boardLeft + colIndex]
+                : null
             }
             gameIsSolved={gameIsSolved}
             dispatchGameState={dispatchGameState}

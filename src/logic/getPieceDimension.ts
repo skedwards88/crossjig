@@ -45,11 +45,11 @@ export function getPieceDimension(
   const numCols = maxLeft - minLeft + 1;
 
   return {
-    numCols: numCols,
-    numRows: numRows,
-    maxTop: maxTop,
-    minTop: minTop,
-    maxLeft: maxLeft,
-    minLeft: minLeft,
+    numCols,
+    numRows,
+    maxTop,
+    minTop,
+    maxLeft,
+    minLeft,
   };
 }

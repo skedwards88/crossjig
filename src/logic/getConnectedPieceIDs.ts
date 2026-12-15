@@ -1,5 +1,5 @@
 import type {PieceInGame} from "../Types";
-import {type PieceInCustom} from "./customCreationInit";
+import type {PieceInCustom} from "./customCreationInit";
 
 function getPieceIDGrid(
   pieces: PieceInCustom[] | PieceInGame[],

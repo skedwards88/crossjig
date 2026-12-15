@@ -1,4 +1,4 @@
-import {type CustomCreationState} from "./customCreationInit";
+import type {CustomCreationState} from "./customCreationInit";
 import {dragReducer, type DragReducerPayload} from "./dragReducer";
 
 export type CustomCreationReducerPayload =
@@ -20,7 +20,6 @@ export function customCreationReducer(
       ...currentState,
       representativeString: payload.representativeString,
     };
-  } else {
-    return dragReducer(currentState, payload);
   }
+  return dragReducer(currentState, payload);
 }

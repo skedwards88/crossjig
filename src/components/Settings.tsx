@@ -2,14 +2,14 @@ import type {GameReducerPayload} from "../logic/gameReducer";
 import type {CSSPropertiesWithVars, GameState} from "../Types";
 import type {DisplayState} from "./App";
 
-interface NewGameFormElements extends HTMLFormControlsCollection {
+type NewGameFormElements = {
   numLetters: HTMLInputElement;
   validityOpacity: HTMLInputElement;
-}
+} & HTMLFormControlsCollection;
 
-interface NewGameFormElement extends HTMLFormElement {
+type NewGameFormElement = {
   readonly elements: NewGameFormElements;
-}
+} & HTMLFormElement;
 
 export default function Settings({
   setDisplay,
@@ -70,7 +70,10 @@ export default function Settings({
         <div className="setting">
           <div className="setting-description">
             <label htmlFor="validityOpacity">Validity indication</label>
-            <div className="setting-info">{`Valid words are indicated with a strikethrough. This controls the brightness of the strikethrough.`}</div>
+            <div className="setting-info">
+              Valid words are indicated with a strikethrough. This controls the
+              brightness of the strikethrough.
+            </div>
             <div
               id="validity-example"
               style={
@@ -114,7 +117,9 @@ export default function Settings({
         <button
           type="button"
           aria-label="cancel"
-          onClick={() => setDisplay("game")}
+          onClick={() => {
+            setDisplay("game");
+          }}
         >
           Return
         </button>

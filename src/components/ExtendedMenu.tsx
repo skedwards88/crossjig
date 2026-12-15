@@ -14,23 +14,39 @@ export default function ExtendedMenu({
   return (
     <div className="App" id="extendedMenu">
       <h1>Crossjig</h1>
-      <button onClick={() => setDisplay("rules")}>
-        <div id="rulesIcon" className="extendedMenuIcon"></div>
+      <button
+        onClick={() => {
+          setDisplay("rules");
+        }}
+      >
+        <div id="rulesIcon" className="extendedMenuIcon" />
         <span>How to play</span>
       </button>
 
-      <button onClick={() => setDisplay("custom")}>
-        <div id="customIcon" className="extendedMenuIcon"></div>
+      <button
+        onClick={() => {
+          setDisplay("custom");
+        }}
+      >
+        <div id="customIcon" className="extendedMenuIcon" />
         <span>Create a custom crossjig</span>
       </button>
 
-      <button onClick={() => setDisplay("adventure")}>
-        <div id="adventureIcon" className="extendedMenuIcon"></div>
+      <button
+        onClick={() => {
+          setDisplay("adventure");
+        }}
+      >
+        <div id="adventureIcon" className="extendedMenuIcon" />
         <span>Adventure mode</span>
       </button>
 
-      <button onClick={() => setDisplay("settings")}>
-        <div id="settingsIcon" className="extendedMenuIcon"></div>
+      <button
+        onClick={() => {
+          setDisplay("settings");
+        }}
+      >
+        <div id="settingsIcon" className="extendedMenuIcon" />
         <span>Settings</span>
       </button>
 
@@ -41,35 +57,51 @@ export default function ExtendedMenu({
         origin="extended menu"
         content={
           <>
-            <div id="shareIcon" className="extendedMenuIcon"></div>
+            <div id="shareIcon" className="extendedMenuIcon" />
             <span>Share</span>
           </>
         }
         userId={userId}
         sessionId={sessionId}
-      ></Share>
+      />
 
       {!isRunningStandalone() ? (
-        <button onClick={() => setDisplay("installOverview")}>
-          <div id="installIcon" className="extendedMenuIcon"></div>
-          <span>{"Install (offline play)"}</span>
+        <button
+          onClick={() => {
+            setDisplay("installOverview");
+          }}
+        >
+          <div id="installIcon" className="extendedMenuIcon" />
+          <span>Install (offline play)</span>
         </button>
       ) : (
         <></>
       )}
 
-      <button onClick={() => setDisplay("moreGames")}>
-        <div id="heartIcon" className="extendedMenuIcon"></div>
+      <button
+        onClick={() => {
+          setDisplay("moreGames");
+        }}
+      >
+        <div id="heartIcon" className="extendedMenuIcon" />
         <span>More games like this</span>
       </button>
 
-      <button onClick={() => setDisplay("heart")}>
-        <div id="infoIcon" className="extendedMenuIcon"></div>
+      <button
+        onClick={() => {
+          setDisplay("heart");
+        }}
+      >
+        <div id="infoIcon" className="extendedMenuIcon" />
         <span>Info and feedback</span>
       </button>
 
-      <button onClick={() => setDisplay("game")}>
-        <div id="backIcon" className="extendedMenuIcon"></div>
+      <button
+        onClick={() => {
+          setDisplay("game");
+        }}
+      >
+        <div id="backIcon" className="extendedMenuIcon" />
         <span>Return to game</span>
       </button>
       <small id="version">version {packageJson.version}</small>

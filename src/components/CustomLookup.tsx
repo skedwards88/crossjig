@@ -46,12 +46,10 @@ function getMatches(lookupString: string): ReactNode {
   if (!matches.length) {
     if (lookupString.length < 3) {
       return `No matches found.\n\nTry clicking "Any letter" to add a wildcard.`;
-    } else {
-      return `No matches found.\n\nTry a different sequence of letters and wildcards.`;
     }
-  } else {
-    return matches.map((match, index) => <div key={index}>{match}</div>);
+    return `No matches found.\n\nTry a different sequence of letters and wildcards.`;
   }
+  return matches.map((match, index) => <div key={index}>{match}</div>);
 }
 
 export default function CustomLookup({
@@ -65,7 +63,9 @@ export default function CustomLookup({
     <button
       key={letter}
       id="lookupLetter"
-      onClick={() => setLookupString(lookupString + letter)}
+      onClick={() => {
+        setLookupString(lookupString + letter);
+      }}
     >
       {letter}
     </button>
@@ -76,17 +76,27 @@ export default function CustomLookup({
       <div id="lookupResult">{getMatches(lookupString)}</div>
       <div id="lookupString">{lookupString}</div>
       <div id="customLookupControls">
-        <button onClick={() => setLookupString(lookupString + "*")}>
+        <button
+          onClick={() => {
+            setLookupString(`${lookupString}*`);
+          }}
+        >
           Any letter
         </button>
         <button
-          onClick={() =>
-            setLookupString(lookupString.slice(0, lookupString.length - 1))
-          }
+          onClick={() => {
+            setLookupString(lookupString.slice(0, lookupString.length - 1));
+          }}
         >
           Backspace
         </button>
-        <button onClick={() => setDisplay("custom")}>Exit</button>
+        <button
+          onClick={() => {
+            setDisplay("custom");
+          }}
+        >
+          Exit
+        </button>
       </div>
       <div id="lookupLetters">{letterElements}</div>
     </div>

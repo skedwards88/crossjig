@@ -17,7 +17,7 @@ export default function getPatternsForRow(
     startPosition++
   ) {
     // If the previous element was a letter, skip
-    if (row[startPosition - 1]?.match("^[A-Za-z]$")) {
+    if (/^[A-Za-z]$/.exec(row[startPosition - 1])) {
       continue;
     }
     let pattern = "";
@@ -32,7 +32,7 @@ export default function getPatternsForRow(
         // If there isn't a letter at this position
         // and there is a letter above or below this position,
         // stop building the pattern
-        !row[currentPosition].match("^[A-Za-z]$") &&
+        !/^[A-Za-z]$/.exec(row[currentPosition]) &&
         (grid?.[rowIndex - 1]?.[currentPosition] ||
           grid?.[rowIndex + 1]?.[currentPosition])
       ) {
@@ -41,7 +41,7 @@ export default function getPatternsForRow(
 
       // Add the element to the pattern
       // (the current letter if there is one, otherwise any letter)
-      const element = row[currentPosition].match("^[A-Za-z]$")
+      const element = /^[A-Za-z]$/.exec(row[currentPosition])
         ? row[currentPosition]
         : "[A-Za-z]";
       pattern += element;
@@ -62,7 +62,7 @@ export default function getPatternsForRow(
         // less than minLength
         currentPosition - startPosition + 1 < minLength ||
         // the next element is a letter
-        row[currentPosition + 1]?.match("^[A-Za-z]$")
+        /^[A-Za-z]$/.exec(row[currentPosition + 1])
       )) {
         patterns.push([pattern, startPosition]);
       }

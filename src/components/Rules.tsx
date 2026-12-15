@@ -19,7 +19,7 @@ export default function Rules({
         muted
         playsInline
         id="rulesDemo"
-      ></video>
+      />
 
       <div id="rulesText">
         <p>
@@ -37,26 +37,28 @@ export default function Rules({
             setDisplay("game");
             setHasSeenWhatsNew(true);
           }}
-          onClickInstall={() => setDisplay("installOverview")}
-        ></PlayButtons>
-        <hr></hr>
+          onClickInstall={() => {
+            setDisplay("installOverview");
+          }}
+        />
+        <hr />
         <p>
-          Click <span id="hintIcon" className="rulesIcon"></span> for a hint. A
-          hint moves all pieces that are on the board to their correct location.
-          If all pieces are already correct, a new piece is added to the board.
+          Click <span id="hintIcon" className="rulesIcon" /> for a hint. A hint
+          moves all pieces that are on the board to their correct location. If
+          all pieces are already correct, a new piece is added to the board.
         </p>
         <p>
-          Click <span id="settingsIcon" className="rulesIcon"></span> to change
-          the number of pieces in the puzzle or the validity indication.
+          Click <span id="settingsIcon" className="rulesIcon" /> to change the
+          number of pieces in the puzzle or the validity indication.
         </p>
         <p>
-          Click <span id="calendarIconSolved" className="rulesIcon"></span> to
-          play the daily challenge. The daily challenge is easiest on Monday and
-          gets harder over the week.
+          Click <span id="calendarIconSolved" className="rulesIcon" /> to play
+          the daily challenge. The daily challenge is easiest on Monday and gets
+          harder over the week.
         </p>
         <p>
-          Click <span id="customIcon" className="rulesIcon"></span> to build
-          your own crossjig to share with friends.
+          Click <span id="customIcon" className="rulesIcon" /> to build your own
+          crossjig to share with friends.
         </p>
       </div>
       <PlayButtons
@@ -64,8 +66,10 @@ export default function Rules({
           setDisplay("game");
           setHasSeenWhatsNew(true);
         }}
-        onClickInstall={() => setDisplay("installOverview")}
-      ></PlayButtons>
+        onClickInstall={() => {
+          setDisplay("installOverview");
+        }}
+      />
       <small id="rulesVersion">version {packageJson.version}</small>
     </div>
   );

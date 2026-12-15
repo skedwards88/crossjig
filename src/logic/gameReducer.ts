@@ -29,8 +29,8 @@ function getCompletionData(currentState: GameState): {
 
   return {
     allPiecesAreUsed: gameIsSolvedReason != "All pieces must be used",
-    gameIsSolved: gameIsSolved,
-    gameIsSolvedReason: gameIsSolvedReason,
+    gameIsSolved,
+    gameIsSolvedReason,
   };
 }
 
@@ -52,12 +52,11 @@ export function gameReducer<S extends GameState>(
         seed: payload.seed,
         useSaved: false,
       }) as S;
-    } else {
-      return gameInit({
-        ...("numLetters" in payload && {numLetters: payload.numLetters}), // overly verbose checking for TS
-        useSaved: false,
-      }) as S;
     }
+    return gameInit({
+      ...("numLetters" in payload && {numLetters: payload.numLetters}), // overly verbose checking for TS
+      useSaved: false,
+    }) as S;
   } else if (payload.action === "getHint") {
     const newPieces = giveHint(currentState);
 
@@ -68,7 +67,6 @@ export function gameReducer<S extends GameState>(
     });
 
     return updatedState;
-  } else {
-    return dragReducer(currentState, payload);
   }
+  return dragReducer(currentState, payload);
 }

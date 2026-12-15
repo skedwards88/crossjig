@@ -3,5 +3,6 @@ export function getGridSizeForLetters(numLetters: number): number {
     return 12;
   } else if (numLetters > 30) {
     return 10;
-  } else return 8;
+  }
+  return 8;
 }

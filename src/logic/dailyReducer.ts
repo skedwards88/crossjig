@@ -87,31 +87,28 @@ export function dailyReducer(
     if (wonYesterday || wonToday) {
       // if won in the past day, don't need to clear the streak
       return currentState;
-    } else {
-      // otherwise clear the streak but leave other stats intact
-      const newStats = {
-        ...currentState.stats,
-        streak: 0,
-        numHintlessInStreak: 0,
-        numHintsInStreak: 0,
-      };
-
-      return {
-        ...currentState,
-        stats: newStats,
-      };
     }
-  } else {
-    const updatedState = gameReducer(currentState, payload);
+    // otherwise clear the streak but leave other stats intact
+    const newStats = {
+      ...currentState.stats,
+      streak: 0,
+      numHintlessInStreak: 0,
+      numHintsInStreak: 0,
+    };
 
-    if (updatedState.gameIsSolved && !currentState.gameIsSolved) {
-      const newStats = getNewDailyStats(currentState);
-      return {
-        ...updatedState,
-        ...(newStats && {stats: newStats}),
-      };
-    } else {
-      return updatedState;
-    }
+    return {
+      ...currentState,
+      stats: newStats,
+    };
   }
+  const updatedState = gameReducer(currentState, payload);
+
+  if (updatedState.gameIsSolved && !currentState.gameIsSolved) {
+    const newStats = getNewDailyStats(currentState);
+    return {
+      ...updatedState,
+      ...(newStats && {stats: newStats}),
+    };
+  }
+  return updatedState;
 }

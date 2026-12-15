@@ -15,9 +15,9 @@ import type {
   PieceInCustomDrag,
   PieceInCustomPool,
 } from "../logic/customCreationInit";
-import {type CustomCreationReducerPayload} from "../logic/customCreationReducer";
-import {type DailyReducerPayload} from "../logic/dailyReducer";
-import {type AdventureReducerPayload} from "../logic/adventure";
+import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
+import type {DailyReducerPayload} from "../logic/dailyReducer";
+import type {AdventureReducerPayload} from "../logic/adventure";
 
 export default function Pool<T extends PieceInGame | PieceInCustom>({
   pieces,
@@ -114,9 +114,8 @@ function positionIsBeforeRectangle(point: Position, rect: DOMRect): boolean {
     return false;
   } else if (point.x < rect.left) {
     return true;
-  } else {
-    // The point is inside the rectangle.
-    // We'll say it's before if it's left of the center.
-    return point.x < (rect.right + rect.left) / 2;
   }
+  // The point is inside the rectangle.
+  // We'll say it's before if it's left of the center.
+  return point.x < (rect.right + rect.left) / 2;
 }

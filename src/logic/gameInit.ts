@@ -392,11 +392,10 @@ export function gameInit({
       ...(seed && {seed}),
       ...(useSaved && {useSaved}),
     });
-  } else {
-    return randomInit({
-      ...(seed && {seed}),
-      ...(useSaved && {useSaved}),
-      ...(numLetters && {numLetters}),
-    });
   }
+  return randomInit({
+    ...(seed && {seed}),
+    ...(useSaved && {useSaved}),
+    ...(numLetters && {numLetters}),
+  });
 }

@@ -15,9 +15,9 @@ import type {
   PieceInCustom,
   PieceInCustomDrag,
 } from "../logic/customCreationInit";
-import {type CustomCreationReducerPayload} from "../logic/customCreationReducer";
-import {type DailyReducerPayload} from "../logic/dailyReducer";
-import {type AdventureReducerPayload} from "../logic/adventure";
+import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
+import type {DailyReducerPayload} from "../logic/dailyReducer";
+import type {AdventureReducerPayload} from "../logic/adventure";
 
 // This component is mounted each time a drag starts.
 export default function DragGroup<T extends PieceInGame | PieceInCustom>({

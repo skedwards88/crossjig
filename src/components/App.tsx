@@ -170,8 +170,8 @@ export default function App(): React.JSX.Element {
     });
 
     const {gameIsSolved, reason} = crosswordValidQ({
-      grid: grid,
-      trie: trie,
+      grid,
+      trie,
     });
 
     // If the board is not valid, display a message with errors
@@ -353,7 +353,7 @@ export default function App(): React.JSX.Element {
         <Rules
           setDisplay={setDisplay}
           setHasSeenWhatsNew={setHasSeenWhatsNew}
-        ></Rules>
+        />
       );
 
     case "heart":
@@ -384,9 +384,16 @@ export default function App(): React.JSX.Element {
               id="hintIcon"
               className="controlButton"
               disabled={dailyGameState.gameIsSolved}
-              onClick={() => dailyDispatchGameState({action: "getHint"})}
-            ></button>
-            <button id="exitDailyIcon" onClick={() => setDisplay("game")}>
+              onClick={() => {
+                dailyDispatchGameState({action: "getHint"});
+              }}
+            />
+            <button
+              id="exitDailyIcon"
+              onClick={() => {
+                setDisplay("game");
+              }}
+            >
               Exit daily challenge
             </button>
           </div>
@@ -395,14 +402,12 @@ export default function App(): React.JSX.Element {
             gameState={dailyGameState}
             validityOpacity={validityOpacity}
             setDisplay={setDisplay}
-          ></Game>
+          />
         </div>
       );
 
     case "dailyStats":
-      return (
-        <Stats setDisplay={setDisplay} stats={dailyGameState.stats}></Stats>
-      );
+      return <Stats setDisplay={setDisplay} stats={dailyGameState.stats} />;
 
     case "custom":
       return (
@@ -421,7 +426,7 @@ export default function App(): React.JSX.Element {
                     error instanceof Error ? error.message : String(error);
                   dispatchCustomCreationState({
                     action: "updateInvalidReason",
-                    invalidReason: invalidReason,
+                    invalidReason,
                   });
                   setDisplay("customError");
                   return;
@@ -434,7 +439,7 @@ export default function App(): React.JSX.Element {
                 });
                 setDisplay("game");
               }}
-            ></button>
+            />
 
             <Share
               id="shareIcon"
@@ -449,7 +454,7 @@ export default function App(): React.JSX.Element {
                     error instanceof Error ? error.message : String(error);
                   dispatchCustomCreationState({
                     action: "updateInvalidReason",
-                    invalidReason: invalidReason,
+                    invalidReason,
                   });
                   setDisplay("customError");
                   return;
@@ -467,8 +472,8 @@ export default function App(): React.JSX.Element {
                     text: "Try this custom crossjig that I created!",
                     url: fullUrl,
                     origin: "custom creation",
-                    userId: userId,
-                    sessionId: sessionId,
+                    userId,
+                    sessionId,
                   });
                 } else {
                   dispatchCustomCreationState({
@@ -478,7 +483,7 @@ export default function App(): React.JSX.Element {
                   setDisplay("customShare");
                 }
               }}
-            ></Share>
+            />
 
             <button
               id="hintIcon"
@@ -486,9 +491,14 @@ export default function App(): React.JSX.Element {
               onClick={() => {
                 setDisplay("customLookup");
               }}
-            ></button>
+            />
 
-            <button id="exitCustomButton" onClick={() => setDisplay("game")}>
+            <button
+              id="exitCustomButton"
+              onClick={() => {
+                setDisplay("game");
+              }}
+            >
               Exit creation
             </button>
           </div>
@@ -496,7 +506,7 @@ export default function App(): React.JSX.Element {
             dispatchCustomState={dispatchCustomCreationState}
             validityOpacity={validityOpacity}
             customState={customCreationState}
-          ></CustomCreation>
+          />
         </div>
       );
 
@@ -506,7 +516,7 @@ export default function App(): React.JSX.Element {
           invalidReason={customCreationState.invalidReason}
           dispatchCustomState={dispatchCustomCreationState}
           setDisplay={setDisplay}
-        ></CustomError>
+        />
       );
 
     case "customShare":
@@ -515,11 +525,11 @@ export default function App(): React.JSX.Element {
           representativeString={customCreationState.representativeString}
           dispatchCustomState={dispatchCustomCreationState}
           setDisplay={setDisplay}
-        ></CustomShare>
+        />
       );
 
     case "customLookup":
-      return <CustomLookup setDisplay={setDisplay}></CustomLookup>;
+      return <CustomLookup setDisplay={setDisplay} />;
 
     case "moreGames":
       return (
@@ -528,13 +538,11 @@ export default function App(): React.JSX.Element {
             setDisplay("game");
           }}
           games={["lexlet", "blobble", "wordfall", "gribbles", "logicGrid"]}
-          googleLink={
-            "https://play.google.com/store/apps/details?id=com.crossjig.twa&hl=en_US"
-          }
-          appleLink={"https://apps.apple.com/us/app/crossjig/id6749487838"}
+          googleLink="https://play.google.com/store/apps/details?id=com.crossjig.twa&hl=en_US"
+          appleLink="https://apps.apple.com/us/app/crossjig/id6749487838"
           userId={userId}
           sessionId={sessionId}
-        ></MoreGames>
+        />
       );
 
     case "installOverview":
@@ -549,13 +557,11 @@ export default function App(): React.JSX.Element {
           installPromptEvent={installPromptEvent}
           showInstallButton={showInstallButton}
           handleInstall={handleInstall}
-          googleAppLink={
-            "https://play.google.com/store/apps/details?id=com.crossjig.twa&hl=en_US"
-          }
-          appleAppLink={"https://apps.apple.com/us/app/crossjig/id6749487838"}
+          googleAppLink="https://play.google.com/store/apps/details?id=com.crossjig.twa&hl=en_US"
+          appleAppLink="https://apps.apple.com/us/app/crossjig/id6749487838"
           userId={userId}
           sessionId={sessionId}
-        ></InstallOverview>
+        />
       );
 
     case "pwaInstall":
@@ -564,18 +570,16 @@ export default function App(): React.JSX.Element {
           closeAction={() => {
             setDisplay("game");
           }}
-          googleAppLink={
-            "https://play.google.com/store/apps/details?id=com.crossjig.twa&hl=en_US"
-          }
-          appleAppLink={"https://apps.apple.com/us/app/crossjig/id6749487838"}
-          pwaLink={"https://crossjig.com"}
+          googleAppLink="https://play.google.com/store/apps/details?id=com.crossjig.twa&hl=en_US"
+          appleAppLink="https://apps.apple.com/us/app/crossjig/id6749487838"
+          pwaLink="https://crossjig.com"
           userId={userId}
           sessionId={sessionId}
-        ></PWAInstall>
+        />
       );
 
     case "extendedMenu":
-      return <ExtendedMenu setDisplay={setDisplay}></ExtendedMenu>;
+      return <ExtendedMenu setDisplay={setDisplay} />;
 
     case "adventure":
       return (
@@ -587,13 +591,20 @@ export default function App(): React.JSX.Element {
               disabled={
                 adventureState.gameIsSolved || adventureState.adventureComplete
               }
-              onClick={() => dispatchAdventureState({action: "getHint"})}
-            ></button>
+              onClick={() => {
+                dispatchAdventureState({action: "getHint"});
+              }}
+            />
             <span id="adventureLevel">
               Level {adventureState.currentLevel + 1} /{" "}
               {ADVENTURE_LEVELS.length}
             </span>
-            <button id="exitAdventureIcon" onClick={() => setDisplay("game")}>
+            <button
+              id="exitAdventureIcon"
+              onClick={() => {
+                setDisplay("game");
+              }}
+            >
               Exit adventure
             </button>
           </div>
@@ -603,11 +614,17 @@ export default function App(): React.JSX.Element {
               <p>You solved all {ADVENTURE_LEVELS.length} puzzles!</p>
               <p>Total hints used: {adventureState.totalHints}</p>
               <button
-                onClick={() => dispatchAdventureState({action: "newAdventure"})}
+                onClick={() => {
+                  dispatchAdventureState({action: "newAdventure"});
+                }}
               >
                 Start New Adventure
               </button>
-              <button onClick={() => setDisplay("game")}>
+              <button
+                onClick={() => {
+                  setDisplay("game");
+                }}
+              >
                 Return to Main Game
               </button>
             </div>
@@ -617,7 +634,7 @@ export default function App(): React.JSX.Element {
               gameState={adventureState}
               validityOpacity={validityOpacity}
               setDisplay={setDisplay}
-            ></Game>
+            />
           )}
         </div>
       );
@@ -627,7 +644,7 @@ export default function App(): React.JSX.Element {
         <WhatsNew
           setDisplay={setDisplay}
           setHasSeenWhatsNew={setHasSeenWhatsNew}
-        ></WhatsNew>
+        />
       );
 
     default:
@@ -639,13 +656,13 @@ export default function App(): React.JSX.Element {
             dailyDispatchGameState={dailyDispatchGameState}
             gameState={gameState}
             dailyIsSolved={dailyGameState.gameIsSolved}
-          ></ControlBar>
+          />
           <Game
             dispatchGameState={dispatchGameState}
             gameState={gameState}
             validityOpacity={validityOpacity}
             setDisplay={setDisplay}
-          ></Game>
+          />
         </div>
       );
   }

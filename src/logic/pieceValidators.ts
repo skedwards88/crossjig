@@ -28,8 +28,8 @@ function isLetterOrEmpty(input: unknown): input is LetterOrEmpty {
 
 function isPieceLetters(
   input: unknown,
-  maxPieceSize: number = 3,
-  allowSoloEmpty: boolean = false,
+  maxPieceSize = 3,
+  allowSoloEmpty = false,
 ): input is LetterOrEmpty[][] {
   // must be 1-maxPieceSize rows of 1-maxPieceSize columns of letter or ""
   // all rows must be same length, all columns must be same length

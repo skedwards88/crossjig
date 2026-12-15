@@ -3,7 +3,7 @@ import Board from "./Board";
 import DragGroup from "./DragGroup";
 import type {CustomCreationState} from "../logic/customCreationInit";
 import type {CSSPropertiesWithVars} from "../Types";
-import {type CustomCreationReducerPayload} from "../logic/customCreationReducer";
+import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
 
 export default function CustomCreation({
   dispatchCustomState,
@@ -49,13 +49,13 @@ export default function CustomCreation({
           dragDestination: customState.dragState.destination,
         })}
         gridSize={customState.gridSize}
-        customCreation={true}
-      ></Board>
+        customCreation
+      />
       <Pool
         // don't pass drag destination so that won't render drag shadow on pool
         pieces={customState.pieces}
         dispatchGameState={dispatchCustomState}
-      ></Pool>
+      />
       {dragGroup}
     </div>
   );

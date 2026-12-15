@@ -16,7 +16,7 @@ export function makePieces(grid: LetterOrEmpty[][]): PieceWithoutLocation[] {
         const letter = remainingGrid[rowIndex][colIndex];
         const pieceData = [
           {
-            letter: letter,
+            letter,
             top: 0,
             left: 0,
           },
@@ -83,9 +83,9 @@ export function makePieces(grid: LetterOrEmpty[][]): PieceWithoutLocation[] {
           pieceLevel++;
         }
         piecesData.push({
-          pieceData: pieceData,
-          rowIndex: rowIndex,
-          colIndex: colIndex,
+          pieceData,
+          rowIndex,
+          colIndex,
         });
       }
     }

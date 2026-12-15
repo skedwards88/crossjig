@@ -42,7 +42,7 @@ function StatBar({
         style={{
           width: `${100 * (won / maxDays) || 0}%`,
         }}
-      ></div>
+      />
     </div>
   );
 }
@@ -86,7 +86,7 @@ export default function Stats({
         won={stats.days[key].won}
         maxDays={maxDays}
         key={key}
-      ></StatBar>,
+      />,
     );
   }
   return (
@@ -94,24 +94,21 @@ export default function Stats({
       <div>
         <StatsNumber
           formattedNumber={`${stats.streak}`}
-          text={"daily challenge streak"}
-        ></StatsNumber>
+          text="daily challenge streak"
+        />
 
         {stats.streak ? (
           <StatsNumber
             formattedNumber={`${Math.round(
               (100 * stats.numHintlessInStreak) / stats.streak,
             )}%`}
-            text={"streak without hints"}
-          ></StatsNumber>
+            text="streak without hints"
+          />
         ) : (
           <></>
         )}
 
-        <StatsNumber
-          formattedNumber={`${stats.maxStreak}`}
-          text={"max streak"}
-        ></StatsNumber>
+        <StatsNumber formattedNumber={`${stats.maxStreak}`} text="max streak" />
       </div>
 
       <div id="statsDistribution">
@@ -119,11 +116,13 @@ export default function Stats({
         <div id="statsBars">{bars}</div>
       </div>
 
-      <small>{`Stats are stored locally on your device/browser.`}</small>
+      <small>Stats are stored locally on your device/browser.</small>
       <button
         className="close"
         id="statsClose"
-        onClick={() => setDisplay("daily")}
+        onClick={() => {
+          setDisplay("daily");
+        }}
       >
         CLOSE
       </button>

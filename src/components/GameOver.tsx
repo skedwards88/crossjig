@@ -9,7 +9,7 @@ import {
 import type {GameReducerPayload} from "../logic/gameReducer";
 import type {GameState} from "../Types";
 import type {DisplayState} from "./App";
-import {type DailyReducerPayload} from "../logic/dailyReducer";
+import type {DailyReducerPayload} from "../logic/dailyReducer";
 
 export default function GameOver({
   dispatchGameState,
@@ -89,8 +89,14 @@ export default function GameOver({
         })}
         userId={userId}
         sessionId={sessionId}
-      ></Share>
-      <button onClick={() => setDisplay("custom")}>Create a Crossjig</button>
+      />
+      <button
+        onClick={() => {
+          setDisplay("custom");
+        }}
+      >
+        Create a Crossjig
+      </button>
     </div>
   );
 }

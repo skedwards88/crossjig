@@ -1,8 +1,5 @@
 import type {PieceInBoard, PieceInDrag} from "../Types";
-import {
-  type PieceInCustomBoard,
-  type PieceInCustomDrag,
-} from "./customCreationInit";
+import type {PieceInCustomBoard, PieceInCustomDrag} from "./customCreationInit";
 
 // Returns a grid with the number of letters at each location in the grid
 export function getLetterCountPerSquare<

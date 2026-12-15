@@ -67,15 +67,14 @@ export function adventureReducer(
     });
   } else if (payload.action === "nextLevel") {
     return advanceAdventureLevel(currentState);
-  } else {
-    // Delegate to the standard game reducer for ordinary game actions
-    const newState = gameReducer(currentState, payload);
-    return {
-      ...newState,
-      totalHints:
-        payload.action === "getHint"
-          ? currentState.totalHints + 1
-          : currentState.totalHints,
-    };
   }
+  // Delegate to the standard game reducer for ordinary game actions
+  const newState = gameReducer(currentState, payload);
+  return {
+    ...newState,
+    totalHints:
+      payload.action === "getHint"
+        ? currentState.totalHints + 1
+        : currentState.totalHints,
+  };
 }

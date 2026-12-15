@@ -1,5 +1,5 @@
 import type {AdventureReducerPayload} from "../logic/adventure";
-import {type DailyReducerPayload} from "../logic/dailyReducer";
+import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {GameReducerPayload} from "../logic/gameReducer";
 import type {GameState} from "../Types";
 import type {DisplayState} from "./App";
@@ -24,7 +24,7 @@ export default function Result({
           dispatchGameState={dispatchGameState}
           gameState={gameState}
           setDisplay={setDisplay}
-        ></GameOver>
+        />
       ) : (
         gameState.gameIsSolvedReason
       )}

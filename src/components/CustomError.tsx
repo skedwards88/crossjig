@@ -1,4 +1,4 @@
-import {type CustomCreationReducerPayload} from "../logic/customCreationReducer";
+import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
 import type {DisplayState} from "./App";
 
 export default function CustomError({

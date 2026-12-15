@@ -27,9 +27,8 @@ function removeWordThatMatches(
     ];
 
     return [word, newWordList];
-  } else {
-    return [undefined, wordList];
   }
+  return [undefined, wordList];
 }
 
 export function generateGrid({

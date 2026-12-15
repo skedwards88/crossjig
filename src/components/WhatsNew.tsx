@@ -20,7 +20,7 @@ export default function WhatsNew({
               setDisplay("custom");
               setHasSeenWhatsNew(true);
             }}
-          ></button>{" "}
+          />{" "}
           to build your own crossjig to share with friends.
         </p>
       </div>
@@ -30,7 +30,7 @@ export default function WhatsNew({
           setHasSeenWhatsNew(true);
         }}
       >
-        {"Back to game"}
+        Back to game
       </button>
     </div>
   );

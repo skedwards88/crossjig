@@ -25,9 +25,9 @@ export function generatePuzzle({
 
     // Generate an interconnected grid of words
     const grid = generateGrid({
-      gridSize: gridSize,
-      minLetters: minLetters,
-      pseudoRandomGenerator: pseudoRandomGenerator,
+      gridSize,
+      minLetters,
+      pseudoRandomGenerator,
     });
 
     const centeredGrid = centerGrid(grid, "");
@@ -79,10 +79,10 @@ export function generatePuzzle({
       return {
         gridSize,
         pieces: pieceData,
-        maxShiftLeft: maxShiftLeft,
-        maxShiftRight: maxShiftRight,
-        maxShiftUp: maxShiftUp,
-        maxShiftDown: maxShiftDown,
+        maxShiftLeft,
+        maxShiftRight,
+        maxShiftUp,
+        maxShiftDown,
       };
     }
   }

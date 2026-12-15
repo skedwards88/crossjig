@@ -17,9 +17,9 @@ import type {
   PieceInCustomDrag,
   PieceInCustom,
 } from "../logic/customCreationInit";
-import {type CustomCreationReducerPayload} from "../logic/customCreationReducer";
-import {type DailyReducerPayload} from "../logic/dailyReducer";
-import {type AdventureReducerPayload} from "../logic/adventure";
+import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
+import type {DailyReducerPayload} from "../logic/dailyReducer";
+import type {AdventureReducerPayload} from "../logic/adventure";
 
 export default function Board<T extends PieceInGame | PieceInCustom>({
   pieces,

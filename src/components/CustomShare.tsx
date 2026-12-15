@@ -1,4 +1,4 @@
-import {type CustomCreationReducerPayload} from "../logic/customCreationReducer";
+import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
 import type {DisplayState} from "./App";
 
 export default function CustomShare({
@@ -14,7 +14,7 @@ export default function CustomShare({
 
   return (
     <div className="App customMessage">
-      <div>{`Share your custom puzzle with this link!`}</div>
+      <div>Share your custom puzzle with this link!</div>
       <a href={link}>{link}</a>
       <div id="custom-message-buttons">
         <button

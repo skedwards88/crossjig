@@ -56,13 +56,13 @@ export default function Game({
         gameIsSolved={gameState.gameIsSolved}
         dispatchGameState={dispatchGameState}
         indicateValidity={validityOpacity > 0}
-      ></Board>
+      />
       {gameState.allPiecesAreUsed ? (
         <Result
           dispatchGameState={dispatchGameState}
           gameState={gameState}
           setDisplay={setDisplay}
-        ></Result>
+        />
       ) : (
         <Pool
           pieces={gameState.pieces}
@@ -70,7 +70,7 @@ export default function Game({
             dragDestination: gameState.dragState.destination,
           })}
           dispatchGameState={dispatchGameState}
-        ></Pool>
+        />
       )}
       {dragGroup}
     </div>

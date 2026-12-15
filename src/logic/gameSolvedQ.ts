@@ -74,13 +74,13 @@ export function gameSolvedQ(
   });
 
   const {gameIsSolved, reason} = crosswordValidQ({
-    grid: grid,
-    trie: trie,
+    grid,
+    trie,
     exceptedWords: originalWords,
   });
 
   return {
-    gameIsSolved: gameIsSolved,
-    reason: reason,
+    gameIsSolved,
+    reason,
   };
 }
