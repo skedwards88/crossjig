@@ -7,33 +7,33 @@ describe("getPatternsForRow", () => {
 
     const index = 0;
 
-    expect(getPatternsForRow(grid, index, 3)).toEqual([
+    expect(getPatternsForRow(grid, index, 3)).toStrictEqual([
       ["[A-Za-z]ABC", 0],
       ["[A-Za-z]ABC[A-Za-z]DE", 0],
       ["ABC[A-Za-z]DE", 1],
     ]);
 
-    expect(getPatternsForRow(grid, index, 4)).toEqual([
+    expect(getPatternsForRow(grid, index, 4)).toStrictEqual([
       ["[A-Za-z]ABC", 0],
       ["[A-Za-z]ABC[A-Za-z]DE", 0],
       ["ABC[A-Za-z]DE", 1],
     ]);
 
-    expect(getPatternsForRow(grid, index, 5)).toEqual([
+    expect(getPatternsForRow(grid, index, 5)).toStrictEqual([
       ["[A-Za-z]ABC[A-Za-z]DE", 0],
       ["ABC[A-Za-z]DE", 1],
     ]);
 
-    expect(getPatternsForRow(grid, index, 6)).toEqual([
+    expect(getPatternsForRow(grid, index, 6)).toStrictEqual([
       ["[A-Za-z]ABC[A-Za-z]DE", 0],
       ["ABC[A-Za-z]DE", 1],
     ]);
 
-    expect(getPatternsForRow(grid, index, 7)).toEqual([
+    expect(getPatternsForRow(grid, index, 7)).toStrictEqual([
       ["[A-Za-z]ABC[A-Za-z]DE", 0],
     ]);
 
-    expect(getPatternsForRow(grid, index, 8)).toEqual([]);
+    expect(getPatternsForRow(grid, index, 8)).toStrictEqual([]);
   });
 
   test("empty row gives no patterns", () => {
@@ -48,7 +48,7 @@ describe("getPatternsForRow", () => {
 
     const minLength = 3;
 
-    expect(getPatternsForRow(grid, index, minLength)).toEqual([]);
+    expect(getPatternsForRow(grid, index, minLength)).toStrictEqual([]);
   });
 
   test("full row yields no patterns", () => {
@@ -62,7 +62,7 @@ describe("getPatternsForRow", () => {
 
     const minLength = 3;
 
-    expect(getPatternsForRow(grid, index, minLength)).toEqual([]);
+    expect(getPatternsForRow(grid, index, minLength)).toStrictEqual([]);
   });
 
   test("a row with on empty space and no neighbors above or below yields one pattern", () => {
@@ -76,7 +76,7 @@ describe("getPatternsForRow", () => {
 
     const minLength = 3;
 
-    expect(getPatternsForRow(grid, index, minLength)).toEqual([
+    expect(getPatternsForRow(grid, index, minLength)).toStrictEqual([
       ["FGH[A-Za-z]JKL", 0],
     ]);
   });
@@ -127,7 +127,7 @@ describe("getPatternsForRow", () => {
 
     const minLength = 3;
 
-    expect(getPatternsForRow(grid, index, minLength)).toEqual([
+    expect(getPatternsForRow(grid, index, minLength)).toStrictEqual([
       ["[A-Za-z]ABC", 0],
       ["[A-Za-z]DE", 5],
     ]);
@@ -179,7 +179,7 @@ describe("getPatternsForRow", () => {
 
     const minLength = 3;
 
-    expect(getPatternsForRow(grid, index, minLength)).toEqual([
+    expect(getPatternsForRow(grid, index, minLength)).toStrictEqual([
       ["[A-Za-z]ABC", 0],
       ["[A-Za-z]ABC[A-Za-z]DE", 0],
       ["ABC[A-Za-z]DE", 1],
@@ -197,7 +197,7 @@ describe("getPatternsForRow", () => {
 
     const minLength = 3;
 
-    expect(getPatternsForRow(grid, index, minLength)).toEqual([
+    expect(getPatternsForRow(grid, index, minLength)).toStrictEqual([
       ["[A-Za-z]ABC", 0],
       ["[A-Za-z]ABC[A-Za-z]DE", 0],
       ["ABC[A-Za-z]DE", 1],
@@ -222,6 +222,6 @@ describe("getPatternsForRow", () => {
 
     const index = 0;
 
-    expect(getPatternsForRow(grid, index, 5)).toEqual([]);
+    expect(getPatternsForRow(grid, index, 5)).toStrictEqual([]);
   });
 });

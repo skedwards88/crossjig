@@ -6,7 +6,7 @@ describe("convertRepresentativeStringToGrid", () => {
 
     const output = convertRepresentativeStringToGrid(input);
 
-    expect(output).toEqual([
+    expect(output).toStrictEqual([
       ["", "", "A", "B", "C", "D", "E", "", "", ""],
       ["", "", "", "F", "", "G", "", "", "", ""],
       ["", "H", "I", "J", "K", "L", "M", "", "", ""],
@@ -25,7 +25,7 @@ describe("convertRepresentativeStringToGrid", () => {
 
     const output = convertRepresentativeStringToGrid(input);
 
-    expect(output).toEqual([
+    expect(output).toStrictEqual([
       ["", "", "D", "E", "F", "G", "H", "", "", ""],
       ["", "", "", "I", "", "J", "", "", "", ""],
       ["", "K", "L", "M", "N", "O", "P", "", "", ""],
@@ -44,7 +44,7 @@ describe("convertRepresentativeStringToGrid", () => {
 
     const output = convertRepresentativeStringToGrid(input);
 
-    expect(output).toEqual([
+    expect(output).toStrictEqual([
       ["", "", "", "", "", "", "", ""],
       ["", "", "", "", "", "", "", ""],
       ["", "", "", "", "", "", "", ""],

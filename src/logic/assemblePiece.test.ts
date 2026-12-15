@@ -13,7 +13,7 @@ describe("assemblePiece", () => {
         rowIndex: 5,
         colIndex: 0,
       }),
-    ).toEqual({
+    ).toStrictEqual({
       letters: [["E"], ["T"], ["S"]],
       id: 42,
       solutionTop: 5,
@@ -33,7 +33,7 @@ describe("assemblePiece", () => {
         rowIndex: 0,
         colIndex: 3,
       }),
-    ).toEqual({
+    ).toStrictEqual({
       letters: [["D", "G", "E"]],
       id: 101,
       solutionTop: 0,
@@ -55,7 +55,7 @@ describe("assemblePiece", () => {
         rowIndex: 4,
         colIndex: 2,
       }),
-    ).toEqual({
+    ).toStrictEqual({
       letters: [
         ["", "Z", ""],
         ["A", "R", "S"],
@@ -81,7 +81,7 @@ describe("assemblePiece", () => {
         rowIndex: 0,
         colIndex: 1,
       }),
-    ).toEqual({
+    ).toStrictEqual({
       letters: [
         ["O", "F", "F"],
         ["U", "", ""],

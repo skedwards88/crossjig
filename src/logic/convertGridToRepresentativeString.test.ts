@@ -18,7 +18,7 @@ describe("convertGridToRepresentativeString", () => {
 
     const output = convertGridToRepresentativeString(input, 0);
 
-    expect(output).toEqual(
+    expect(output).toStrictEqual(
       "02LUMPY6L1I5FATTER4L1R1R5A1A1S5M2R6EUREKA4S2A9DRAWS5S5",
     );
   });
@@ -39,7 +39,7 @@ describe("convertGridToRepresentativeString", () => {
 
     const output = convertGridToRepresentativeString(input, 3);
 
-    expect(output).toEqual(
+    expect(output).toStrictEqual(
       "32IRJMV6I1F5CXQQBO4I1O1O5X1X1P5J2O6BROBHX4P2X9AOXTP5P5",
     );
   });
@@ -60,7 +60,7 @@ describe("convertGridToRepresentativeString", () => {
 
     const output = convertGridToRepresentativeString(input);
 
-    expect(output).toEqual(
+    expect(output).toStrictEqual(
       "02LUMPY6L1I5FATTER4L1R1R5A1A1S5M2R6EUREKA4S2A9DRAWS5S5",
     );
   });

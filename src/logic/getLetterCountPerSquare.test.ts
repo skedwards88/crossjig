@@ -92,7 +92,7 @@ describe("getLetterCountPerSquare", () => {
       [0, 1, 0, 0, 0, 1, 0, 0, 0, 0],
       [0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
     ];
-    expect(getLetterCountPerSquare(10, 10, pieces)).toEqual(expected);
+    expect(getLetterCountPerSquare(10, 10, pieces)).toStrictEqual(expected);
   });
 
   test("case where some pieces overlap and all pieces are on board", () => {
@@ -186,7 +186,7 @@ describe("getLetterCountPerSquare", () => {
       [0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
     ];
 
-    expect(getLetterCountPerSquare(10, 10, pieces)).toEqual(expected);
+    expect(getLetterCountPerSquare(10, 10, pieces)).toStrictEqual(expected);
   });
 
   test("case where no pieces overlap and all pieces are in drag. The pieces are moved to top left due to how dragGroupTop/Left are calculated", () => {
@@ -242,7 +242,7 @@ describe("getLetterCountPerSquare", () => {
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     ];
 
-    expect(getLetterCountPerSquare(10, 10, pieces)).toEqual(expected);
+    expect(getLetterCountPerSquare(10, 10, pieces)).toStrictEqual(expected);
   });
 
   test("case where some pieces overlap and all pieces are in drag. The pieces are moved to top left due to how dragGroupTop/Left are calculated", () => {
@@ -297,7 +297,7 @@ describe("getLetterCountPerSquare", () => {
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     ];
-    expect(getLetterCountPerSquare(10, 10, pieces)).toEqual(expected);
+    expect(getLetterCountPerSquare(10, 10, pieces)).toStrictEqual(expected);
   });
 
   test("case where single pool piece is in drag", () => {
@@ -325,6 +325,6 @@ describe("getLetterCountPerSquare", () => {
       [0, 1, 0],
     ];
 
-    expect(getLetterCountPerSquare(3, 3, pieces)).toEqual(expected);
+    expect(getLetterCountPerSquare(3, 3, pieces)).toStrictEqual(expected);
   });
 });

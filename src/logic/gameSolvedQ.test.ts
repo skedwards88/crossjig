@@ -80,7 +80,7 @@ describe("gameSolvedQ", () => {
       },
     ];
 
-    expect(gameSolvedQ(pieces, 10)).toEqual({
+    expect(gameSolvedQ(pieces, 10)).toStrictEqual({
       gameIsSolved: false,
       reason: "All pieces must be used",
     });
@@ -164,7 +164,7 @@ describe("gameSolvedQ", () => {
       },
     ];
 
-    expect(gameSolvedQ(pieces, 10)).toEqual({
+    expect(gameSolvedQ(pieces, 10)).toStrictEqual({
       gameIsSolved: false,
       reason: "No pieces may overlap",
     });
@@ -248,7 +248,7 @@ describe("gameSolvedQ", () => {
       },
     ];
 
-    expect(gameSolvedQ(pieces, 10)).toEqual({
+    expect(gameSolvedQ(pieces, 10)).toStrictEqual({
       gameIsSolved: false,
       reason: "All of the letters must connect",
     });
@@ -332,7 +332,7 @@ describe("gameSolvedQ", () => {
       },
     ];
 
-    expect(gameSolvedQ(pieces, 10)).toEqual({
+    expect(gameSolvedQ(pieces, 10)).toStrictEqual({
       gameIsSolved: false,
       reason: "Unknown word PT",
     });
@@ -415,7 +415,7 @@ describe("gameSolvedQ", () => {
       },
     ];
 
-    expect(gameSolvedQ(pieces, 10)).toEqual({
+    expect(gameSolvedQ(pieces, 10)).toStrictEqual({
       gameIsSolved: true,
       reason: "",
     });

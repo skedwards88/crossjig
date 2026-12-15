@@ -98,7 +98,7 @@ describe("inferEventsToLog", () => {
       hintTally: 4,
     };
 
-    expect(inferEventsToLog(oldState, newState)).toEqual([]);
+    expect(inferEventsToLog(oldState, newState)).toStrictEqual([]);
   });
 
   test("adventure_level_complete logged if the both old and new state are adventure, and the adventure level is increased", () => {
@@ -190,7 +190,7 @@ describe("inferEventsToLog", () => {
       adventureComplete: false,
     };
 
-    expect(inferEventsToLog(oldState, newState)).toEqual([]);
+    expect(inferEventsToLog(oldState, newState)).toStrictEqual([]);
   });
 
   test("completed_game logged if gameIsSolved changes", () => {

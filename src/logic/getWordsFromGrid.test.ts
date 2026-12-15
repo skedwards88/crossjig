@@ -21,7 +21,7 @@ describe("getWordsFromGrid", () => {
       "HKX",
       "FMQ",
     ];
-    expect(getWordsFromGrid(grid)).toEqual(expectedWords);
+    expect(getWordsFromGrid(grid)).toStrictEqual(expectedWords);
   });
 
   test("it returns an empty array when there are no characters", () => {
@@ -30,7 +30,7 @@ describe("getWordsFromGrid", () => {
       ["", "", ""],
       ["", "", ""],
     ];
-    expect(getWordsFromGrid(grid)).toEqual([]);
+    expect(getWordsFromGrid(grid)).toStrictEqual([]);
   });
 
   test("it returns an empty array when there are no sequences longer than 1 character", () => {
@@ -39,7 +39,7 @@ describe("getWordsFromGrid", () => {
       ["", "B", ""],
       ["D", "", ""],
     ];
-    expect(getWordsFromGrid(grid)).toEqual([]);
+    expect(getWordsFromGrid(grid)).toStrictEqual([]);
   });
 
   test("it works with characters at the borders of the grid", () => {
@@ -49,7 +49,7 @@ describe("getWordsFromGrid", () => {
       ["T", "W", "O"],
     ];
     const expectedWords = ["ONE", "TWO", "OUT", "EXO"];
-    expect(getWordsFromGrid(grid)).toEqual(expectedWords);
+    expect(getWordsFromGrid(grid)).toStrictEqual(expectedWords);
   });
 
   test("it rejects grids have uneven row lengths", () => {

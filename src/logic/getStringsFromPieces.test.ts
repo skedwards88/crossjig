@@ -52,7 +52,7 @@ describe("getStringsFromPieces", () => {
 
     expect(
       getStringsFromPieces({pieces, gridSize: 10, solution: true}),
-    ).toEqual(["MALLET", "CRYPT", "MUSED", "LIBRARY"]);
+    ).toStrictEqual(["MALLET", "CRYPT", "MUSED", "LIBRARY"]);
   });
 
   test("if `solution` is false, it returns the strings based on placement of the pieces in a grid", () => {
@@ -135,7 +135,7 @@ describe("getStringsFromPieces", () => {
 
     expect(
       getStringsFromPieces({pieces, gridSize: 10, solution: false}),
-    ).toEqual(["MALLET", "CRYPT", "MUSED", "ARY"]);
+    ).toStrictEqual(["MALLET", "CRYPT", "MUSED", "ARY"]);
   });
 
   test("if `solution` is false, any pieces that are not on the board are excluded", () => {
@@ -377,7 +377,7 @@ describe("getStringsFromPieces", () => {
 
     expect(
       getStringsFromPieces({pieces, gridSize: 12, solution: false}),
-    ).toEqual([
+    ).toStrictEqual([
       "SPANS",
       "TELLS",
       "BRE",
@@ -410,16 +410,16 @@ describe("getStringsFromPieces", () => {
       },
       {letters: [["", "T", "O"]], solutionTop: 0, solutionLeft: 0, id: 1},
     ];
-    expect(getStringsFromPieces({pieces, gridSize: 3, solution: true})).toEqual(
-      ["TO", "LAY", "TAR", "OY"],
-    );
+    expect(
+      getStringsFromPieces({pieces, gridSize: 3, solution: true}),
+    ).toStrictEqual(["TO", "LAY", "TAR", "OY"]);
   });
 
   test("an empty array of pieces results in an empty list", () => {
     const pieces: PieceWithoutLocation[] = [];
-    expect(getStringsFromPieces({pieces, gridSize: 3, solution: true})).toEqual(
-      [],
-    );
+    expect(
+      getStringsFromPieces({pieces, gridSize: 3, solution: true}),
+    ).toStrictEqual([]);
   });
 
   test("an error is thrown if a piece does not fit on the grid", () => {
@@ -518,7 +518,7 @@ test("if `solution` is false, and no pieces are on the board, an empty grid is r
     },
   ];
 
-  expect(getStringsFromPieces({pieces, gridSize: 12, solution: false})).toEqual(
-    [],
-  );
+  expect(
+    getStringsFromPieces({pieces, gridSize: 12, solution: false}),
+  ).toStrictEqual([]);
 });

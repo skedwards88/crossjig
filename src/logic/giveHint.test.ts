@@ -122,13 +122,13 @@ describe("giveHint", () => {
 
     giveHint(state);
 
-    expect(state).toEqual(snapshot);
+    expect(state).toStrictEqual(snapshot);
   });
 
   test("returns an empty array when there are no pieces", () => {
     const state = fillInUndefinedStateFields({pieces: []});
 
-    expect(giveHint(state)).toEqual([]);
+    expect(giveHint(state)).toStrictEqual([]);
   });
 
   test("if all pieces are in place, returns the pieces unchanged", () => {
@@ -148,7 +148,7 @@ describe("giveHint", () => {
     });
 
     const result = giveHint(state);
-    expect(result).toEqual(pieces);
+    expect(result).toStrictEqual(pieces);
   });
 
   test("if all pieces are in place just shifted equally from solution, returns the pieces unchanged", () => {
@@ -168,7 +168,7 @@ describe("giveHint", () => {
     });
 
     const result = giveHint(state);
-    expect(result).toEqual(pieces);
+    expect(result).toStrictEqual(pieces);
   });
 
   test("when no piece is on the board, places the first off-board piece onto the board at its solution position", () => {

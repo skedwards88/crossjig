@@ -118,9 +118,9 @@ describe("getGridFromPieces", () => {
       ["", "", "", "", "E", "", "E", "A", "R", "N", "S", ""],
       ["V", "I", "S", "O", "R", "", "", "", "", "", "", ""],
     ];
-    expect(getGridFromPieces({pieces, gridSize: 12, solution: true})).toEqual(
-      expectedGrid,
-    );
+    expect(
+      getGridFromPieces({pieces, gridSize: 12, solution: true}),
+    ).toStrictEqual(expectedGrid);
   });
 
   test("if `solution` is false, it returns a 2D array representing the placement of the pieces in a grid", () => {
@@ -374,9 +374,9 @@ describe("getGridFromPieces", () => {
       ["", "", "", "", "E", "", "E", "A", "R", "N", "S", ""],
       ["V", "I", "S", "O", "R", "", "", "", "", "", "", ""],
     ];
-    expect(getGridFromPieces({pieces, gridSize: 12, solution: false})).toEqual(
-      expectedGrid,
-    );
+    expect(
+      getGridFromPieces({pieces, gridSize: 12, solution: false}),
+    ).toStrictEqual(expectedGrid);
   });
 
   test("if `solution` is false, any pieces that are not on the board are excluded", () => {
@@ -630,9 +630,9 @@ describe("getGridFromPieces", () => {
       ["", "", "", "", "E", "", "E", "A", "", "N", "S", ""],
       ["V", "I", "S", "O", "R", "", "", "", "", "", "", ""],
     ];
-    expect(getGridFromPieces({pieces, gridSize: 12, solution: false})).toEqual(
-      expectedGrid,
-    );
+    expect(
+      getGridFromPieces({pieces, gridSize: 12, solution: false}),
+    ).toStrictEqual(expectedGrid);
   });
 
   test("any overlapping positions are overwritten", () => {
@@ -654,9 +654,9 @@ describe("getGridFromPieces", () => {
       ["L", "A", "Y"],
       ["", "R", ""],
     ];
-    expect(getGridFromPieces({pieces, gridSize: 3, solution: true})).toEqual(
-      expectedGrid,
-    );
+    expect(
+      getGridFromPieces({pieces, gridSize: 3, solution: true}),
+    ).toStrictEqual(expectedGrid);
   });
 
   test("an empty array of pieces results in an empty grid", () => {
@@ -666,9 +666,9 @@ describe("getGridFromPieces", () => {
       ["", "", ""],
       ["", "", ""],
     ];
-    expect(getGridFromPieces({pieces, gridSize: 3, solution: true})).toEqual(
-      expectedGrid,
-    );
+    expect(
+      getGridFromPieces({pieces, gridSize: 3, solution: true}),
+    ).toStrictEqual(expectedGrid);
   });
 
   test("an error is thrown if a piece does not fit on the grid", () => {
@@ -781,7 +781,7 @@ test("if `solution` is false, and no pieces are on the board, an empty grid is r
     ["", "", "", "", "", "", "", "", "", "", "", ""],
     ["", "", "", "", "", "", "", "", "", "", "", ""],
   ];
-  expect(getGridFromPieces({pieces, gridSize: 12, solution: false})).toEqual(
-    expectedGrid,
-  );
+  expect(
+    getGridFromPieces({pieces, gridSize: 12, solution: false}),
+  ).toStrictEqual(expectedGrid);
 });

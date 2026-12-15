@@ -127,7 +127,7 @@ describe("getWordValidityGrids", () => {
         gridSize: 10,
         includeOriginalSolution: true,
       }),
-    ).toEqual(expectedGrids);
+    ).toStrictEqual(expectedGrids);
   });
 
   test("if `includeOriginalSolution` is true, it returns the validity grid based on dictionary as well as the original solution encoded in the piece", () => {
@@ -255,7 +255,7 @@ describe("getWordValidityGrids", () => {
         gridSize: 10,
         includeOriginalSolution: true,
       }),
-    ).toEqual(expectedGrids);
+    ).toStrictEqual(expectedGrids);
   });
 
   test("if `includeOriginalSolution` is false, it returns the validity grid based on dictionary but not the original solution encoded in the piece", () => {
@@ -383,12 +383,12 @@ describe("getWordValidityGrids", () => {
         gridSize: 10,
         includeOriginalSolution: false,
       }),
-    ).toEqual(expectedGrids);
+    ).toStrictEqual(expectedGrids);
   });
 
   test("an empty array of pieces results in all false", () => {
     const pieces: PieceInGame[] = [];
-    expect(getWordValidityGrids({pieces, gridSize: 3})).toEqual([
+    expect(getWordValidityGrids({pieces, gridSize: 3})).toStrictEqual([
       [
         [false, false, false],
         [false, false, false],
@@ -819,6 +819,8 @@ describe("getWordValidityGrids", () => {
         ],
       ],
     ];
-    expect(getWordValidityGrids({pieces, gridSize: 12})).toEqual(expectedGrids);
+    expect(getWordValidityGrids({pieces, gridSize: 12})).toStrictEqual(
+      expectedGrids,
+    );
   });
 });

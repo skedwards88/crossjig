@@ -28,7 +28,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("expands a grid up to 8x8", () => {
@@ -51,7 +51,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("pads a grid so that there 1 empty row/col on each edge", () => {
@@ -86,7 +86,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("centers content", () => {
@@ -116,7 +116,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("works if the grid contents are on the left edge and need padding", () => {
@@ -151,7 +151,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("works if the grid contents are on the right edge and need padding", () => {
@@ -186,7 +186,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("works if the grid contents are on the top edge and need padding", () => {
@@ -221,7 +221,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("works if the grid contents are on the bottom edge and need padding", () => {
@@ -256,7 +256,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("works if the grid contents are near bottom edge and need trimming on the top and padding on the bottom", () => {
@@ -286,7 +286,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("works if the grid contents are near top edge and need trimming on the bottom and padding on the top", () => {
@@ -316,7 +316,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("works if the grid contents are near left edge", () => {
@@ -346,7 +346,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("works if the grid contents are near right edge", () => {
@@ -375,7 +375,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("testing odd number row/cols", () => {
@@ -403,7 +403,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("works on an empty grid", () => {
@@ -433,7 +433,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(expected);
+    expect(resizeGrid(input)).toStrictEqual(expected);
   });
 
   test("if the grid does not need adjustment, returns a copy of the grid", () => {
@@ -448,7 +448,7 @@ describe("resizeGrid", () => {
       ["", "", "", "", "", "", "", ""],
     ];
 
-    expect(resizeGrid(input)).toEqual(input);
+    expect(resizeGrid(input)).toStrictEqual(input);
     expect(resizeGrid(input)).not.toBe(input);
   });
 

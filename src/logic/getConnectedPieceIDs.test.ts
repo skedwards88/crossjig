@@ -86,7 +86,7 @@ describe("getConnectedPieceIDs", () => {
         gridSize: 10,
         draggedPieceID: 5,
       }),
-    ).toEqual([5, 4]);
+    ).toStrictEqual([5, 4]);
   });
 
   test("case where another piece is not touching the dragged piece", () => {
@@ -173,6 +173,6 @@ describe("getConnectedPieceIDs", () => {
         gridSize: 10,
         draggedPieceID: 2,
       }),
-    ).toEqual([2]);
+    ).toStrictEqual([2]);
   });
 });
