@@ -453,72 +453,72 @@ describe("getStringsFromPieces", () => {
       "Grid size must be defined.",
     );
   });
-});
 
-test("if `solution` is false, and no pieces are on the board, an empty grid is returned", () => {
-  const pieces: PieceInGame[] = [
-    {
-      letters: [
-        ["", "C", ""],
-        ["L", "A", "Y"],
-        ["", "R", ""],
-      ],
-      id: 0,
-      poolIndex: 1,
-      boardTop: undefined,
-      boardLeft: undefined,
-      dragGroupTop: undefined,
-      dragGroupLeft: undefined,
-      solutionLeft: 0,
-      solutionTop: 0,
-    },
-    {
-      letters: [["K"], ["N"], ["O"]],
-      id: 1,
-      poolIndex: 1,
-      boardTop: undefined,
-      boardLeft: undefined,
-      dragGroupTop: undefined,
-      dragGroupLeft: undefined,
-      solutionLeft: 0,
-      solutionTop: 0,
-    },
-    {
-      letters: [["N", "S"]],
-      id: 2,
-      poolIndex: undefined,
-      boardTop: undefined,
-      boardLeft: undefined,
-      dragGroupTop: 1,
-      dragGroupLeft: 1,
-      solutionLeft: 0,
-      solutionTop: 0,
-    },
-    {
-      letters: [["E", "A"]],
-      id: 3,
-      poolIndex: undefined,
-      boardTop: undefined,
-      boardLeft: undefined,
-      dragGroupTop: 1,
-      dragGroupLeft: 1,
-      solutionLeft: 0,
-      solutionTop: 0,
-    },
-    {
-      letters: [["B"], ["S"]],
-      id: 4,
-      poolIndex: 1,
-      boardTop: undefined,
-      boardLeft: undefined,
-      dragGroupTop: undefined,
-      dragGroupLeft: undefined,
-      solutionLeft: 0,
-      solutionTop: 0,
-    },
-  ];
+  test("if `solution` is false, and no pieces are on the board, an empty grid is returned", () => {
+    const pieces: PieceInGame[] = [
+      {
+        letters: [
+          ["", "C", ""],
+          ["L", "A", "Y"],
+          ["", "R", ""],
+        ],
+        id: 0,
+        poolIndex: 1,
+        boardTop: undefined,
+        boardLeft: undefined,
+        dragGroupTop: undefined,
+        dragGroupLeft: undefined,
+        solutionLeft: 0,
+        solutionTop: 0,
+      },
+      {
+        letters: [["K"], ["N"], ["O"]],
+        id: 1,
+        poolIndex: 1,
+        boardTop: undefined,
+        boardLeft: undefined,
+        dragGroupTop: undefined,
+        dragGroupLeft: undefined,
+        solutionLeft: 0,
+        solutionTop: 0,
+      },
+      {
+        letters: [["N", "S"]],
+        id: 2,
+        poolIndex: undefined,
+        boardTop: undefined,
+        boardLeft: undefined,
+        dragGroupTop: 1,
+        dragGroupLeft: 1,
+        solutionLeft: 0,
+        solutionTop: 0,
+      },
+      {
+        letters: [["E", "A"]],
+        id: 3,
+        poolIndex: undefined,
+        boardTop: undefined,
+        boardLeft: undefined,
+        dragGroupTop: 1,
+        dragGroupLeft: 1,
+        solutionLeft: 0,
+        solutionTop: 0,
+      },
+      {
+        letters: [["B"], ["S"]],
+        id: 4,
+        poolIndex: 1,
+        boardTop: undefined,
+        boardLeft: undefined,
+        dragGroupTop: undefined,
+        dragGroupLeft: undefined,
+        solutionLeft: 0,
+        solutionTop: 0,
+      },
+    ];
 
-  expect(
-    getStringsFromPieces({pieces, gridSize: 12, solution: false}),
-  ).toStrictEqual([]);
+    expect(
+      getStringsFromPieces({pieces, gridSize: 12, solution: false}),
+    ).toStrictEqual([]);
+  });
 });

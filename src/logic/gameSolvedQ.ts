@@ -13,18 +13,18 @@ function getPieceOverlaps(
     Array.from({length: gridSize}, () => ""),
   );
 
-  for (let index = 0; index < boardPieces.length; index++) {
-    const letters = boardPieces[index].letters;
-    let top = boardPieces[index].boardTop;
-    for (let rowIndex = 0; rowIndex < letters.length; rowIndex++) {
-      let left = boardPieces[index].boardLeft;
-      for (let colIndex = 0; colIndex < letters[rowIndex].length; colIndex++) {
-        if (letters[rowIndex][colIndex]) {
+  for (const boardPiece of boardPieces) {
+    const letters = boardPiece.letters;
+    let top = boardPiece.boardTop;
+    for (const letterRow of letters) {
+      let left = boardPiece.boardLeft;
+      for (const letter of letterRow) {
+        if (letter) {
           if (grid[top][left]) {
             overlappingPiecesQ = true;
             break;
           }
-          grid[top][left] = letters[rowIndex][colIndex];
+          grid[top][left] = letter;
         }
         left += 1;
       }

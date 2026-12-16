@@ -74,9 +74,7 @@ export default function ExtendedMenu({
           <div id="installIcon" className="extendedMenuIcon" />
           <span>Install (offline play)</span>
         </button>
-      ) : (
-        <></>
-      )}
+      ) : null}
 
       <button
         onClick={() => {

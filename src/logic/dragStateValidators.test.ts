@@ -40,6 +40,7 @@ describe("isDragState", () => {
     );
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
   test.each([null, undefined, 1, "test", true, [], (): void => {}])(
     "non-object input is invalid: %p",
     (input) => {
@@ -47,11 +48,13 @@ describe("isDragState", () => {
     },
   );
 
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
   test.each(Object.keys(exampleValidDrag) as (keyof DragState)[])(
     "missing key is invalid: %s",
     (key) => {
       const clone = structuredClone(exampleValidDrag);
 
+      // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
       delete clone[key];
       expect(isDragState(clone)).toBe(false);
     },

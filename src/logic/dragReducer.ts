@@ -316,14 +316,14 @@ function getDragPointerOffset<T extends PieceInGame | PieceInCustom>({
 }): Position | null {
   let pointerOffset: Position;
   if (
-    previousDragState?.pieceIDs.length == 1 &&
+    previousDragState?.pieceIDs.length === 1 &&
     dragGroupBoardTop !== undefined &&
     dragGroupBoardLeft !== undefined
   ) {
     // If we were previously just dragging one piece and have now potentially expanded to drag multiple pieces,
     // use previous pointerOffset, adjusted for the different group of pieces we have now.
     const previousPiece = currentPieces.filter(
-      (piece) => piece.id == previousDragState.pieceIDs[0],
+      (piece) => piece.id === previousDragState.pieceIDs[0],
     )[0] as PieceInBoard; // typecasting to narrow from Piece to PieceInBoard since only pieces in the board are part of a multi-drag
     const extraSquaresLeft = previousPiece.boardLeft - dragGroupBoardLeft;
     const extraSquaresTop = previousPiece.boardTop - dragGroupBoardTop;
@@ -337,10 +337,10 @@ function getDragPointerOffset<T extends PieceInGame | PieceInCustom>({
   } else {
     // Find the top left of the group in client coordinates, to get pointerOffset.
     const rectangles = piecesBeingDragged.flatMap((piece) => {
-      const element = document.getElementById(`piece-${piece.id}`); // todo later should use ref and pass this value to this function instead?
+      const element = document.getElementById(`piece-${String(piece.id)}`); // todo later should use ref and pass this value to this function instead?
       if (!element) {
         console.warn(
-          `dragStart: element for piece ${piece.id} not found in DOM`,
+          `dragStart: element for piece ${String(piece.id)} not found in DOM`,
         );
         return [];
       }
@@ -465,7 +465,7 @@ function updateStateForDragEndInCustomCreating(
         piece.letters[0][0] !== "" &&
         !overwrittenPositions.some(
           (position) =>
-            position[0] == piece.boardTop && position[1] == piece.boardLeft,
+            position[0] === piece.boardTop && position[1] == piece.boardLeft,
         )
       ) {
         newPieces.push(piece);
@@ -512,85 +512,94 @@ export function dragReducer<S extends GameState | CustomCreationState>(
   currentState: S,
   payload: DragReducerPayload,
 ): S {
-  if (payload.action === "dragStart") {
-    const {pieceID, pointerID, pointerStartPosition} = payload;
-    return updateStateForDragStart({
-      currentState,
-      isPartOfCurrentDrag: (piece) => piece.id === pieceID,
-      pointerID,
-      pointerStartPosition,
-      boardIsShifting: false,
-    });
-  } else if (payload.action === "dragNeighbors") {
-    // Fired when the timer fires, if `!dragHasMoved`
-    // Drop the current piece, then pick up it and all connected pieces
-    const {dragState} = currentState;
-    if (dragState?.pieceIDs.length !== 1) {
+  switch (payload.action) {
+    case "dragStart": {
+      const {pieceID, pointerID, pointerStartPosition} = payload;
+      return updateStateForDragStart({
+        currentState,
+        isPartOfCurrentDrag: (piece) => piece.id === pieceID,
+        pointerID,
+        pointerStartPosition,
+        boardIsShifting: false,
+      });
+    }
+    case "dragNeighbors": {
+      // Fired when the timer fires, if `!dragHasMoved`
+      // Drop the current piece, then pick up it and all connected pieces
+      const {dragState} = currentState;
+      if (dragState?.pieceIDs.length !== 1) {
+        return currentState;
+      }
+
+      const droppedGameState = (
+        currentState.isCustomCreating
+          ? updateStateForDragEndInCustomCreating(currentState)
+          : updateStateForDragEndNotInCustomCreating(currentState)
+      ) as S;
+
+      const connectedPieceIDs = getConnectedPieceIDs({
+        pieces: droppedGameState.pieces,
+        gridSize: droppedGameState.gridSize,
+        draggedPieceID: dragState.pieceIDs[0],
+      });
+
+      return updateStateForDragStart<S>({
+        currentState: droppedGameState,
+        isPartOfCurrentDrag: (piece) => connectedPieceIDs.includes(piece.id),
+        pointerID: dragState.pointerID,
+        pointerStartPosition: dragState.pointer,
+        boardIsShifting: false,
+        previousDragState: dragState,
+      });
+    }
+    case "dragMove": {
+      // Fired on pointermove and on lostpointercapture.
+      const prevDrag = currentState.dragState;
+      if (prevDrag === undefined) {
+        return currentState;
+      }
+      const {pointer, destination} = payload;
+      return {
+        ...currentState,
+        dragState: {
+          ...prevDrag,
+          pointer,
+          destination: destination ?? prevDrag.destination,
+          dragHasMoved:
+            prevDrag.dragHasMoved ||
+            pointerHasMovedQ(prevDrag.pointerStartPosition, pointer),
+        },
+      };
+    }
+    case "dragEnd": {
+      // Fired on lostpointercapture, after `dragMove`.
+      //
+      // Drop all dragged pieces to `destination` and clear `dragState`.
+      if (currentState.isCustomCreating) {
+        return updateStateForDragEndInCustomCreating(currentState) as S;
+      }
+      return updateStateForDragEndNotInCustomCreating(currentState) as S;
+    }
+    case "shiftStart": {
+      // Fired on pointerdown in an empty square on the board.
+      //
+      // Initializes `dragState`. Starts a drag on all pieces that are on the board.
+      // Sets `destination` to where they currently are.
+      const {pointerID, pointerStartPosition} = payload;
+      return updateStateForDragStart({
+        currentState,
+        isPartOfCurrentDrag: (piece) => piece.boardTop !== undefined,
+        pointerID,
+        pointerStartPosition,
+        boardIsShifting: true,
+      });
+    }
+    default: {
+      const unknownAction: never = payload;
+      console.warn(
+        `unknown action: ${(unknownAction as {action: string}).action}`,
+      );
       return currentState;
     }
-
-    const droppedGameState = (
-      currentState.isCustomCreating
-        ? updateStateForDragEndInCustomCreating(currentState)
-        : updateStateForDragEndNotInCustomCreating(currentState)
-    ) as S;
-
-    const connectedPieceIDs = getConnectedPieceIDs({
-      pieces: droppedGameState.pieces,
-      gridSize: droppedGameState.gridSize,
-      draggedPieceID: dragState.pieceIDs[0],
-    });
-
-    return updateStateForDragStart<S>({
-      currentState: droppedGameState,
-      isPartOfCurrentDrag: (piece) => connectedPieceIDs.includes(piece.id),
-      pointerID: dragState.pointerID,
-      pointerStartPosition: dragState.pointer,
-      boardIsShifting: false,
-      previousDragState: dragState,
-    });
-  } else if (payload.action === "dragMove") {
-    // Fired on pointermove and on lostpointercapture.
-    const prevDrag = currentState.dragState;
-    if (prevDrag === undefined) {
-      return currentState;
-    }
-    const {pointer, destination} = payload;
-    return {
-      ...currentState,
-      dragState: {
-        ...prevDrag,
-        pointer,
-        destination: destination ?? prevDrag.destination,
-        dragHasMoved:
-          prevDrag.dragHasMoved ||
-          pointerHasMovedQ(prevDrag.pointerStartPosition, pointer),
-      },
-    };
-  } else if (payload.action === "dragEnd") {
-    // Fired on lostpointercapture, after `dragMove`.
-    //
-    // Drop all dragged pieces to `destination` and clear `dragState`.
-    if (currentState.isCustomCreating) {
-      return updateStateForDragEndInCustomCreating(currentState) as S;
-    }
-    return updateStateForDragEndNotInCustomCreating(currentState) as S;
-  } else if (payload.action === "shiftStart") {
-    // Fired on pointerdown in an empty square on the board.
-    //
-    // Initializes `dragState`. Starts a drag on all pieces that are on the board.
-    // Sets `destination` to where they currently are.
-    const {pointerID, pointerStartPosition} = payload;
-    return updateStateForDragStart({
-      currentState,
-      isPartOfCurrentDrag: (piece) => piece.boardTop !== undefined,
-      pointerID,
-      pointerStartPosition,
-      boardIsShifting: true,
-    });
   }
-  console.log(
-    `unknown action: ${(payload as unknown as {action: string}).action}`,
-  );
-  return currentState;
 }

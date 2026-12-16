@@ -11,8 +11,7 @@ function getPieceIDGrid(
     Array.from({length: gridSize}, () => []),
   );
 
-  for (let index = 0; index < pieces.length; index++) {
-    const piece = pieces[index];
+  for (const piece of pieces) {
     if (piece.boardTop === undefined || piece.boardLeft === undefined) {
       continue;
     }
@@ -20,10 +19,10 @@ function getPieceIDGrid(
     const letters = piece.letters;
     const id = piece.id;
     let top = piece.boardTop;
-    for (let rowIndex = 0; rowIndex < letters.length; rowIndex++) {
+    for (const letterRow of letters) {
       let left = piece.boardLeft;
-      for (let colIndex = 0; colIndex < letters[rowIndex].length; colIndex++) {
-        if (letters[rowIndex][colIndex]) {
+      for (const letter of letterRow) {
+        if (letter) {
           // to account for overlapping pieces, use array if IDs instead of singleton ID
           grid[top][left].push(id);
         }

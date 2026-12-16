@@ -40,7 +40,7 @@ describe("customDailyPuzzles", () => {
       // Just a warning for now
       if (Math.abs(expectedNumberLetters - numberLetters) > wiggleRoom) {
         console.warn(
-          `Custom puzzle for ${dateString} is more than ${wiggleRoom} letters off of the expected number of letters. (Has ${numberLetters}; expected ${expectedNumberLetters} +/ ${wiggleRoom})`,
+          `Custom puzzle for ${dateString} is more than ${String(wiggleRoom)} letters off of the expected number of letters. (Has ${String(numberLetters)}; expected ${String(expectedNumberLetters)} +/ ${String(wiggleRoom)})`,
         );
       }
     }

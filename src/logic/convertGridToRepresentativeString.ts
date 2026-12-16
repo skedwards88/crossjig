@@ -15,7 +15,7 @@ export function convertGridToRepresentativeString(
     throw new Error("Input cipherShift must be a single digit integer");
   }
 
-  let stringifiedGrid = `${cipherShift}`;
+  let stringifiedGrid = String(cipherShift);
   let spaceCount = 0;
 
   for (const row of grid) {
@@ -27,7 +27,7 @@ export function convertGridToRepresentativeString(
         // Otherwise, add the space count (if it is non-zero) and the letter to the string,
         // and reset the space count
         if (spaceCount) {
-          stringifiedGrid += spaceCount;
+          stringifiedGrid += String(spaceCount);
           spaceCount = 0;
         }
         const cipheredCharacter = cipherLetter(
@@ -41,7 +41,7 @@ export function convertGridToRepresentativeString(
 
   // If there are trailing spaces, add them to the string
   if (spaceCount) {
-    stringifiedGrid += spaceCount;
+    stringifiedGrid += String(spaceCount);
   }
 
   return stringifiedGrid;

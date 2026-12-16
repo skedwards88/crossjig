@@ -18,10 +18,11 @@ if (process.env["NODE_ENV"] !== "development" && "serviceWorker" in navigator) {
     navigator.serviceWorker
       .register(path, {scope})
       .then((registration) => {
+        // eslint-disable-next-line no-console
         console.log("SW registered: ", registration);
       })
-      .catch((registrationError) => {
-        console.log("SW registration failed: ", registrationError);
+      .catch((registrationError: unknown) => {
+        console.warn("SW registration failed: ", registrationError);
       });
   });
 }

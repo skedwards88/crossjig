@@ -39,7 +39,7 @@ export default function DragShadow({
       if (grid[rowIndex][colIndex] > 0) {
         squares.push(
           <DragShadowSquare
-            key={`${rowIndex}-${colIndex}`}
+            key={`${String(rowIndex)}-${String(colIndex)}`}
             rowIndex={rowIndex}
             colIndex={colIndex}
           />,

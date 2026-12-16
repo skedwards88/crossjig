@@ -15,7 +15,7 @@ export function generateAdventurePuzzle(
   return generatePuzzle({
     gridSize: getGridSizeForLetters(minLetters),
     minLetters,
-    seed: `${seed}-level${levelIndex}`,
+    seed: `${seed}-level${String(levelIndex)}`,
   });
 }
 

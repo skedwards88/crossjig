@@ -19,8 +19,8 @@ export default function CustomShare({
       <div id="custom-message-buttons">
         <button
           onClick={() => {
-            navigator.clipboard.writeText(link).catch((error) => {
-              console.log("Error copying", error);
+            navigator.clipboard.writeText(link).catch((error: unknown) => {
+              console.warn("Error copying", error);
             });
           }}
         >

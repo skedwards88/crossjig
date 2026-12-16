@@ -39,7 +39,7 @@ export default function GameOver({
         >
           {isLastLevel
             ? "Finish Adventure"
-            : `Continue to Level ${gameState.currentLevel + 2}`}
+            : `Continue to Level ${String(gameState.currentLevel + 2)}`}
         </button>
       </div>
     );
@@ -85,7 +85,7 @@ export default function GameOver({
           url: "https://crossjig.com",
           seed: gameState.isCustom
             ? `custom-${gameState.seed}`
-            : `${gameState.seed}_${gameState.numLetters}`,
+            : `${gameState.seed}_${String(gameState.numLetters)}`,
         })}
         userId={userId}
         sessionId={sessionId}

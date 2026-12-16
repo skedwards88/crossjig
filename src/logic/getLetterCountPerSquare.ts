@@ -12,10 +12,10 @@ export function getLetterCountPerSquare<
   for (const piece of pieces) {
     const letters = piece.letters;
     let top = piece.boardTop ?? piece.dragGroupTop;
-    for (let rowIndex = 0; rowIndex < letters.length; rowIndex++) {
+    for (const letterRow of letters) {
       let left = piece.boardLeft ?? piece.dragGroupLeft;
-      for (let colIndex = 0; colIndex < letters[rowIndex].length; colIndex++) {
-        if (letters[rowIndex][colIndex]) {
+      for (const letter of letterRow) {
+        if (letter) {
           grid[top][left]++;
         }
         left++;

@@ -62,7 +62,7 @@ export default function Pool<T extends PieceInGame | PieceInCustom>({
       ...draggedPieces.map((piece) => (
         <div className="pool-slot shadow" key={piece.id}>
           <DragShadow
-            key={`shadow-piece-${piece.id}`}
+            key={`shadow-piece-${String(piece.id)}`}
             grid={getLetterCountPerSquare(
               piece.letters.length,
               piece.letters[0].length,
@@ -81,7 +81,7 @@ export function dragDestinationInPool(
   pointer: Position,
 ): DragDestinationPool | undefined {
   const poolElement =
-    document.getElementById("pool") || document.getElementById("result");
+    document.getElementById("pool") ?? document.getElementById("result");
   const poolRect = poolElement.getBoundingClientRect();
   if (
     poolRect.left <= pointer.x &&

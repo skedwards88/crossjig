@@ -14,7 +14,7 @@ export function parseUrlQuery():
       seed: query.substring("custom-".length),
       numLetters: undefined,
     };
-  } else if (query) {
+  } else if (query != null) {
     const [seed, numLetters] = query.split("_");
     return {isCustom: false, seed, numLetters: parseInt(numLetters)};
   }

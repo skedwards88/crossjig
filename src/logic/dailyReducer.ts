@@ -9,10 +9,10 @@ import {gameReducer, type GameReducerPayload} from "./gameReducer";
 function getNewDailyStats(currentState: GameStateDaily): Stats | undefined {
   const today = new Date();
   const lastDateWon = currentState.stats.lastDateWon;
-  const wonYesterday = lastDateWon && isYesterday(lastDateWon);
+  const wonYesterday = lastDateWon != null && isYesterday(lastDateWon);
 
   // exit early if we already recorded stats for today
-  const wonToday = lastDateWon && isToday(lastDateWon);
+  const wonToday = lastDateWon != null && isToday(lastDateWon);
   if (wonToday) {
     return;
   }
@@ -81,8 +81,8 @@ export function dailyReducer(
     });
   } else if (payload.action === "clearStreakIfNeeded") {
     const lastDateWon = currentState.stats.lastDateWon;
-    const wonYesterday = lastDateWon && isYesterday(lastDateWon);
-    const wonToday = lastDateWon && isToday(lastDateWon);
+    const wonYesterday = lastDateWon != null && isYesterday(lastDateWon);
+    const wonToday = lastDateWon != null && isToday(lastDateWon);
 
     if (wonYesterday || wonToday) {
       // if won in the past day, don't need to clear the streak

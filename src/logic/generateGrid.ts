@@ -108,44 +108,32 @@ export function generateGrid({
         .sort((a, b) => a[0] - b[0]) // sort in order of lowest to highest letter count
         .map((countAndIndex) => countAndIndex[1]); // just care about the indexes
 
-      for (
-        let metaIndex = 0;
-        metaIndex < rowIndexesByCounts.length;
-        metaIndex++
-      ) {
+      for (const rowIndex of rowIndexesByCounts) {
         let matchingWord;
         let startPosition;
         // Get each regex pattern that could make a new word in the row, along with the starting index for the pattern
-        let patterns = getPatternsForRow(
-          grid,
-          rowIndexesByCounts[metaIndex],
-          minWordLength,
-        );
+        let patterns = getPatternsForRow(grid, rowIndex, minWordLength);
         patterns = shuffleArray(patterns, pseudoRandomGenerator);
-        for (
-          let patternIndex = 0;
-          patternIndex < patterns.length;
-          patternIndex++
-        ) {
+        for (const patternInfo of patterns) {
           let pattern;
-          [pattern, startPosition] = patterns[patternIndex];
+          [pattern, startPosition] = patternInfo;
           [matchingWord, wordList] = removeWordThatMatches(pattern, wordList);
 
-          if (matchingWord) {
+          if (matchingWord != null) {
             // inject the word into the grid
             for (
               let index = startPosition;
               index < startPosition + matchingWord.length;
               index++
             ) {
-              grid[rowIndexesByCounts[metaIndex]][index] = matchingWord[
+              grid[rowIndex][index] = matchingWord[
                 index - startPosition
               ] as Letter;
             }
             break;
           }
         }
-        if (matchingWord) {
+        if (matchingWord != null) {
           break;
         }
       }

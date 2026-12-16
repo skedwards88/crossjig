@@ -52,6 +52,7 @@ describe("isStats", () => {
     expect(isStats(JSON.parse(JSON.stringify(validStats)))).toBe(true);
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
   test.each([null, undefined, 1, "test", true, [], (): void => {}])(
     "non-object input is invalid: %p",
     (input) => {
@@ -60,12 +61,14 @@ describe("isStats", () => {
   );
 
   test.each(
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
     Object.keys(validStats).filter(
       (key) => key !== "lastDateWon",
     ) as (keyof Stats)[],
   )("missing non-optional key is invalid: %s", (key) => {
     const clone = structuredClone(validStats);
 
+    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
     delete clone[key];
     expect(isStats(clone)).toBe(false);
   });

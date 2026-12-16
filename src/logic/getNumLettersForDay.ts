@@ -1,9 +1,7 @@
 import type {DayNumber} from "../Types";
 
 export function getNumLettersForDay(dayNumber?: DayNumber): number {
-  if (dayNumber === undefined) {
-    dayNumber = new Date().getDay() as DayNumber; // typecast since ts doesn't know that getDay only returns these numbers
-  }
+  dayNumber ??= new Date().getDay() as DayNumber; // typecast since ts doesn't know that getDay only returns these numbers
 
   const wordLengths = [
     60, // Sunday

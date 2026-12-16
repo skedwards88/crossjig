@@ -40,7 +40,7 @@ function StatBar({
       <div
         className="statsWon"
         style={{
-          width: `${100 * (won / maxDays) || 0}%`,
+          width: `${String(100 * (won / maxDays) || 0)}%`,
         }}
       />
     </div>
@@ -93,22 +93,23 @@ export default function Stats({
     <div className="App stats">
       <div>
         <StatsNumber
-          formattedNumber={`${stats.streak}`}
+          formattedNumber={String(stats.streak)}
           text="daily challenge streak"
         />
 
         {stats.streak ? (
           <StatsNumber
-            formattedNumber={`${Math.round(
-              (100 * stats.numHintlessInStreak) / stats.streak,
+            formattedNumber={`${String(
+              Math.round((100 * stats.numHintlessInStreak) / stats.streak),
             )}%`}
             text="streak without hints"
           />
-        ) : (
-          <></>
-        )}
+        ) : null}
 
-        <StatsNumber formattedNumber={`${stats.maxStreak}`} text="max streak" />
+        <StatsNumber
+          formattedNumber={String(stats.maxStreak)}
+          text="max streak"
+        />
       </div>
 
       <div id="statsDistribution">

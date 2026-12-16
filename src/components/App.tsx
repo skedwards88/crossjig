@@ -647,7 +647,7 @@ export default function App(): React.JSX.Element {
         />
       );
 
-    default:
+    case "game":
       return (
         <div className="App" id="crossjig">
           <ControlBar
@@ -665,5 +665,11 @@ export default function App(): React.JSX.Element {
           />
         </div>
       );
+
+    default: {
+      const exhaustiveCheck: never = display;
+
+      throw new Error(`Invalid display type ${String(exhaustiveCheck)}`);
+    }
   }
 }

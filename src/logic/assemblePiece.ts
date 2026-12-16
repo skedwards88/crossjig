@@ -24,10 +24,8 @@ export function assemblePiece({
   const grid: LetterOrEmpty[][] = Array.from({length: numRows}, () =>
     Array.from({length: numCols}, () => ""),
   );
-  for (let pieceIndex = 0; pieceIndex < pieceData.length; pieceIndex++) {
-    grid[pieceData[pieceIndex].top + topAdjust][
-      pieceData[pieceIndex].left + leftAdjust
-    ] = pieceData[pieceIndex].letter;
+  for (const piece of pieceData) {
+    grid[piece.top + topAdjust][piece.left + leftAdjust] = piece.letter;
   }
   return {
     letters: grid,

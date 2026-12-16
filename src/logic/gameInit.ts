@@ -84,17 +84,15 @@ function randomInit({
   if (
     savedState &&
     // If a seed was given, it must match the saved seed in order to use saved state
-    (!seed || savedState.seed === seed) &&
+    (seed == null || savedState.seed === seed) &&
     !savedState.gameIsSolved
   ) {
     return {...savedState, isResumedFromSave: true};
   }
 
-  if (!seed) {
-    seed = getRandomSeed();
-  }
+  seed ??= getRandomSeed();
 
-  const minLetters = numLetters || savedState?.numLetters || 30;
+  const minLetters = numLetters ?? savedState?.numLetters ?? 30;
 
   const gridSize = getGridSizeForLetters(minLetters);
 
@@ -197,8 +195,8 @@ function customInit({
 
   // Custom puzzles can exceed the min/max letters used for a randomly generated game. Constrain minLetters in this cases so that future randomly generated games don't use these extreme values.
   const minLetters =
-    (numLetters && Math.min(Math.max(numLetters, 20), 60)) ||
-    (savedState && Math.min(Math.max(savedState.numLetters, 20), 60)) ||
+    (numLetters && Math.min(Math.max(numLetters, 20), 60)) ??
+    (savedState && Math.min(Math.max(savedState.numLetters, 20), 60)) ??
     30;
   const gridSize = getGridSizeForLetters(minLetters);
 
@@ -383,19 +381,19 @@ export function gameInit({
     return dailyInit({useSaved});
   } else if (isCustom) {
     return customInit({
-      ...(seed && {seed}),
+      ...(seed != null && {seed}),
       ...(useSaved && {useSaved}),
-      ...(numLetters && {numLetters}),
+      ...(numLetters != null && {numLetters}),
     });
   } else if (isAdventure) {
     return adventureInit({
-      ...(seed && {seed}),
+      ...(seed != null && {seed}),
       ...(useSaved && {useSaved}),
     });
   }
   return randomInit({
-    ...(seed && {seed}),
+    ...(seed != null && {seed}),
     ...(useSaved && {useSaved}),
-    ...(numLetters && {numLetters}),
+    ...(numLetters != null && {numLetters}),
   });
 }

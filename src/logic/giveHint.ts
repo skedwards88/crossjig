@@ -55,7 +55,7 @@ function getCommonestRealignment(
   > = {};
 
   realignments.forEach(({topDiff, leftDiff}) => {
-    const realignmentKey = `${topDiff}|${leftDiff}`;
+    const realignmentKey = `${String(topDiff)}|${String(leftDiff)}`;
 
     const newTally = (realignmentTally[realignmentKey]?.tally ?? 0) + 1;
 
@@ -95,12 +95,8 @@ export function giveHint(currentState: GameState): PieceInGame[] {
   // (During realignment, each board piece will be aligned to its official solution adjusted by this shift)
   let shiftLeft: number | undefined;
   let shiftUp: number | undefined;
-  outerLoop: for (
-    let pieceIndex = 0;
-    pieceIndex < pieces.length;
-    pieceIndex++
-  ) {
-    const {boardLeft, boardTop} = pieces[pieceIndex];
+  outerLoop: for (const piece of pieces) {
+    const {boardLeft, boardTop} = piece;
 
     // if the piece is not on the board, skip to the next piece
     if (boardLeft === undefined || boardTop === undefined) {
@@ -110,9 +106,7 @@ export function giveHint(currentState: GameState): PieceInGame[] {
     // if the piece is on the board, check whether it (or any of its duplicates) is within the shift range
     // (i.e. if the diff between the piece's actual position and its official solution position is <= the maximum amount that the official solution can shift)
     // if yes, set the shift and break loop
-    for (const duplicatePieceIndex of groupedPieceIndexes[
-      pieceToKey(pieces[pieceIndex])
-    ]) {
+    for (const duplicatePieceIndex of groupedPieceIndexes[pieceToKey(piece)]) {
       const {solutionLeft, solutionTop} = pieces[duplicatePieceIndex];
 
       const actualShiftLeft = solutionLeft - boardLeft;

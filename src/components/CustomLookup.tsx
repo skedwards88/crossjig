@@ -49,7 +49,7 @@ function getMatches(lookupString: string): ReactNode {
     }
     return `No matches found.\n\nTry a different sequence of letters and wildcards.`;
   }
-  return matches.map((match, index) => <div key={index}>{match}</div>);
+  return matches.map((match) => <div key={match}>{match}</div>);
 }
 
 export default function CustomLookup({

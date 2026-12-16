@@ -136,8 +136,8 @@ export default function Piece<T extends PieceInGame | PieceInCustom>({
     | React.Dispatch<DailyReducerPayload>
     | React.Dispatch<CustomCreationReducerPayload>;
 }): React.JSX.Element {
-  const isOnBoard = where == "board";
-  const isDragging = where == "drag";
+  const isOnBoard = where === "board";
+  const isDragging = where === "drag";
   const letters = piece.letters;
   const letterElements = [];
   const borderElements = [];
@@ -147,7 +147,7 @@ export default function Piece<T extends PieceInGame | PieceInCustom>({
       if (letter) {
         letterElements.push(
           <Letter
-            key={`${piece.id}-${rowIndex}-${colIndex}`}
+            key={`${String(piece.id)}-${String(rowIndex)}-${String(colIndex)}`}
             pieceID={piece.id}
             letter={letter}
             pieceRowIndex={rowIndex}
@@ -198,32 +198,32 @@ export default function Piece<T extends PieceInGame | PieceInCustom>({
     gridRow: "",
     gridColumn: "",
   };
-  const nrows = letters.length;
-  const ncols = letters[0].length;
+  const numRows = letters.length;
+  const numCols = letters[0].length;
   if (isOnBoard) {
-    layoutStyle.gridRow = `${
-      (piece as PieceInBoard).boardTop + 1
-    } / span ${nrows}`;
-    layoutStyle.gridColumn = `${
-      (piece as PieceInBoard).boardLeft + 1
-    } / span ${ncols}`;
+    layoutStyle.gridRow = `${String(
+      (piece as PieceInBoard).boardTop + 1,
+    )} / span ${String(numRows)}`;
+    layoutStyle.gridColumn = `${String(
+      (piece as PieceInBoard).boardLeft + 1,
+    )} / span ${String(numCols)}`;
   } else if (isDragging) {
-    layoutStyle.gridRow = `${
-      (piece as PieceInDrag).dragGroupTop + 1
-    } / span ${nrows}`;
-    layoutStyle.gridColumn = `${
-      (piece as PieceInDrag).dragGroupLeft + 1
-    } / span ${ncols}`;
+    layoutStyle.gridRow = `${String(
+      (piece as PieceInDrag).dragGroupTop + 1,
+    )} / span ${String(numRows)}`;
+    layoutStyle.gridColumn = `${String(
+      (piece as PieceInDrag).dragGroupLeft + 1,
+    )} / span ${String(numCols)}`;
   }
 
   return (
     <div
-      id={`piece-${piece.id}`}
+      id={`piece-${String(piece.id)}`}
       className="piece"
       style={
         {
-          "--grid-rows": `${letters.length}`,
-          "--grid-columns": `${letters[0].length}`,
+          "--grid-rows": String(letters.length),
+          "--grid-columns": String(letters[0].length),
           ...layoutStyle,
         } as CSSPropertiesWithVars
       }

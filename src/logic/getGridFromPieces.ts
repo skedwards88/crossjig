@@ -36,9 +36,9 @@ export function getGridFromPieces({
     if (
       !solution &&
       (!("boardTop" in piece) ||
-        piece.boardTop == undefined ||
+        piece.boardTop === undefined ||
         !("boardLeft" in piece) ||
-        piece.boardLeft == undefined)
+        piece.boardLeft === undefined)
     ) {
       continue;
     }
@@ -46,16 +46,16 @@ export function getGridFromPieces({
     let top = solution
       ? (piece as PieceWithoutLocation).solutionTop
       : (piece as PieceInBoard | PieceInCustomBoard).boardTop;
-    for (let rowIndex = 0; rowIndex < letters.length; rowIndex++) {
+    for (const letterRow of letters) {
       let left = solution
         ? (piece as PieceWithoutLocation).solutionLeft
         : (piece as PieceInBoard).boardLeft;
-      for (let colIndex = 0; colIndex < letters[rowIndex].length; colIndex++) {
-        if (letters[rowIndex][colIndex]) {
-          if (grid[top][left] == undefined) {
+      for (const letter of letterRow) {
+        if (letter) {
+          if (grid[top][left] === undefined) {
             throw new Error("A piece falls outside of the grid boundary.");
           }
-          grid[top][left] = letters[rowIndex][colIndex];
+          grid[top][left] = letter;
         }
         left += 1;
       }
