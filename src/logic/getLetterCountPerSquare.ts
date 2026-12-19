@@ -2,9 +2,13 @@ import type {PieceInBoard, PieceInDrag} from "../Types";
 import type {PieceInCustomBoard, PieceInCustomDrag} from "./customCreationInit";
 
 // Returns a grid with the number of letters at each location in the grid
-export function getLetterCountPerSquare<
-  T extends PieceInBoard | PieceInDrag | PieceInCustomBoard | PieceInCustomDrag,
->(height: number, width: number, pieces: T[]): number[][] {
+export function getLetterCountPerSquare(
+  height: number,
+  width: number,
+  pieces: (
+    PieceInBoard | PieceInDrag | PieceInCustomBoard | PieceInCustomDrag
+  )[],
+): number[][] {
   const grid = Array(height)
     .fill(undefined)
     .map(() => Array<number>(width).fill(0));

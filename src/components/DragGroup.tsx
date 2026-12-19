@@ -20,7 +20,7 @@ import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {AdventureReducerPayload} from "../logic/adventure";
 
 // This component is mounted each time a drag starts.
-export default function DragGroup<T extends PieceInGame | PieceInCustom>({
+export default function DragGroup({
   dispatchGameState,
   dragState,
   pieces,
@@ -32,12 +32,12 @@ export default function DragGroup<T extends PieceInGame | PieceInCustom>({
     | React.Dispatch<DailyReducerPayload>
     | React.Dispatch<CustomCreationReducerPayload>;
   dragState: DragState;
-  pieces: T[];
+  pieces: (PieceInGame | PieceInCustom)[];
   gridSize: number;
 }): React.JSX.Element {
   const boardIsShifting = dragState.boardIsShifting;
   const draggedPieces = pieces.filter(
-    (piece): piece is T & (PieceInDrag | PieceInCustomDrag) =>
+    (piece): piece is PieceInDrag | PieceInCustomDrag =>
       dragState.pieceIDs.includes(piece.id),
   );
 
@@ -176,7 +176,7 @@ export default function DragGroup<T extends PieceInGame | PieceInCustom>({
   );
 }
 
-function getDragDestination<T extends PieceInGame | PieceInCustom>({
+function getDragDestination({
   dragState,
   pointer,
   gridSize,
@@ -185,7 +185,7 @@ function getDragDestination<T extends PieceInGame | PieceInCustom>({
   dragState: DragState;
   pointer: Position;
   gridSize: number;
-  pieces: T[];
+  pieces: (PieceInGame | PieceInCustom)[];
 }): DragDestination | undefined {
   let destination = undefined;
   if (!dragState.boardIsShifting) {

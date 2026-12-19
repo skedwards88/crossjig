@@ -44,7 +44,7 @@ export function makePieces(grid: LetterOrEmpty[][]): PieceWithoutLocation[] {
             const [rowOffset, colOffset] = direction;
             // if there is a letter
             if (
-              remainingGrid?.[rowIndex + surroundedPieceRow + rowOffset]?.[
+              remainingGrid[rowIndex + surroundedPieceRow + rowOffset]?.[
                 colIndex + surroundedPieceCol + colOffset
               ]
             ) {

@@ -67,7 +67,7 @@ export function generatePuzzle({
       maxShiftDown++;
       maxShiftLeft++;
       maxShiftUp++;
-      gridSize = gridSize + 2;
+      const paddedGridSize = gridSize + 2;
       pieceData = pieceData.map((piece) => {
         return {
           ...piece,
@@ -77,7 +77,7 @@ export function generatePuzzle({
       });
 
       return {
-        gridSize,
+        gridSize: paddedGridSize,
         pieces: pieceData,
         maxShiftLeft,
         maxShiftRight,

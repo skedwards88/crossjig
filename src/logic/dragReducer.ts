@@ -322,9 +322,9 @@ function getDragPointerOffset<T extends PieceInGame | PieceInCustom>({
   ) {
     // If we were previously just dragging one piece and have now potentially expanded to drag multiple pieces,
     // use previous pointerOffset, adjusted for the different group of pieces we have now.
-    const previousPiece = currentPieces.filter(
+    const previousPiece = currentPieces.find(
       (piece) => piece.id === previousDragState.pieceIDs[0],
-    )[0] as PieceInBoard; // typecasting to narrow from Piece to PieceInBoard since only pieces in the board are part of a multi-drag
+    ) as PieceInBoard; // typecasting to narrow from Piece to PieceInBoard since only pieces in the board are part of a multi-drag
     const extraSquaresLeft = previousPiece.boardLeft - dragGroupBoardLeft;
     const extraSquaresTop = previousPiece.boardTop - dragGroupBoardTop;
     const boardRect = document.getElementById("board").getBoundingClientRect(); // todo later should use ref and pass board rect to this function instead
@@ -378,29 +378,39 @@ function updateStateForDragEndNotInCustomCreating<S extends GameState>(
   const draggedPieceIDs = currentState.dragState.pieceIDs;
   let mapper;
   if (destination.where === "board") {
-    mapper = (piece: PieceInGame): PieceInGame =>
-      draggedPieceIDs.includes(piece.id)
-        ? ({
-            ...piece,
-            boardTop: destination.top + (piece as PieceInDrag).dragGroupTop,
-            boardLeft: destination.left + (piece as PieceInDrag).dragGroupLeft,
-            dragGroupTop: undefined,
-            dragGroupLeft: undefined,
-          } as PieceInBoard)
-        : piece;
+    mapper = (piece: PieceInGame): PieceInGame => {
+      if (draggedPieceIDs.includes(piece.id)) {
+        return {
+          ...piece,
+          boardTop: destination.top + (piece as PieceInDrag).dragGroupTop,
+          boardLeft: destination.left + (piece as PieceInDrag).dragGroupLeft,
+          dragGroupTop: undefined,
+          dragGroupLeft: undefined,
+        } as PieceInBoard;
+      }
+      return piece;
+    };
   } else {
     let poolIndex = destination.index;
-    mapper = (piece: PieceInGame): PieceInGame =>
-      draggedPieceIDs.includes(piece.id)
-        ? ({
-            ...piece,
-            poolIndex: poolIndex++,
-            dragGroupTop: undefined,
-            dragGroupLeft: undefined,
-          } as PieceInPool)
-        : piece.poolIndex !== undefined && piece.poolIndex >= destination.index
-          ? {...piece, poolIndex: piece.poolIndex + draggedPieceIDs.length}
-          : piece;
+    mapper = (piece: PieceInGame): PieceInGame => {
+      if (draggedPieceIDs.includes(piece.id)) {
+        return {
+          ...piece,
+          poolIndex: poolIndex++,
+          dragGroupTop: undefined,
+          dragGroupLeft: undefined,
+        } as PieceInPool;
+      }
+
+      if (
+        piece.poolIndex !== undefined &&
+        piece.poolIndex >= destination.index
+      ) {
+        return {...piece, poolIndex: piece.poolIndex + draggedPieceIDs.length};
+      }
+
+      return piece;
+    };
   }
   return updateCompletionState({
     ...currentState,
@@ -421,84 +431,105 @@ function updateStateForDragEndInCustomCreating(
   const origin = currentState.dragState.origin;
   const draggedPieceIDs = currentState.dragState.pieceIDs;
   const newPieces: PieceInCustom[] = [];
-  if (destination.where === "board") {
-    let maxID = Math.max(...currentState.pieces.map((piece) => piece.id));
 
-    // Any letters dropped on the board will overwrite anything at that position
-    // (this is a deviation from the standard game)
-    const overwrittenPositions: [number, number][] = [];
-    for (const piece of currentState.pieces) {
-      if (draggedPieceIDs.includes(piece.id)) {
-        overwrittenPositions.push([
-          destination.top + (piece as PieceInCustomDrag).dragGroupTop,
-          destination.left + (piece as PieceInCustomDrag).dragGroupLeft,
-        ]);
-      }
-    }
+  // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check
+  switch (true) {
+    case destination.where === "board" && origin.where === "pool":
+    case destination.where === "board" && origin.where === "board":
+      {
+        let maxID = Math.max(...currentState.pieces.map((piece) => piece.id));
 
-    for (const piece of currentState.pieces) {
-      if (draggedPieceIDs.includes(piece.id)) {
-        newPieces.push({
-          ...piece,
-          boardTop: destination.top + (piece as PieceInCustomDrag).dragGroupTop,
-          boardLeft:
-            destination.left + (piece as PieceInCustomDrag).dragGroupLeft,
-          dragGroupTop: undefined,
-          dragGroupLeft: undefined,
-          poolIndex: undefined,
-        });
-
-        // If dragging from pool to board, also add a replacement to the pool
-        if (origin.where === "pool") {
-          maxID++;
-          newPieces.push({
-            ...piece,
-            dragGroupTop: undefined,
-            dragGroupLeft: undefined,
-            boardTop: undefined,
-            boardLeft: undefined,
-            poolIndex: origin.index,
-            id: maxID,
-          });
+        // Any letters dropped on the board will overwrite anything at that position
+        // (this is a deviation from the standard game)
+        const overwrittenPositions: [number, number][] = [];
+        for (const piece of currentState.pieces) {
+          if (draggedPieceIDs.includes(piece.id)) {
+            overwrittenPositions.push([
+              destination.top + (piece as PieceInCustomDrag).dragGroupTop,
+              destination.left + (piece as PieceInCustomDrag).dragGroupLeft,
+            ]);
+          }
         }
-      } else if (
-        piece.letters[0][0] !== "" &&
-        !overwrittenPositions.some(
-          (position) =>
-            position[0] === piece.boardTop && position[1] == piece.boardLeft,
-        )
-      ) {
-        newPieces.push(piece);
+
+        for (const piece of currentState.pieces) {
+          if (draggedPieceIDs.includes(piece.id)) {
+            newPieces.push({
+              ...piece,
+              boardTop:
+                destination.top + (piece as PieceInCustomDrag).dragGroupTop,
+              boardLeft:
+                destination.left + (piece as PieceInCustomDrag).dragGroupLeft,
+              dragGroupTop: undefined,
+              dragGroupLeft: undefined,
+              poolIndex: undefined,
+            });
+
+            // If dragging from pool to board, also add a replacement to the pool
+            if (origin.where === "pool") {
+              maxID++;
+              newPieces.push({
+                ...piece,
+                dragGroupTop: undefined,
+                dragGroupLeft: undefined,
+                boardTop: undefined,
+                boardLeft: undefined,
+                poolIndex: origin.index,
+                id: maxID,
+              });
+            }
+          } else if (
+            piece.letters[0][0] !== "" &&
+            !overwrittenPositions.some(
+              (position) =>
+                position[0] === piece.boardTop &&
+                position[1] === piece.boardLeft,
+            )
+          ) {
+            newPieces.push(piece);
+          }
+        }
       }
-    }
-  }
-  // If dragging from board to pool, clear the piece from the board but don't add it to the pool
-  else if (destination.where === "pool" && origin.where === "board") {
-    for (const piece of currentState.pieces) {
-      if (draggedPieceIDs.includes(piece.id)) {
-        continue;
-      } else if (piece.letters[0][0] !== "") {
-        newPieces.push(piece);
+
+      break;
+
+    case destination.where === "pool" && origin.where === "board":
+      {
+        // If dragging from board to pool, clear the piece from the board but don't add it to the pool
+        for (const piece of currentState.pieces) {
+          if (draggedPieceIDs.includes(piece.id)) {
+            continue;
+          } else if (piece.letters[0][0] !== "") {
+            newPieces.push(piece);
+          }
+        }
       }
-    }
-  }
-  // If dragging from pool to pool, readd the piece to the pool at its original position
-  // (and get rid of the empty placeholder piece)
-  else if (destination.where === "pool" && origin.where === "pool") {
-    for (const piece of currentState.pieces) {
-      if (draggedPieceIDs.includes(piece.id)) {
-        newPieces.push({
-          ...piece,
-          poolIndex: origin.index,
-          dragGroupTop: undefined,
-          dragGroupLeft: undefined,
-          boardTop: undefined,
-          boardLeft: undefined,
-        });
-      } else if (piece.letters[0][0] !== "") {
-        newPieces.push(piece);
+      break;
+
+    case destination.where === "pool" && origin.where === "pool":
+      {
+        // If dragging from pool to pool, readd the piece to the pool at its original position
+        // (and get rid of the empty placeholder piece)
+
+        for (const piece of currentState.pieces) {
+          if (draggedPieceIDs.includes(piece.id)) {
+            newPieces.push({
+              ...piece,
+              poolIndex: origin.index,
+              dragGroupTop: undefined,
+              dragGroupLeft: undefined,
+              boardTop: undefined,
+              boardLeft: undefined,
+            });
+          } else if (piece.letters[0][0] !== "") {
+            newPieces.push(piece);
+          }
+        }
       }
-    }
+
+      break;
+
+    default:
+      throw new Error("Unhandled movement");
   }
 
   return {

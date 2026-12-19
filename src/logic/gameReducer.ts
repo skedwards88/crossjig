@@ -46,7 +46,7 @@ export function gameReducer<S extends GameState>(
   payload: GameReducerPayload,
 ): S {
   if (payload.action === "newGame") {
-    if ("isCustom" in payload && payload.isCustom) {
+    if ("isCustom" in payload) {
       return gameInit({
         isCustom: true,
         seed: payload.seed,

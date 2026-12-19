@@ -1,4 +1,4 @@
-import type {GameState, PieceInBoard, PieceInGame} from "../Types";
+import type {GameState, PieceInGame} from "../Types";
 import {getConnectedPieceIDs} from "./getConnectedPieceIDs";
 
 function pieceToKey(piece: PieceInGame): string {
@@ -57,13 +57,11 @@ function getCommonestRealignment(
   realignments.forEach(({topDiff, leftDiff}) => {
     const realignmentKey = `${String(topDiff)}|${String(leftDiff)}`;
 
-    const newTally = (realignmentTally[realignmentKey]?.tally ?? 0) + 1;
+    realignmentTally[realignmentKey] ??= {topDiff, leftDiff, tally: 0};
 
-    if (realignmentTally[realignmentKey]) {
-      realignmentTally[realignmentKey].tally = newTally;
-    } else {
-      realignmentTally[realignmentKey] = {topDiff, leftDiff, tally: newTally};
-    }
+    const newTally = realignmentTally[realignmentKey].tally + 1;
+
+    realignmentTally[realignmentKey].tally = newTally;
 
     if (newTally > highestTally) {
       commonestRealignmentTop = topDiff;
@@ -84,11 +82,10 @@ export function giveHint(currentState: GameState): PieceInGame[] {
   const groupedPieceIndexes: Record<string, number[]> = {};
   pieces.forEach((piece, index) => {
     const key = pieceToKey(piece);
-    if (groupedPieceIndexes[key]) {
-      groupedPieceIndexes[key].push(index);
-    } else {
-      groupedPieceIndexes[key] = [index];
-    }
+
+    groupedPieceIndexes[key] ??= [];
+
+    groupedPieceIndexes[key].push(index);
   });
 
   // Check each piece until we find one on the board within the shift range
@@ -99,7 +96,7 @@ export function giveHint(currentState: GameState): PieceInGame[] {
     const {boardLeft, boardTop} = piece;
 
     // if the piece is not on the board, skip to the next piece
-    if (boardLeft === undefined || boardTop === undefined) {
+    if (boardLeft === undefined) {
       continue;
     }
 
@@ -185,7 +182,7 @@ export function giveHint(currentState: GameState): PieceInGame[] {
     const {boardLeft, boardTop} = pieces[pieceIndex];
 
     // if the piece is not on the board, skip to the next piece
-    if (boardLeft === undefined || boardTop === undefined) {
+    if (boardLeft === undefined) {
       return;
     }
 
@@ -196,9 +193,7 @@ export function giveHint(currentState: GameState): PieceInGame[] {
   duplicateGroupedIndexes.forEach((duplicateGroup) => {
     // Find the duplicates within the duplicate group that are on the board
     const boardPieceIndexes = duplicateGroup.filter(
-      (pieceIndex) =>
-        pieces[pieceIndex].boardTop != null &&
-        pieces[pieceIndex].boardLeft != null,
+      (pieceIndex) => pieces[pieceIndex].boardLeft != null,
     );
 
     // if none of the pieces in the duplicate group are on the board, continue
@@ -222,7 +217,12 @@ export function giveHint(currentState: GameState): PieceInGame[] {
       .filter((i) => i != null);
 
     boardPieceIndexes.forEach((boardPieceIndex) => {
-      const {boardLeft, boardTop} = pieces[boardPieceIndex] as PieceInBoard;
+      const {boardLeft, boardTop} = pieces[boardPieceIndex];
+
+      // shouldn't get hit but required for TS
+      if (boardLeft === undefined) {
+        throw new Error("piece not in board");
+      }
 
       const connectedPieceIds = getConnectedPieceIDs({
         pieces,
@@ -271,18 +271,30 @@ export function giveHint(currentState: GameState): PieceInGame[] {
       );
 
       // Remove the best fit from the unresolved group
-      const bestFitIndex = unresolvedDuplicates.shift()!;
+      const bestFitIndex = unresolvedDuplicates.shift();
+
+      // shouldn't get hit but required for TS
+      if (bestFitIndex == null) {
+        throw new Error("bestFitIndex undefined");
+      }
 
       applyRealignment(bestFitIndex, boardLeft, boardTop);
     });
 
     // Move the remaining ones to the pool
     unresolvedDuplicates.forEach((pieceIndex) => {
+      const poolIndex = poolIndexes.shift();
+
+      // shouldn't get hit but required for TS
+      if (poolIndex == null) {
+        throw new Error("poolIndex undefined");
+      }
+
       realignedPieces[pieceIndex] = {
         ...pieces[pieceIndex],
         boardLeft: undefined,
         boardTop: undefined,
-        poolIndex: poolIndexes.shift()!,
+        poolIndex,
         dragGroupTop: undefined,
         dragGroupLeft: undefined,
       };
@@ -296,10 +308,10 @@ export function giveHint(currentState: GameState): PieceInGame[] {
       pieceIndex < realignedPieces.length;
       pieceIndex++
     ) {
-      const {boardLeft, boardTop, solutionLeft, solutionTop} =
+      const {boardLeft, solutionLeft, solutionTop} =
         realignedPieces[pieceIndex];
       // if the piece is not on the board, add it to the board and break the loop
-      if (boardLeft === undefined || boardTop === undefined) {
+      if (boardLeft === undefined) {
         realignedPieces[pieceIndex] = {
           ...realignedPieces[pieceIndex],
           boardLeft: solutionLeft - effectiveShiftLeft,

@@ -100,10 +100,11 @@ export default function App(): React.JSX.Element {
     saveToStorage("crossjigHasSeenWhatsNew20240909", hasSeenWhatsNew);
   }, [hasSeenWhatsNew]);
 
-  const [lastVisited] = React.useState<string>(getSeedFromDate());
+  const [currentYYYYMMDD, setCurrentYYYYMMDD] = React.useState(getSeedFromDate);
+
   React.useEffect(() => {
-    saveToStorage("crossjigLastVisited", lastVisited);
-  }, [lastVisited]);
+    saveToStorage("crossjigLastVisited", currentYYYYMMDD);
+  }, [currentYYYYMMDD]);
 
   // Determine what view to show the user
   const savedDisplay = getFromStorage("crossjigDisplay", (input) =>
@@ -148,8 +149,6 @@ export default function App(): React.JSX.Element {
     {isAdventure: true} as const,
     (arg) => gameInit(arg), // this syntax (instead of just gameInit) is required for TS to correctly interpret the overloads
   );
-
-  const [, setLastVisible] = React.useState<number>(() => Date.now());
 
   function handleCustomGeneration(): string {
     // If there is nothing to share, display a message with errors
@@ -197,7 +196,7 @@ export default function App(): React.JSX.Element {
     // This is to help the daily challenge refresh if the app has
     // been open in the background since an earlier challenge.
     if (!document.hidden) {
-      setLastVisible(Date.now());
+      setCurrentYYYYMMDD(getSeedFromDate());
     }
   }
 

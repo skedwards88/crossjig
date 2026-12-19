@@ -6,14 +6,12 @@ import type {
   DragDestination,
   DragDestinationBoard,
   DragState,
-  PieceInBoard,
   PieceInDrag,
   PieceInGame,
   Position,
 } from "../Types";
 import type {GameReducerPayload} from "../logic/gameReducer";
 import type {
-  PieceInCustomBoard,
   PieceInCustomDrag,
   PieceInCustom,
 } from "../logic/customCreationInit";
@@ -21,7 +19,7 @@ import type {CustomCreationReducerPayload} from "../logic/customCreationReducer"
 import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {AdventureReducerPayload} from "../logic/adventure";
 
-export default function Board<T extends PieceInGame | PieceInCustom>({
+export default function Board({
   pieces,
   gridSize,
   dragPieceIDs,
@@ -31,7 +29,7 @@ export default function Board<T extends PieceInGame | PieceInCustom>({
   indicateValidity,
   customCreation = false,
 }: {
-  pieces: T[];
+  pieces: (PieceInGame | PieceInCustom)[];
   gridSize: number;
   dragPieceIDs?: number[];
   dragDestination?: DragDestination;
@@ -44,10 +42,7 @@ export default function Board<T extends PieceInGame | PieceInCustom>({
   indicateValidity: boolean;
   customCreation?: boolean;
 }): React.JSX.Element {
-  const boardPieces = pieces.filter(
-    (piece): piece is T & (PieceInBoard | PieceInCustomBoard) =>
-      piece.boardTop != null && piece.boardLeft != null,
-  );
+  const boardPieces = pieces.filter((piece) => piece.boardTop != null);
 
   const overlapGrid = customCreation
     ? undefined
@@ -78,7 +73,7 @@ export default function Board<T extends PieceInGame | PieceInCustom>({
   let dragShadow;
   if (dragDestination?.where === "board" && dragPieceIDs) {
     const draggedPieces = pieces.filter(
-      (piece): piece is T & (PieceInDrag | PieceInCustomDrag) =>
+      (piece): piece is PieceInDrag | PieceInCustomDrag =>
         dragPieceIDs.includes(piece.id),
     );
     const grid = getLetterCountPerSquare(gridSize, gridSize, draggedPieces);
@@ -109,7 +104,7 @@ export default function Board<T extends PieceInGame | PieceInCustom>({
   );
 }
 
-export function dragDestinationOnBoard<T extends PieceInGame | PieceInCustom>({
+export function dragDestinationOnBoard({
   dragState,
   pointer,
   gridSize,
@@ -118,11 +113,11 @@ export function dragDestinationOnBoard<T extends PieceInGame | PieceInCustom>({
   dragState: DragState;
   pointer: Position;
   gridSize: number;
-  pieces: T[];
+  pieces: (PieceInGame | PieceInCustom)[];
 }): DragDestinationBoard | undefined {
   const boardRect = document.getElementById("board").getBoundingClientRect();
   if (
-    dragState?.destination.where === "board" ||
+    dragState.destination.where === "board" ||
     (boardRect.left <= pointer.x &&
       pointer.x <= boardRect.right &&
       boardRect.top <= pointer.y &&
@@ -130,7 +125,7 @@ export function dragDestinationOnBoard<T extends PieceInGame | PieceInCustom>({
   ) {
     const draggedPieceIDs = dragState.pieceIDs;
     const draggedPieces = pieces.filter(
-      (piece): piece is T & (PieceInDrag | PieceInCustomDrag) =>
+      (piece): piece is PieceInDrag | PieceInCustomDrag =>
         draggedPieceIDs.includes(piece.id),
     );
 

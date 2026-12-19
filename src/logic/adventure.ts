@@ -40,11 +40,10 @@ function advanceAdventureLevel(
       puzzle,
       numLetters: ADVENTURE_LEVELS[nextLevel],
       isAdventure: true,
+      currentLevel: nextLevel,
+      totalHints: currentState.totalHints,
+      adventureComplete: false,
     }),
-    // fields unique to adventure mode:
-    currentLevel: nextLevel,
-    totalHints: currentState.totalHints,
-    adventureComplete: false,
   };
 }
 export type AdventureReducerPayload =

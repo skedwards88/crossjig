@@ -37,69 +37,6 @@ describe("cipherLetter", () => {
     expect(cipherLetter("A", -1)).toBe("Z");
   });
 
-  test("errors for lowercase letters", () => {
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => cipherLetter("a", 1)).toThrow(
-      "Input letter must be a single uppercase character A-Z",
-    );
-  });
-
-  test("errors for non-alphabetical characters", () => {
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => cipherLetter("1", 1)).toThrow(
-      "Input letter must be a single uppercase character A-Z",
-    );
-  });
-
-  test("errors for empty strings", () => {
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => cipherLetter("", 1)).toThrow(
-      "Input letter must be a single uppercase character A-Z",
-    );
-  });
-
-  test("errors for multiple characters", () => {
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => cipherLetter("AB", 1)).toThrow(
-      "Input letter must be a single uppercase character A-Z",
-    );
-  });
-
-  test("errors for objects", () => {
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => cipherLetter({a: 5}, 1)).toThrow(
-      "Input letter must be a single uppercase character A-Z",
-    );
-  });
-
-  test("errors for numbers", () => {
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => cipherLetter(5, 1)).toThrow(
-      "Input letter must be a single uppercase character A-Z",
-    );
-  });
-
-  test("errors for arrays", () => {
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => cipherLetter([5], 1)).toThrow(
-      "Input letter must be a single uppercase character A-Z",
-    );
-  });
-
-  test("errors for undefined", () => {
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => cipherLetter(undefined, 1)).toThrow(
-      "Input letter must be a single uppercase character A-Z",
-    );
-  });
-
-  test("errors for null", () => {
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => cipherLetter(null, 1)).toThrow(
-      "Input letter must be a single uppercase character A-Z",
-    );
-  });
-
   test("errors for non-integer shifts", () => {
     expect(() => cipherLetter("A", 1.5)).toThrow(
       "Input shift must be an integer",

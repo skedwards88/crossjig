@@ -1,17 +1,17 @@
-import type {DayNumber} from "../Types";
+const numLettersByDay: Record<number, number> = {
+  0: 60, // Sunday
+  1: 20,
+  2: 25,
+  3: 30,
+  4: 35,
+  5: 40,
+  6: 50,
+};
 
-export function getNumLettersForDay(dayNumber?: DayNumber): number {
-  dayNumber ??= new Date().getDay() as DayNumber; // typecast since ts doesn't know that getDay only returns these numbers
+export function getNumLettersForDay(
+  dayNumber: number = new Date().getDay(),
+): number {
+  const numLetters = numLettersByDay[dayNumber];
 
-  const wordLengths = [
-    60, // Sunday
-    20,
-    25,
-    30,
-    35,
-    40,
-    50,
-  ];
-
-  return wordLengths[dayNumber];
+  return numLetters;
 }

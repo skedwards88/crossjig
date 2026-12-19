@@ -1,6 +1,6 @@
-import {arrayToGrid} from "@skedwards88/word_logic";
+import {arrayToGrid, isLetter} from "@skedwards88/word_logic";
 import {cipherLetter} from "./cipherLetter";
-import type {Letter, LetterOrEmpty} from "../Types";
+import type {LetterOrEmpty} from "../Types";
 
 // Converts a string of letters and integers into a square grid of single letters and empty strings.
 // The first character in the string represents how much the letters in the string have been shifted in the alphabet.
@@ -36,10 +36,14 @@ export function convertRepresentativeStringToGrid(
   let list: LetterOrEmpty[] = [];
   for (const value of splitString) {
     if (/[a-zA-Z]/.test(value)) {
-      const decipheredLetter = cipherLetter(
-        value.toUpperCase() as Letter,
-        cipherShift,
-      ); // typecasting is safe here since the regex test above plus toUpperCase ensure that this is Letter
+      const cipheredLetter = value.toUpperCase();
+
+      // shouldn't get hit but required for TS
+      if (!isLetter(cipheredLetter)) {
+        throw new Error("not a letter");
+      }
+
+      const decipheredLetter = cipherLetter(cipheredLetter, cipherShift);
       list.push(decipheredLetter);
     } else {
       const numSpaces = parseInt(value);

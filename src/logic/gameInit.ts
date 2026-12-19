@@ -27,37 +27,49 @@ type BaseArgs = {
   puzzle: Puzzle;
   numLetters: number;
   stats?: Stats;
+  totalHints?: number;
+  currentLevel?: number;
+  adventureComplete?: boolean;
   isCustom?: boolean;
   isDaily?: boolean;
   isAdventure?: boolean;
 };
+
 export function applyBaseState(
   args: BaseArgs & {isDaily: true; stats: Stats},
 ): GameStateDaily;
+
 export function applyBaseState(
   args: BaseArgs & {isCustom: true},
 ): GameStateCustom;
+
 export function applyBaseState(
-  args: BaseArgs & {isAdventure: true},
+  args: BaseArgs & {
+    isAdventure: true;
+    totalHints: number;
+    currentLevel: number;
+    adventureComplete: boolean;
+  },
 ): GameStateAdventure;
+
 export function applyBaseState(args: BaseArgs): GameStateRandom;
+
 export function applyBaseState({
   seed,
   puzzle,
   numLetters,
   stats,
+  totalHints,
+  currentLevel,
+  adventureComplete,
   isCustom = false,
   isDaily = false,
   isAdventure = false,
 }: BaseArgs): GameState {
-  return {
+  const commonFields = {
     seed,
     ...puzzle,
     numLetters,
-    isCustom,
-    isDaily,
-    isAdventure,
-    ...(isDaily && {stats}),
     allPiecesAreUsed: false,
     gameIsSolved: false,
     gameIsSolvedReason: "",
@@ -65,7 +77,51 @@ export function applyBaseState({
     dragCount: 0,
     dragState: undefined,
     isResumedFromSave: false,
-  } as GameState;
+  };
+
+  if (isDaily) {
+    if (!stats) {
+      throw new Error("stats missing");
+    }
+    return {
+      ...commonFields,
+      stats,
+      isDaily: true,
+      isCustom,
+      isAdventure: false,
+    };
+  }
+
+  if (isAdventure) {
+    if (
+      totalHints === undefined ||
+      currentLevel === undefined ||
+      adventureComplete === undefined
+    ) {
+      throw new Error("adventure fields missing");
+    }
+
+    return {
+      ...commonFields,
+      isDaily: false,
+      isCustom: false,
+      isAdventure: true,
+      totalHints,
+      currentLevel,
+      adventureComplete,
+    };
+  }
+
+  if (isCustom) {
+    return {
+      ...commonFields,
+      isDaily: false,
+      isCustom: true,
+      isAdventure: false,
+    };
+  }
+
+  return {...commonFields, isDaily: false, isCustom: false, isAdventure: false};
 }
 
 function randomInit({
@@ -90,7 +146,7 @@ function randomInit({
     return {...savedState, isResumedFromSave: true};
   }
 
-  seed ??= getRandomSeed();
+  const resolvedSeed = seed ?? getRandomSeed();
 
   const minLetters = numLetters ?? savedState?.numLetters ?? 30;
 
@@ -99,11 +155,11 @@ function randomInit({
   const puzzle = generatePuzzle({
     gridSize,
     minLetters,
-    seed,
+    seed: resolvedSeed,
   });
 
   return applyBaseState({
-    seed,
+    seed: resolvedSeed,
     puzzle,
     numLetters: minLetters,
   });
@@ -187,17 +243,25 @@ function customInit({
   if (
     savedState &&
     // If a seed was given, it must match the saved seed in order to use saved state
-    (!seed || savedState.seed === seed) &&
+    (seed == null || savedState.seed === seed) &&
     !savedState.gameIsSolved
   ) {
     return {...savedState, isResumedFromSave: true};
   }
 
   // Custom puzzles can exceed the min/max letters used for a randomly generated game. Constrain minLetters in this cases so that future randomly generated games don't use these extreme values.
-  const minLetters =
-    (numLetters && Math.min(Math.max(numLetters, 20), 60)) ??
-    (savedState && Math.min(Math.max(savedState.numLetters, 20), 60)) ??
-    30;
+  const minLetters = ((): number => {
+    if (numLetters != null) {
+      return Math.min(Math.max(numLetters, 20), 60);
+    }
+
+    if (savedState != null) {
+      return Math.min(Math.max(savedState.numLetters, 20), 60);
+    }
+
+    return 30;
+  })();
+
   const gridSize = getGridSizeForLetters(minLetters);
 
   if (seed === undefined) {
@@ -247,29 +311,26 @@ function adventureInit({
     );
 
     // If we have valid saved state with the same seed (or any seed if not specified), use it
-    if (savedState && (!seed || savedState.seed === seed)) {
+    if (savedState && (seed == null || savedState.seed === seed)) {
       return {...savedState, isResumedFromSave: true};
     }
   }
 
-  if (!seed) {
-    seed = getRandomSeed();
-  }
+  const resolvedSeed = seed ?? getRandomSeed();
 
   const levelIndex = 0;
-  const puzzle = generateAdventurePuzzle(levelIndex, seed);
+  const puzzle = generateAdventurePuzzle(levelIndex, resolvedSeed);
 
   return {
     ...applyBaseState({
-      seed,
+      seed: resolvedSeed,
       puzzle,
       numLetters: ADVENTURE_LEVELS[levelIndex],
       isAdventure: true,
+      currentLevel: levelIndex,
+      totalHints: 0,
+      adventureComplete: false,
     }),
-    // fields unique to adventure mode:
-    currentLevel: levelIndex,
-    totalHints: 0,
-    adventureComplete: false,
   };
 }
 

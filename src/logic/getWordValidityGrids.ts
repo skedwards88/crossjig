@@ -67,12 +67,12 @@ function getHorizontalValidityGrid({
   return horizontalValidityGrid;
 }
 
-export function getWordValidityGrids<T extends PieceInGame | PieceInCustom>({
+export function getWordValidityGrids({
   pieces,
   gridSize,
   includeOriginalSolution = true,
 }: {
-  pieces: T[];
+  pieces: (PieceInGame | PieceInCustom)[];
   gridSize: number;
   includeOriginalSolution?: boolean;
 }): [boolean[][], boolean[][]] {

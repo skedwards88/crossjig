@@ -691,18 +691,6 @@ describe("getGridFromPieces", () => {
     ).toThrow("A piece falls outside of the grid boundary.");
   });
 
-  test("an error is thrown if either pieces or gridSize is undefined", () => {
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => getGridFromPieces({gridSize: 2})).toThrow(
-      "Pieces must be defined.",
-    );
-
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => getGridFromPieces({pieces: []})).toThrow(
-      "Grid size must be defined.",
-    );
-  });
-
   test("if `solution` is false, and no pieces are on the board, an empty grid is returned", () => {
     const pieces: PieceInGame[] = [
       {

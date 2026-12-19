@@ -232,18 +232,28 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      // Pool pieces untouched
-      if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      } else {
-        // board pieces moved to original solution
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
-    }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    const poolPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex != null,
+    );
+    const boardPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex == null,
+    );
+
+    // Pool pieces untouched
+    poolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // board pieces moved to original solution
+    boardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 
   test("board/pool mix, no duplicates, first board piece within shift range of solution, other board pieces not at solution: board pieces will move to original solution with offset set by first piece, pool pieces remain untouched", () => {
@@ -268,18 +278,28 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      // Pool pieces untouched
-      if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      } else {
-        // board pieces moved to original solution with offset top -1, left 2
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 2);
-      }
-    }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    const poolPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex != null,
+    );
+    const boardPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex == null,
+    );
+
+    // Pool pieces untouched
+    poolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // board pieces moved to original solution with offset top -1, left 2
+    boardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 2);
+    });
   });
 
   test("board/pool mix, no duplicates, first board piece outside of shift range, second board piece within shift range of solution, other board pieces not at solution: board pieces will move to original solution with offset set by second piece, pool pieces remain untouched", () => {
@@ -308,18 +328,28 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      // Pool pieces untouched
-      if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      } else {
-        // board pieces moved to original solution with offset top 1, left -1
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 1);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft - 1);
-      }
-    }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    const poolPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex != null,
+    );
+    const boardPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex == null,
+    );
+
+    // Pool pieces untouched
+    poolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // board pieces moved to original solution with offset top 1, left -1
+    boardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 1);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft - 1);
+    });
   });
 
   test("board/pool mix, no duplicates, all board pieces are past the max shift range: board pieces will move to original solution with no offset, pool pieces remain untouched", () => {
@@ -348,18 +378,28 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      // Pool pieces untouched
-      if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      } else {
-        // board pieces moved to original solution
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
-    }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    const poolPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex != null,
+    );
+    const boardPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex == null,
+    );
+
+    // Pool pieces untouched
+    poolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // board pieces moved to original solution
+    boardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 
   test("board/pool mix, no duplicates, all board pieces require the same shift but are past the max shift range: board pieces will move to original solution with no offset, pool pieces remain untouched", () => {
@@ -388,18 +428,28 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      // Pool pieces untouched
-      if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      } else {
-        // board pieces moved to original solution
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
-    }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    const poolPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex != null,
+    );
+    const boardPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex == null,
+    );
+
+    // Pool pieces untouched
+    poolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // board pieces moved to original solution
+    boardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 
   test("board/pool mix, no duplicates, all board pieces are at their official solution spots: piece moved from pool to board, all other pieces remain untouched", () => {
@@ -534,31 +584,57 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      // The duplicate that was in the pool is now on the board at the duplicate's old board indexes
-      if (originalPiece.id === 111) {
-        expect(updatedPiece.boardTop).toBe(3);
-        expect(updatedPiece.boardLeft).toBe(5);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      }
-      // The duplicate that was on the board is now in the pool at the duplicate's old pool index
-      else if (originalPiece.id === 222) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(2);
-      }
-      // other pool pieces untouched
-      else if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      }
-      // other board pieces moved to original solution
-      else {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    // The duplicate that was in the pool is now on the board at the duplicate's old board indexes
+    const piece111 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 111,
+    );
+    if (piece111 === undefined) {
+      throw new Error("piece111 not defined");
     }
+    expect(piece111.updatedPiece.boardTop).toBe(3);
+    expect(piece111.updatedPiece.boardLeft).toBe(5);
+    expect(piece111.updatedPiece.poolIndex).toBe(undefined);
+
+    // The duplicate that was on the board is now in the pool at the duplicate's old pool index
+    const piece222 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 222,
+    );
+    if (piece222 === undefined) {
+      throw new Error("piece222 not defined");
+    }
+    expect(piece222.updatedPiece.boardTop).toBe(undefined);
+    expect(piece222.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece222.updatedPiece.poolIndex).toBe(2);
+
+    const otherPoolPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex != null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222,
+    );
+
+    const otherBoardPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex == null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222,
+    );
+
+    // other pool pieces untouched
+    otherPoolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // other board pieces moved to original solution
+    otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 
   test("board/pool mix, duplicate pieces in the board (1) and pool (1), duplicate is not touching anything, the duplicate in the board is at the correct location for the duplicate piece in the pool, other board pieces don't require a shift: the duplicate pieces swap locations, other board pieces remain untouched, and a new piece is added to the board", () => {
@@ -597,46 +673,74 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
     // Piece added from pool
     const adjustedIndex = 0;
 
-    expect(result[adjustedIndex].poolIndex).toBe(undefined);
+    const addedPiece = originalVsUpdated[adjustedIndex];
 
-    expect(result[adjustedIndex].boardTop).toBe(
-      state.pieces[adjustedIndex].solutionTop,
+    expect(addedPiece.updatedPiece.poolIndex).toBe(undefined);
+
+    expect(addedPiece.updatedPiece.boardTop).toBe(
+      addedPiece.originalPiece.solutionTop,
     );
 
-    expect(result[adjustedIndex].boardLeft).toBe(
-      state.pieces[adjustedIndex].solutionLeft,
+    expect(addedPiece.updatedPiece.boardLeft).toBe(
+      addedPiece.originalPiece.solutionLeft,
     );
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      if (index === adjustedIndex) continue;
-
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      // The duplicate that was in the pool is now on the board at the duplicate's old board indexes
-      if (originalPiece.id === 111) {
-        expect(updatedPiece.boardTop).toBe(3);
-        expect(updatedPiece.boardLeft).toBe(5);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      }
-      // The duplicate that was on the board is now in the pool at the duplicate's old pool index
-      else if (originalPiece.id === 222) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(2);
-      }
-      // other pool pieces untouched
-      else if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      }
-      // other board pieces moved to original solution
-      else {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
+    // The duplicate that was in the pool is now on the board at the duplicate's old board indexes
+    const piece111 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 111,
+    );
+    if (piece111 === undefined) {
+      throw new Error("piece111 not defined");
     }
+    expect(piece111.updatedPiece.boardTop).toBe(3);
+    expect(piece111.updatedPiece.boardLeft).toBe(5);
+    expect(piece111.updatedPiece.poolIndex).toBe(undefined);
+
+    // The duplicate that was on the board is now in the pool at the duplicate's old pool index
+    const piece222 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 222,
+    );
+    if (piece222 === undefined) {
+      throw new Error("piece222 not defined");
+    }
+    expect(piece222.updatedPiece.boardTop).toBe(undefined);
+    expect(piece222.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece222.updatedPiece.poolIndex).toBe(2);
+
+    const otherPoolPieces = originalVsUpdated.filter(
+      ({originalPiece}, index) =>
+        originalPiece.poolIndex != null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222 &&
+        index !== adjustedIndex,
+    );
+
+    const otherBoardPieces = originalVsUpdated.filter(
+      ({originalPiece}, index) =>
+        originalPiece.poolIndex == null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222 &&
+        index !== adjustedIndex,
+    );
+
+    // other pool pieces untouched
+    otherPoolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // other board pieces moved to original solution
+    otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 
   test("board/pool mix, duplicate pieces in the board (1) and pool (1), duplicate is not touching anything, the duplicate in the board is at the correct location for the duplicate piece in the pool but requires a shift: the duplicate pieces swap locations, board pieces will get aligned, pool pieces remain untouched", () => {
@@ -675,31 +779,61 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      // The piece that was in the pool is now on the board at the correct spot with offset top -1, left 2
-      if (originalPiece.id === 111) {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 2);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      }
-      // The piece that was on the board is now in the pool at the duplicate's old pool index
-      else if (originalPiece.id === 222) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(2);
-      }
-      // other pool pieces untouched
-      else if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      }
-      // other board pieces moved to original solution with offset top -1, left 2
-      else {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 2);
-      }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    // The piece that was in the pool is now on the board at the correct spot with offset top -1, left 2
+    const piece111 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 111,
+    );
+    if (piece111 === undefined) {
+      throw new Error("piece111 not defined");
     }
+    expect(piece111.updatedPiece.boardTop).toBe(
+      piece111.originalPiece.solutionTop - 1,
+    );
+    expect(piece111.updatedPiece.boardLeft).toBe(
+      piece111.originalPiece.solutionLeft + 2,
+    );
+    expect(piece111.updatedPiece.poolIndex).toBe(undefined);
+
+    // The piece that was on the board is now in the pool at the duplicate's old pool index
+    const piece222 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 222,
+    );
+    if (piece222 === undefined) {
+      throw new Error("piece222 not defined");
+    }
+    expect(piece222.updatedPiece.boardTop).toBe(undefined);
+    expect(piece222.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece222.updatedPiece.poolIndex).toBe(2);
+
+    const otherPoolPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex != null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222,
+    );
+
+    const otherBoardPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex == null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222,
+    );
+
+    // other pool pieces untouched
+    otherPoolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // other board pieces moved to original solution with offset top -1, left 2
+    otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 2);
+    });
   });
 
   test("board/pool mix, duplicate pieces in the board (2) and pool (2), duplicates are not touching anything, commonest shift is 0, overall shift is 0: the duplicates with a realignment closest to the realignment most often applied to the non-duplicate pieces are put on the board at their solution spot and the rest are put in the pool", () => {
@@ -755,43 +889,91 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      // Was in the pool and and piece 222 was near its location; is now on the board at its solution
-      if (originalPiece.id === 111) {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      }
-      // Was on the board close to 111 solution and piece 333 was near its location; is now on the board at its solution
-      else if (originalPiece.id === 222) {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      }
-      // Was on the board close to 222 with no piece close to its solution; is now in the pool
-      else if (originalPiece.id === 333) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(6);
-      }
-      // Was in the pool with no piece close to its solution; is still in the pool
-      else if (originalPiece.id === 444) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(2);
-      }
-      // other pool pieces untouched
-      else if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      }
-      // other board pieces moved to original solution with offset 0, 0
-      else {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    // Was in the pool and and piece 222 was near its location; is now on the board at its solution
+    const piece111 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 111,
+    );
+    if (piece111 === undefined) {
+      throw new Error("piece111 not defined");
     }
+    expect(piece111.updatedPiece.boardTop).toBe(
+      piece111.originalPiece.solutionTop,
+    );
+    expect(piece111.updatedPiece.boardLeft).toBe(
+      piece111.originalPiece.solutionLeft,
+    );
+    expect(piece111.updatedPiece.poolIndex).toBe(undefined);
+
+    // Was on the board close to 111 solution and piece 333 was near its location; is now on the board at its solution
+    const piece222 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 222,
+    );
+    if (piece222 === undefined) {
+      throw new Error("piece222 not defined");
+    }
+    expect(piece222.updatedPiece.boardTop).toBe(
+      piece222.originalPiece.solutionTop,
+    );
+    expect(piece222.updatedPiece.boardLeft).toBe(
+      piece222.originalPiece.solutionLeft,
+    );
+    expect(piece222.updatedPiece.poolIndex).toBe(undefined);
+
+    // Was on the board close to 222 with no piece close to its solution; is now in the pool
+    const piece333 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 333,
+    );
+    if (piece333 === undefined) {
+      throw new Error("piece333 not defined");
+    }
+    expect(piece333.updatedPiece.boardTop).toBe(undefined);
+    expect(piece333.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece333.updatedPiece.poolIndex).toBe(6);
+
+    // Was in the pool with no piece close to its solution; is still in the pool
+    const piece444 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 444,
+    );
+    if (piece444 === undefined) {
+      throw new Error("piece444 not defined");
+    }
+    expect(piece444.updatedPiece.boardTop).toBe(undefined);
+    expect(piece444.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece444.updatedPiece.poolIndex).toBe(2);
+
+    const otherPoolPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex != null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222 &&
+        originalPiece.id !== 333 &&
+        originalPiece.id !== 444,
+    );
+
+    const otherBoardPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex == null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222 &&
+        originalPiece.id !== 333 &&
+        originalPiece.id !== 444,
+    );
+
+    // other pool pieces untouched
+    otherPoolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // other board pieces moved to original solution with offset 0, 0
+    otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 
   test("board/pool mix, duplicate pieces in the board (2) and pool (2), duplicates are not touching anything, commonest shift is not 0, overall shift is 0: the duplicates with a realignment closest to the realignment most often applied to the non-duplicate pieces are put on the board at their solution spot and the rest are put in the pool", () => {
@@ -848,43 +1030,91 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      // Was in the pool; is still in the pool
-      if (originalPiece.id === 111) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(6);
-      }
-      // Was on the board with no piece close to its solution; is now in the pool
-      else if (originalPiece.id === 222) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(2);
-      }
-      // Was on the board; is now shifted on the board
-      else if (originalPiece.id === 333) {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      }
-      // Was in the pool; is now on the board
-      else if (originalPiece.id === 444) {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      }
-      // other pool pieces untouched
-      else if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      }
-      // other board pieces moved to original solution with offset 0, 0
-      else {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    // Was in the pool; is still in the pool
+    const piece111 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 111,
+    );
+    if (piece111 === undefined) {
+      throw new Error("piece111 not defined");
     }
+    expect(piece111.updatedPiece.boardTop).toBe(undefined);
+    expect(piece111.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece111.updatedPiece.poolIndex).toBe(6);
+
+    // Was on the board with no piece close to its solution; is now in the pool
+    const piece222 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 222,
+    );
+    if (piece222 === undefined) {
+      throw new Error("piece222 not defined");
+    }
+    expect(piece222.updatedPiece.boardTop).toBe(undefined);
+    expect(piece222.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece222.updatedPiece.poolIndex).toBe(2);
+
+    // Was on the board; is now shifted on the board
+    const piece333 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 333,
+    );
+    if (piece333 === undefined) {
+      throw new Error("piece333 not defined");
+    }
+    expect(piece333.updatedPiece.boardTop).toBe(
+      piece333.originalPiece.solutionTop,
+    );
+    expect(piece333.updatedPiece.boardLeft).toBe(
+      piece333.originalPiece.solutionLeft,
+    );
+    expect(piece333.updatedPiece.poolIndex).toBe(undefined);
+
+    // Was in the pool; is now on the board
+    const piece444 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 444,
+    );
+    if (piece444 === undefined) {
+      throw new Error("piece444 not defined");
+    }
+    expect(piece444.updatedPiece.boardTop).toBe(
+      piece444.originalPiece.solutionTop,
+    );
+    expect(piece444.updatedPiece.boardLeft).toBe(
+      piece444.originalPiece.solutionLeft,
+    );
+    expect(piece444.updatedPiece.poolIndex).toBe(undefined);
+
+    const otherPoolPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex != null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222 &&
+        originalPiece.id !== 333 &&
+        originalPiece.id !== 444,
+    );
+
+    const otherBoardPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex == null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222 &&
+        originalPiece.id !== 333 &&
+        originalPiece.id !== 444,
+    );
+
+    // other pool pieces untouched
+    otherPoolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // other board pieces moved to original solution
+    otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 
   test("board/pool mix, duplicate pieces in the board (2) and pool (2), duplicates are not touching anything, commonest shift is not 0, overall shift is not 0: the duplicates with a realignment closest to the realignment most often applied to the non-duplicate pieces are put on the board at their solution spot and the rest are put in the pool", () => {
@@ -941,43 +1171,91 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      // Was in the pool; is still in the pool
-      if (originalPiece.id === 111) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(6);
-      }
-      // Was on the board with no piece close to its solution; is now in the pool
-      else if (originalPiece.id === 222) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(2);
-      }
-      // Was on the board; is now shifted on the board to original solution with offset top -1, left 0
-      else if (originalPiece.id === 333) {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      }
-      // Was in the pool; is now on the board at original solution with offset top -1, left 0
-      else if (originalPiece.id === 444) {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      }
-      // other pool pieces untouched
-      else if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      }
-      // other board pieces moved to original solution with offset top -1, left 0
-      else {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    // Was in the pool; is still in the pool
+    const piece111 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 111,
+    );
+    if (piece111 === undefined) {
+      throw new Error("piece111 not defined");
     }
+    expect(piece111.updatedPiece.boardTop).toBe(undefined);
+    expect(piece111.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece111.updatedPiece.poolIndex).toBe(6);
+
+    // Was on the board with no piece close to its solution; is now in the pool
+    const piece222 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 222,
+    );
+    if (piece222 === undefined) {
+      throw new Error("piece222 not defined");
+    }
+    expect(piece222.updatedPiece.boardTop).toBe(undefined);
+    expect(piece222.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece222.updatedPiece.poolIndex).toBe(2);
+
+    // Was on the board; is now shifted on the board to original solution with offset top -1, left 0
+    const piece333 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 333,
+    );
+    if (piece333 === undefined) {
+      throw new Error("piece333 not defined");
+    }
+    expect(piece333.updatedPiece.boardTop).toBe(
+      piece333.originalPiece.solutionTop - 1,
+    );
+    expect(piece333.updatedPiece.boardLeft).toBe(
+      piece333.originalPiece.solutionLeft,
+    );
+    expect(piece333.updatedPiece.poolIndex).toBe(undefined);
+
+    // Was in the pool; is now on the board at original solution with offset top -1, left 0
+    const piece444 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 444,
+    );
+    if (piece444 === undefined) {
+      throw new Error("piece444 not defined");
+    }
+    expect(piece444.updatedPiece.boardTop).toBe(
+      piece444.originalPiece.solutionTop - 1,
+    );
+    expect(piece444.updatedPiece.boardLeft).toBe(
+      piece444.originalPiece.solutionLeft,
+    );
+    expect(piece444.updatedPiece.poolIndex).toBe(undefined);
+
+    const otherPoolPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex != null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222 &&
+        originalPiece.id !== 333 &&
+        originalPiece.id !== 444,
+    );
+
+    const otherBoardPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex == null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222 &&
+        originalPiece.id !== 333 &&
+        originalPiece.id !== 444,
+    );
+
+    // other pool pieces untouched
+    otherPoolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // other board pieces moved to original solution with offset top -1, left 0
+    otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 
   test("board/pool mix, duplicate pieces in the board (2) and pool (1), board duplicates both touching a non-duplicate, one duplicate in correct spot relative to the pieces it isn't touching: realign the duplicates based on the pieces that they touch", () => {
@@ -1029,28 +1307,73 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      if (originalPiece.id === 111) {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      } else if (originalPiece.id === 222) {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      } else if (originalPiece.id === 333) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(2);
-      } else if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      } else {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    const piece111 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 111,
+    );
+    if (piece111 === undefined) {
+      throw new Error("piece111 not defined");
     }
+    expect(piece111.updatedPiece.boardTop).toBe(
+      piece111.originalPiece.solutionTop + 3,
+    );
+    expect(piece111.updatedPiece.boardLeft).toBe(
+      piece111.originalPiece.solutionLeft,
+    );
+    expect(piece111.updatedPiece.poolIndex).toBe(undefined);
+
+    const piece222 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 222,
+    );
+    if (piece222 === undefined) {
+      throw new Error("piece222 not defined");
+    }
+    expect(piece222.updatedPiece.boardTop).toBe(
+      piece222.originalPiece.solutionTop + 3,
+    );
+    expect(piece222.updatedPiece.boardLeft).toBe(
+      piece222.originalPiece.solutionLeft,
+    );
+    expect(piece222.updatedPiece.poolIndex).toBe(undefined);
+
+    const piece333 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 333,
+    );
+    if (piece333 === undefined) {
+      throw new Error("piece333 not defined");
+    }
+    expect(piece333.updatedPiece.boardTop).toBe(undefined);
+    expect(piece333.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece333.updatedPiece.poolIndex).toBe(2);
+
+    const otherPoolPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex != null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222 &&
+        originalPiece.id !== 333,
+    );
+
+    const otherBoardPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex == null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222 &&
+        originalPiece.id !== 333,
+    );
+
+    otherPoolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 
   test("board/pool mix, duplicate pieces in the board (2) and pool (1), one board duplicate touching a non-duplicate, one duplicate in correct spot: realign the duplicates based on the pieces that they touch, otherwise realign based on the overall non-duplicate pieces", () => {
@@ -1101,28 +1424,73 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      if (originalPiece.id === 111) {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      } else if (originalPiece.id === 222) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(2);
-      } else if (originalPiece.id === 333) {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      } else if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      } else {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    const piece111 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 111,
+    );
+    if (piece111 === undefined) {
+      throw new Error("piece111 not defined");
     }
+    expect(piece111.updatedPiece.boardTop).toBe(
+      piece111.originalPiece.solutionTop + 3,
+    );
+    expect(piece111.updatedPiece.boardLeft).toBe(
+      piece111.originalPiece.solutionLeft,
+    );
+    expect(piece111.updatedPiece.poolIndex).toBe(undefined);
+
+    const piece222 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 222,
+    );
+    if (piece222 === undefined) {
+      throw new Error("piece222 not defined");
+    }
+    expect(piece222.updatedPiece.boardTop).toBe(undefined);
+    expect(piece222.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece222.updatedPiece.poolIndex).toBe(2);
+
+    const piece333 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 333,
+    );
+    if (piece333 === undefined) {
+      throw new Error("piece333 not defined");
+    }
+    expect(piece333.updatedPiece.boardTop).toBe(
+      piece333.originalPiece.solutionTop + 3,
+    );
+    expect(piece333.updatedPiece.boardLeft).toBe(
+      piece333.originalPiece.solutionLeft,
+    );
+    expect(piece333.updatedPiece.poolIndex).toBe(undefined);
+
+    const otherPoolPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex != null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222 &&
+        originalPiece.id !== 333,
+    );
+
+    const otherBoardPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex == null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222 &&
+        originalPiece.id !== 333,
+    );
+
+    otherPoolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 
   test("if all duplicates are in the pool, no changes are applied to them)", () => {
@@ -1164,19 +1532,28 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      //  pool pieces untouched
-      if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      }
-      // other board pieces moved to original solution with offset top -1, left 2
-      else {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 2);
-      }
-    }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    const poolPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex != null,
+    );
+    const boardPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex == null,
+    );
+
+    //  pool pieces untouched
+    poolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // other board pieces moved to original solution with offset top -1, left 2
+    boardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 2);
+    });
   });
 
   test("all duplicates on the board, no visible shift: realign the duplicates AND add a piece to the board", () => {
@@ -1213,34 +1590,46 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
     // Piece added from pool
     const adjustedIndex = 0;
 
-    expect(result[adjustedIndex].poolIndex).toBe(undefined);
+    const addedPiece = originalVsUpdated[adjustedIndex];
 
-    expect(result[adjustedIndex].boardTop).toBe(
-      state.pieces[adjustedIndex].solutionTop,
+    expect(addedPiece.updatedPiece.poolIndex).toBe(undefined);
+
+    expect(addedPiece.updatedPiece.boardTop).toBe(
+      addedPiece.originalPiece.solutionTop,
     );
 
-    expect(result[adjustedIndex].boardLeft).toBe(
-      state.pieces[adjustedIndex].solutionLeft,
+    expect(addedPiece.updatedPiece.boardLeft).toBe(
+      addedPiece.originalPiece.solutionLeft,
     );
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      if (index === adjustedIndex) continue;
+    const otherPoolPieces = originalVsUpdated.filter(
+      ({originalPiece}, index) =>
+        originalPiece.poolIndex != null && index !== adjustedIndex,
+    );
 
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      //  other pool pieces untouched
-      if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      }
-      // other board pieces moved to original solution
-      else {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
-    }
+    const otherBoardPieces = originalVsUpdated.filter(
+      ({originalPiece}, index) =>
+        originalPiece.poolIndex == null && index !== adjustedIndex,
+    );
+
+    // other pool pieces untouched
+    otherPoolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // // other board pieces moved to original solution
+    otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 
   test("all duplicates on the board, visible shift required: realign the duplicates but don't add a piece to the board", () => {
@@ -1278,19 +1667,28 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      //  pool pieces untouched
-      if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      }
-      // other board pieces moved to original solution
-      else {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
-    }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    const poolPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex != null,
+    );
+    const boardPieces = originalVsUpdated.filter(
+      ({originalPiece}) => originalPiece.poolIndex == null,
+    );
+
+    // Pool pieces untouched
+    poolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // other board pieces moved to original solution
+    boardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 
   test("a duplicate off the board can set the shift    board/pool mix, no duplicates, first board piece outside of shift range, second board piece within shift range of solution, other board pieces not at solution: board pieces will move to original solution with offset set by second piece, pool pieces remain untouched", () => {
@@ -1334,30 +1732,57 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      // The duplicate that was in the pool is now on the board at the duplicate's old board indexes with offset 1, -1
-      if (originalPiece.id === 111) {
-        expect(updatedPiece.boardTop).toBe(3 - 1);
-        expect(updatedPiece.boardLeft).toBe(5 + 1);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      }
-      // The duplicate that was on the board is now in the pool at the duplicate's old pool index
-      else if (originalPiece.id === 222) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(2);
-      }
-      // other pool pieces untouched
-      else if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      } else {
-        // board pieces moved to original solution with offset 1, -1
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 1);
-      }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    // The duplicate that was in the pool is now on the board at the duplicate's old board indexes with offset 1, -1
+    const piece111 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 111,
+    );
+    if (piece111 === undefined) {
+      throw new Error("piece111 not defined");
     }
+    expect(piece111.updatedPiece.boardTop).toBe(3 - 1);
+    expect(piece111.updatedPiece.boardLeft).toBe(5 + 1);
+    expect(piece111.updatedPiece.poolIndex).toBe(undefined);
+
+    // The duplicate that was on the board is now in the pool at the duplicate's old pool index
+    const piece222 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 222,
+    );
+    if (piece222 === undefined) {
+      throw new Error("piece222 not defined");
+    }
+    expect(piece222.updatedPiece.boardTop).toBe(undefined);
+    expect(piece222.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece222.updatedPiece.poolIndex).toBe(2);
+
+    const otherPoolPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex != null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222,
+    );
+
+    const otherBoardPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex == null &&
+        originalPiece.id !== 111 &&
+        originalPiece.id !== 222,
+    );
+
+    // other pool pieces untouched
+    otherPoolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // board pieces moved to original solution with offset 1, -1
+    otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 1);
+    });
   });
 
   test("two separate duplicate groups touching each other: the shift of the first group is used for the shift of the second group", () => {
@@ -1368,6 +1793,7 @@ describe("giveHint", () => {
       {solutionTop: 0, solutionLeft: 0, boardTop: 0, boardLeft: 0},
       {solutionTop: 0, solutionLeft: 0, boardTop: 0, boardLeft: 0},
       {solutionTop: 0, solutionLeft: 1, boardTop: 0, boardLeft: 1},
+      // should get moved to solution
       // should get moved to solution
       {
         solutionTop: 7,
@@ -1423,26 +1849,58 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
-    for (let index = 0; index < state.pieces.length; index++) {
-      const originalPiece = state.pieces[index];
-      const updatedPiece = result[index];
-      if (originalPiece.id === 444) {
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-        expect(updatedPiece.poolIndex).toBe(undefined);
-      } else if (originalPiece.id === 555) {
-        expect(updatedPiece.boardTop).toBe(undefined);
-        expect(updatedPiece.boardLeft).toBe(undefined);
-        expect(updatedPiece.poolIndex).toBe(2);
-      }
-      // other pool pieces untouched
-      else if (originalPiece.poolIndex != null) {
-        expect(updatedPiece).toMatchObject(originalPiece);
-      } else {
-        // board pieces moved to original solution with offset 0, 0
-        expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
-        expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
-      }
+    const originalVsUpdated = state.pieces.map((originalPiece, index) => ({
+      originalPiece,
+      updatedPiece: result[index],
+    }));
+
+    const piece444 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 444,
+    );
+    if (piece444 === undefined) {
+      throw new Error("piece444 not defined");
     }
+    expect(piece444.updatedPiece.boardTop).toBe(
+      piece444.originalPiece.solutionTop,
+    );
+    expect(piece444.updatedPiece.boardLeft).toBe(
+      piece444.originalPiece.solutionLeft,
+    );
+    expect(piece444.updatedPiece.poolIndex).toBe(undefined);
+
+    const piece555 = originalVsUpdated.find(
+      ({originalPiece}) => originalPiece.id === 555,
+    );
+    if (piece555 === undefined) {
+      throw new Error("piece555 not defined");
+    }
+    expect(piece555.updatedPiece.boardTop).toBe(undefined);
+    expect(piece555.updatedPiece.boardLeft).toBe(undefined);
+    expect(piece555.updatedPiece.poolIndex).toBe(2);
+
+    const otherPoolPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex != null &&
+        originalPiece.id !== 444 &&
+        originalPiece.id !== 555,
+    );
+
+    const otherBoardPieces = originalVsUpdated.filter(
+      ({originalPiece}) =>
+        originalPiece.poolIndex == null &&
+        originalPiece.id !== 444 &&
+        originalPiece.id !== 555,
+    );
+
+    // other pool pieces untouched
+    otherPoolPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece).toMatchObject(originalPiece);
+    });
+
+    // board pieces moved to original solution with offset 0, 0
+    otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
+      expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
+    });
   });
 });

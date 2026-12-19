@@ -6,8 +6,6 @@ import type {GameReducerPayload} from "../logic/gameReducer";
 import type {
   Letter as LetterType,
   PieceInGame,
-  PieceInBoard,
-  PieceInDrag,
   CSSPropertiesWithVars,
 } from "../Types";
 
@@ -26,9 +24,9 @@ function Letter({
   letter: LetterType;
   pieceRowIndex: number;
   pieceColIndex: number;
-  overlapping: boolean | undefined;
-  isHorizontallyValid: boolean | undefined;
-  isVerticallyValid: boolean | undefined;
+  overlapping: boolean;
+  isHorizontallyValid: boolean;
+  isVerticallyValid: boolean;
   gameIsSolved: boolean;
   dispatchGameState:
     | React.Dispatch<GameReducerPayload>
@@ -115,7 +113,7 @@ function LetterBorder({
   );
 }
 
-export default function Piece<T extends PieceInGame | PieceInCustom>({
+export default function Piece({
   piece,
   where,
   overlapGrid,
@@ -124,7 +122,7 @@ export default function Piece<T extends PieceInGame | PieceInCustom>({
   gameIsSolved,
   dispatchGameState,
 }: {
-  piece: T;
+  piece: PieceInGame | PieceInCustom;
   where: "pool" | "board" | "drag";
   overlapGrid?: number[][] | undefined;
   horizontalValidityGrid?: boolean[][] | undefined;
@@ -152,34 +150,48 @@ export default function Piece<T extends PieceInGame | PieceInCustom>({
             letter={letter}
             pieceRowIndex={rowIndex}
             pieceColIndex={colIndex}
-            overlapping={
-              isOnBoard && overlapGrid
-                ? overlapGrid[(piece as PieceInBoard).boardTop + rowIndex][
-                    (piece as PieceInBoard).boardLeft + colIndex
+            overlapping={((): boolean => {
+              if (
+                isOnBoard &&
+                overlapGrid &&
+                piece.boardTop != null // the extra boardTop check is required for TS
+              )
+              {
+                return (
+                  overlapGrid[piece.boardTop + rowIndex][
+                    piece.boardLeft + colIndex
                   ] > 1
-                : null
-            }
-            isHorizontallyValid={
-              isOnBoard
-                ? horizontalValidityGrid?.[
-                    (piece as PieceInBoard).boardTop + rowIndex
-                  ]?.[(piece as PieceInBoard).boardLeft + colIndex]
-                : null
-            }
-            isVerticallyValid={
-              isOnBoard
-                ? verticalValidityGrid?.[
-                    (piece as PieceInBoard).boardTop + rowIndex
-                  ]?.[(piece as PieceInBoard).boardLeft + colIndex]
-                : null
-            }
+                );
+              }
+              return false;
+            })()}
+            isHorizontallyValid={((): boolean => {
+              if (isOnBoard && piece.boardTop != null) {
+                return (
+                  horizontalValidityGrid?.[piece.boardTop + rowIndex]?.[
+                    piece.boardLeft + colIndex
+                  ] ?? false
+                );
+              }
+              return false;
+            })()}
+            isVerticallyValid={((): boolean => {
+              if (isOnBoard && piece.boardTop != null) {
+                return (
+                  verticalValidityGrid?.[piece.boardTop + rowIndex]?.[
+                    piece.boardLeft + colIndex
+                  ] ?? false
+                );
+              }
+              return false;
+            })()}
             gameIsSolved={gameIsSolved}
             dispatchGameState={dispatchGameState}
           />,
         );
         borderElements.push(
           <LetterBorder
-            key={`border-${piece.id}-${rowIndex}-${colIndex}`}
+            key={`border-${String(piece.id)}-${String(rowIndex)}-${String(colIndex)}`}
             rowIndex={rowIndex}
             colIndex={colIndex}
             border={{
@@ -201,18 +213,26 @@ export default function Piece<T extends PieceInGame | PieceInCustom>({
   const numRows = letters.length;
   const numCols = letters[0].length;
   if (isOnBoard) {
+    // shouldn't get hit but required for ts
+    if (piece.boardTop == null) {
+      throw new Error("piece missing board props");
+    }
     layoutStyle.gridRow = `${String(
-      (piece as PieceInBoard).boardTop + 1,
+      piece.boardTop + 1,
     )} / span ${String(numRows)}`;
     layoutStyle.gridColumn = `${String(
-      (piece as PieceInBoard).boardLeft + 1,
+      piece.boardLeft + 1,
     )} / span ${String(numCols)}`;
   } else if (isDragging) {
+    // shouldn't get hit but required for ts
+    if (piece.dragGroupTop == null) {
+      throw new Error("piece missing drag props");
+    }
     layoutStyle.gridRow = `${String(
-      (piece as PieceInDrag).dragGroupTop + 1,
+      piece.dragGroupTop + 1,
     )} / span ${String(numRows)}`;
     layoutStyle.gridColumn = `${String(
-      (piece as PieceInDrag).dragGroupLeft + 1,
+      piece.dragGroupLeft + 1,
     )} / span ${String(numCols)}`;
   }
 

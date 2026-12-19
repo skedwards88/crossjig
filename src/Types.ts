@@ -149,37 +149,49 @@ export type Stats = {
   days: Record<DayNumber, DayStats>;
 };
 
-export type Letter =
-  | "A"
-  | "B"
-  | "C"
-  | "D"
-  | "E"
-  | "F"
-  | "G"
-  | "H"
-  | "I"
-  | "J"
-  | "K"
-  | "L"
-  | "M"
-  | "N"
-  | "O"
-  | "P"
-  | "Q"
-  | "R"
-  | "S"
-  | "T"
-  | "U"
-  | "V"
-  | "W"
-  | "X"
-  | "Y"
-  | "Z";
+export const letters = [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M",
+  "N",
+  "O",
+  "P",
+  "Q",
+  "R",
+  "S",
+  "T",
+  "U",
+  "V",
+  "W",
+  "X",
+  "Y",
+  "Z",
+] as const;
+
+export type Letter = (typeof letters)[number];
 
 export type LetterOrEmpty = Letter | "";
 
-export type DayNumber = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+export const dayNumbers = [0, 1, 2, 3, 4, 5, 6] as const;
+
+export type DayNumber = (typeof dayNumbers)[number];
 
 export type CSSPropertiesWithVars = React.CSSProperties &
   Record<`--${string}`, string | number>;
+
+export function isDayNumber(input: unknown): input is DayNumber {
+  return (
+    typeof input === "number" &&
+    (dayNumbers as readonly number[]).includes(input)
+  );
+}

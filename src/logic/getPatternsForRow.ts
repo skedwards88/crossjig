@@ -33,8 +33,8 @@ export default function getPatternsForRow(
         // and there is a letter above or below this position,
         // stop building the pattern
         !/^[A-Za-z]$/.exec(row[currentPosition]) &&
-        (grid?.[rowIndex - 1]?.[currentPosition] ||
-          grid?.[rowIndex + 1]?.[currentPosition])
+        (grid[rowIndex - 1]?.[currentPosition] ||
+          grid[rowIndex + 1]?.[currentPosition])
       ) {
         break;
       }

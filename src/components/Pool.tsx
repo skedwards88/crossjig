@@ -5,26 +5,22 @@ import type {GameReducerPayload} from "../logic/gameReducer";
 import type {
   DragDestination,
   DragDestinationPool,
-  PieceInDrag,
   PieceInGame,
-  PieceInPool,
   Position,
 } from "../Types";
 import type {
   PieceInCustom,
-  PieceInCustomDrag,
-  PieceInCustomPool,
 } from "../logic/customCreationInit";
 import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
 import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {AdventureReducerPayload} from "../logic/adventure";
 
-export default function Pool<T extends PieceInGame | PieceInCustom>({
+export default function Pool({
   pieces,
   dragDestination,
   dispatchGameState,
 }: {
-  pieces: T[];
+  pieces: (PieceInGame | PieceInCustom)[];
   dragDestination?: DragDestination;
   dispatchGameState:
     | React.Dispatch<GameReducerPayload>
@@ -33,8 +29,9 @@ export default function Pool<T extends PieceInGame | PieceInCustom>({
     | React.Dispatch<CustomCreationReducerPayload>;
 }): React.JSX.Element {
   const poolPieces = pieces.filter(
-    (piece): piece is T & (PieceInPool | PieceInCustomPool) =>
-      piece.poolIndex != null,
+    (
+      piece,
+    ) => piece.poolIndex != null,
   );
   poolPieces.sort((a, b) => a.poolIndex - b.poolIndex);
 
@@ -53,8 +50,9 @@ export default function Pool<T extends PieceInGame | PieceInCustom>({
 
   if (dragDestination?.where === "pool") {
     const draggedPieces = pieces.filter(
-      (piece): piece is T & (PieceInDrag | PieceInCustomDrag) =>
-        piece.dragGroupTop != null,
+      (
+        piece,
+      ) => piece.dragGroupTop != null,
     );
     pieceElements.splice(
       dragDestination.index,

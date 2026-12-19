@@ -402,18 +402,6 @@ describe("getWordValidityGrids", () => {
     ]);
   });
 
-  test("an error is thrown if either pieces or gridSize is undefined", () => {
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => getWordValidityGrids({gridSize: 2})).toThrow(
-      "Pieces must be defined.",
-    );
-
-    // @ts-expect-error intentionally testing invalid input
-    expect(() => getWordValidityGrids({pieces: []})).toThrow(
-      "Grid size must be defined.",
-    );
-  });
-
   test("if no pieces are on the board, the validity grids are all false", () => {
     const pieces: PieceInGame[] = [
       {

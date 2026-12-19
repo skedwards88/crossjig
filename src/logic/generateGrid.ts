@@ -1,12 +1,12 @@
 import getPatternsForRow from "./getPatternsForRow";
-import {shuffleArray, transposeGrid} from "@skedwards88/word_logic";
+import {isLetter, shuffleArray, transposeGrid} from "@skedwards88/word_logic";
 import {
   commonWordsLen4,
   commonWordsLen5,
   commonWordsLen6,
   commonWordsLen7,
 } from "@skedwards88/word_lists";
-import type {Letter, LetterOrEmpty} from "../Types";
+import type {LetterOrEmpty} from "../Types";
 import type seedrandom from "seedrandom";
 
 function removeWordThatMatches(
@@ -87,9 +87,14 @@ export function generateGrid({
       index < startingColIndex + startingWord.length;
       index++
     ) {
-      grid[startingRowIndex][index] = startingWord[
-        index - startingColIndex
-      ] as Letter;
+      const letter = startingWord[index - startingColIndex];
+
+      // shouldn't get hit but required for ts
+      if (!isLetter(letter)) {
+        throw new Error("word contains non-letter");
+      }
+
+      grid[startingRowIndex][index] = letter;
     }
 
     //
@@ -126,9 +131,14 @@ export function generateGrid({
               index < startPosition + matchingWord.length;
               index++
             ) {
-              grid[rowIndex][index] = matchingWord[
-                index - startPosition
-              ] as Letter;
+              const letter = matchingWord[index - startPosition];
+
+              // shouldn't get hit but required for ts
+              if (!isLetter(letter)) {
+                throw new Error("word contains non-letter");
+              }
+
+              grid[rowIndex][index] = letter;
             }
             break;
           }

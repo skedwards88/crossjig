@@ -61,6 +61,7 @@ describe("isPieceInGame", () => {
       ["G", "", ""],
     ],
   ];
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
   test.each([null, undefined, 1, "test", true, [], (): void => {}])(
     "non-object input is invalid: %p",
     (input) => {
@@ -97,6 +98,7 @@ describe("isPieceInGame", () => {
 
     test.each(Object.keys(piece))("missing key is invalid: %s", (key) => {
       const clone: Record<string, unknown> = structuredClone(piece);
+      // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
       delete clone[key];
       expect(isPieceInGame(clone)).toBe(false);
     });
@@ -177,6 +179,7 @@ describe("isPieceInCustom", () => {
 
   const validCustomLetters = [[["A"]], [[""]]];
 
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
   test.each([null, undefined, 1, "test", true, [], (): void => {}])(
     "non-object input is invalid: %p",
     (input) => {
@@ -208,6 +211,7 @@ describe("isPieceInCustom", () => {
 
     test.each(Object.keys(piece))("missing key is invalid: %s", (key) => {
       const clone: Record<string, unknown> = structuredClone(piece);
+      // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
       delete clone[key];
       expect(isPieceInCustom(clone)).toBe(false);
     });

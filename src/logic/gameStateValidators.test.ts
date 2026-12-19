@@ -76,6 +76,7 @@ describe.each<{
     expect(guard(jsonified)).toStrictEqual(jsonified);
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
   test.each([null, undefined, 1, "test", true, [], (): void => {}, {}])(
     "non-object or empty object is invalid: %p",
     (input) => {
@@ -96,6 +97,7 @@ describe.each<{
   )("missing non-optional key is invalid: %s", (key) => {
     const clone: Record<string, unknown> = structuredClone(freshGame);
 
+    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
     delete clone[key];
     expect(guard(clone)).toStrictEqual(undefined);
   });

@@ -12,7 +12,7 @@ function getPieceIDGrid(
   );
 
   for (const piece of pieces) {
-    if (piece.boardTop === undefined || piece.boardLeft === undefined) {
+    if (piece.boardTop === undefined) {
       continue;
     }
 
@@ -72,7 +72,7 @@ export function getConnectedPieceIDs({
             surroundingColIndex,
           ] of surroundingIndexes) {
             const neighboringIDs =
-              pieceIDGrid?.[surroundingRowIndex]?.[surroundingColIndex] || [];
+              pieceIDGrid[surroundingRowIndex]?.[surroundingColIndex] ?? [];
             if (neighboringIDs.length) {
               neighboringIDs.forEach((neighboringID) => {
                 if (

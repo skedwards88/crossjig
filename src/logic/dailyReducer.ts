@@ -1,4 +1,4 @@
-import type {DayNumber, GameStateDaily, Stats} from "../Types";
+import {isDayNumber, type GameStateDaily, type Stats} from "../Types";
 import {gameInit} from "./gameInit";
 import {
   isYesterday,
@@ -39,7 +39,12 @@ function getNewDailyStats(currentState: GameStateDaily): Stats | undefined {
   const newNumHintsInStreak = prevNumHintsInStreak + hintsUsedToday;
 
   // Update the number of games won for this weekday
-  const dayNumber = today.getDay() as DayNumber; // typecast since ts doesn't know that getDay only returns these numbers
+  const dayNumber = today.getDay();
+
+  // shouldn't get hit but required for ts
+  if (!isDayNumber(dayNumber)) {
+    throw new Error("not day number");
+  }
 
   const numWeekdayWon = currentState.stats.days[dayNumber].won + 1;
 
