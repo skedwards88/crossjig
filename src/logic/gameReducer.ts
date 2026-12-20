@@ -1,5 +1,11 @@
 import {gameInit} from "./gameInit";
-import type {GameState} from "../Types";
+import type {
+  GameState,
+  GameStateAdventure,
+  GameStateCustom,
+  GameStateDaily,
+  GameStateRandom,
+} from "../Types";
 import {gameSolvedQ} from "./gameSolvedQ";
 import {dragReducer, type DragReducerPayload} from "./dragReducer";
 import {giveHint} from "./giveHint";
@@ -41,22 +47,47 @@ export function updateCompletionState<S extends GameState>(gameState: S): S {
   };
 }
 
-export function gameReducer<S extends GameState>(
-  currentState: S,
+export function gameReducer(
+  currentState: GameStateAdventure,
   payload: GameReducerPayload,
-): S {
+): GameStateAdventure;
+
+export function gameReducer(
+  currentState: GameStateDaily,
+  payload: GameReducerPayload,
+): GameStateDaily;
+
+export function gameReducer(
+  currentState: GameStateCustom,
+  payload: GameReducerPayload,
+): GameStateCustom;
+
+export function gameReducer(
+  currentState: GameStateRandom,
+  payload: GameReducerPayload,
+): GameStateRandom;
+
+export function gameReducer(
+  currentState: GameState,
+  payload: GameReducerPayload,
+): GameState;
+
+export function gameReducer(
+  currentState: GameState,
+  payload: GameReducerPayload,
+): GameState {
   if (payload.action === "newGame") {
     if ("isCustom" in payload) {
       return gameInit({
         isCustom: true,
         seed: payload.seed,
         useSaved: false,
-      }) as S;
+      });
     }
     return gameInit({
       ...("numLetters" in payload && {numLetters: payload.numLetters}), // overly verbose checking for TS
       useSaved: false,
-    }) as S;
+    });
   } else if (payload.action === "getHint") {
     const newPieces = giveHint(currentState);
 

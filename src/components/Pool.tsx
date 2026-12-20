@@ -8,9 +8,7 @@ import type {
   PieceInGame,
   Position,
 } from "../Types";
-import type {
-  PieceInCustom,
-} from "../logic/customCreationInit";
+import type {PieceInCustom} from "../logic/customCreationInit";
 import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
 import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {AdventureReducerPayload} from "../logic/adventure";
@@ -28,11 +26,7 @@ export default function Pool({
     | React.Dispatch<DailyReducerPayload>
     | React.Dispatch<CustomCreationReducerPayload>;
 }): React.JSX.Element {
-  const poolPieces = pieces.filter(
-    (
-      piece,
-    ) => piece.poolIndex != null,
-  );
+  const poolPieces = pieces.filter((piece) => piece.poolIndex != null);
   poolPieces.sort((a, b) => a.poolIndex - b.poolIndex);
 
   const pieceElements = poolPieces.map((piece) => (
@@ -49,11 +43,7 @@ export default function Pool({
   ));
 
   if (dragDestination?.where === "pool") {
-    const draggedPieces = pieces.filter(
-      (
-        piece,
-      ) => piece.dragGroupTop != null,
-    );
+    const draggedPieces = pieces.filter((piece) => piece.dragGroupTop != null);
     pieceElements.splice(
       dragDestination.index,
       0,

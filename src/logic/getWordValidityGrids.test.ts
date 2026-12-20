@@ -1,4 +1,5 @@
 import type {PieceInGame} from "../Types";
+import {getStringsFromPieces} from "./getStringsFromPieces";
 import {getWordValidityGrids} from "./getWordValidityGrids";
 
 describe("getWordValidityGrids", () => {
@@ -94,6 +95,12 @@ describe("getWordValidityGrids", () => {
       },
     ];
 
+    const originalWords = getStringsFromPieces({
+      pieces,
+      gridSize: 10,
+      solution: true,
+    });
+
     const expectedGrids = [
       [
         [false, false, false, false, false, false, false, false, false, false],
@@ -125,12 +132,146 @@ describe("getWordValidityGrids", () => {
       getWordValidityGrids({
         pieces,
         gridSize: 10,
-        includeOriginalSolution: true,
+        originalWords,
       }),
     ).toStrictEqual(expectedGrids);
   });
 
-  test("if `includeOriginalSolution` is true, it returns the validity grid based on dictionary as well as the original solution encoded in the piece", () => {
+  test("if `originalWords` is included, it returns the validity grid based on dictionary as well as the passed list", () => {
+    const pieces: PieceInGame[] = [
+      {
+        letters: [["R", "O", "N"]],
+        id: 2,
+        poolIndex: undefined,
+        dragGroupTop: undefined,
+        dragGroupLeft: undefined,
+        solutionTop: 3,
+        solutionLeft: 2,
+        boardLeft: 2,
+        boardTop: 3,
+      },
+      {
+        letters: [["W", "A"]],
+        id: 1,
+        poolIndex: undefined,
+        dragGroupTop: undefined,
+        dragGroupLeft: undefined,
+        solutionTop: 1,
+        solutionLeft: 4,
+        boardLeft: 4,
+        boardTop: 1,
+      },
+      {
+        letters: [["B"], ["L"], ["E"]],
+        id: 4,
+        poolIndex: undefined,
+        dragGroupTop: undefined,
+        dragGroupLeft: undefined,
+        solutionTop: 4,
+        solutionLeft: 1,
+        boardLeft: 1,
+        boardTop: 4,
+      },
+      {
+        letters: [["L", "I"]],
+        id: 6,
+        poolIndex: undefined,
+        dragGroupTop: undefined,
+        dragGroupLeft: undefined,
+        solutionTop: 7,
+        solutionLeft: 3,
+        boardLeft: 3,
+        boardTop: 7,
+      },
+      {
+        letters: [
+          ["C", "O"],
+          ["", "R"],
+          ["", "B"],
+        ],
+        id: 3,
+        poolIndex: undefined,
+        dragGroupTop: undefined,
+        dragGroupLeft: undefined,
+        solutionTop: 3,
+        solutionLeft: 5,
+        boardLeft: 5,
+        boardTop: 3,
+      },
+      {
+        letters: [
+          ["", "I", ""],
+          ["S", "T", "S"],
+        ],
+        id: 5,
+        poolIndex: undefined,
+        dragGroupTop: undefined,
+        dragGroupLeft: undefined,
+        solutionTop: 6,
+        solutionLeft: 5,
+        boardLeft: 5,
+        boardTop: 6,
+      },
+      {
+        letters: [
+          ["B", "R", "O"],
+          ["A", "", ""],
+          ["B", "", ""],
+        ],
+        id: 0,
+        poolIndex: undefined,
+        dragGroupTop: undefined,
+        dragGroupLeft: undefined,
+        solutionTop: 1,
+        solutionLeft: 1,
+        boardLeft: 1,
+        boardTop: 1,
+      },
+    ];
+
+    const originalWords = getStringsFromPieces({
+      pieces,
+      gridSize: 10,
+      solution: true,
+    });
+
+    const expectedGrids = [
+      [
+        [false, false, false, false, false, false, false, false, false, false],
+        [false, true, true, true, true, true, false, false, false, false],
+        [false, false, false, false, false, false, false, false, false, false],
+        [false, true, true, true, true, true, true, false, false, false],
+        [false, false, false, false, false, false, false, false, false, false],
+        [false, false, false, false, false, false, false, false, false, false],
+        [false, false, false, false, false, false, false, false, false, false],
+        [false, false, false, true, true, true, true, true, false, false],
+        [false, false, false, false, false, false, false, false, false, false],
+        [false, false, false, false, false, false, false, false, false, false],
+      ],
+      [
+        [false, false, false, false, false, false, false, false, false, false],
+        [false, true, false, false, false, false, false, false, false, false],
+        [false, true, false, false, false, false, false, false, false, false],
+        [false, true, false, false, false, false, true, false, false, false],
+        [false, true, false, false, false, false, true, false, false, false],
+        [false, true, false, false, false, false, true, false, false, false],
+        [false, true, false, false, false, false, true, false, false, false],
+        [false, false, false, false, false, false, true, false, false, false],
+        [false, false, false, false, false, false, false, false, false, false],
+        [false, false, false, false, false, false, false, false, false, false],
+      ],
+    ];
+
+    expect(
+      getWordValidityGrids({
+        pieces,
+        gridSize: 10,
+        originalWords,
+      }),
+    ).toStrictEqual(expectedGrids);
+  });
+
+  test("if `originalWords` is omitted, it returns the validity grid based only on the dictionary", () => {
     const pieces: PieceInGame[] = [
       {
         letters: [["R", "O", "N"]],
@@ -225,134 +366,6 @@ describe("getWordValidityGrids", () => {
     const expectedGrids = [
       [
         [false, false, false, false, false, false, false, false, false, false],
-        [false, true, true, true, true, true, false, false, false, false],
-        [false, false, false, false, false, false, false, false, false, false],
-        [false, true, true, true, true, true, true, false, false, false],
-        [false, false, false, false, false, false, false, false, false, false],
-        [false, false, false, false, false, false, false, false, false, false],
-        [false, false, false, false, false, false, false, false, false, false],
-        [false, false, false, true, true, true, true, true, false, false],
-        [false, false, false, false, false, false, false, false, false, false],
-        [false, false, false, false, false, false, false, false, false, false],
-      ],
-      [
-        [false, false, false, false, false, false, false, false, false, false],
-        [false, true, false, false, false, false, false, false, false, false],
-        [false, true, false, false, false, false, false, false, false, false],
-        [false, true, false, false, false, false, true, false, false, false],
-        [false, true, false, false, false, false, true, false, false, false],
-        [false, true, false, false, false, false, true, false, false, false],
-        [false, true, false, false, false, false, true, false, false, false],
-        [false, false, false, false, false, false, true, false, false, false],
-        [false, false, false, false, false, false, false, false, false, false],
-        [false, false, false, false, false, false, false, false, false, false],
-      ],
-    ];
-
-    expect(
-      getWordValidityGrids({
-        pieces,
-        gridSize: 10,
-        includeOriginalSolution: true,
-      }),
-    ).toStrictEqual(expectedGrids);
-  });
-
-  test("if `includeOriginalSolution` is false, it returns the validity grid based on dictionary but not the original solution encoded in the piece", () => {
-    const pieces: PieceInGame[] = [
-      {
-        letters: [["R", "O", "N"]],
-        id: 2,
-        poolIndex: undefined,
-        dragGroupTop: undefined,
-        dragGroupLeft: undefined,
-        solutionTop: 3,
-        solutionLeft: 2,
-        boardLeft: 2,
-        boardTop: 3,
-      },
-      {
-        letters: [["W", "A"]],
-        id: 1,
-        poolIndex: undefined,
-        dragGroupTop: undefined,
-        dragGroupLeft: undefined,
-        solutionTop: 1,
-        solutionLeft: 4,
-        boardLeft: 4,
-        boardTop: 1,
-      },
-      {
-        letters: [["B"], ["L"], ["E"]],
-        id: 4,
-        poolIndex: undefined,
-        dragGroupTop: undefined,
-        dragGroupLeft: undefined,
-        solutionTop: 4,
-        solutionLeft: 1,
-        boardLeft: 1,
-        boardTop: 4,
-      },
-      {
-        letters: [["L", "I"]],
-        id: 6,
-        poolIndex: undefined,
-        dragGroupTop: undefined,
-        dragGroupLeft: undefined,
-        solutionTop: 7,
-        solutionLeft: 3,
-        boardLeft: 3,
-        boardTop: 7,
-      },
-      {
-        letters: [
-          ["C", "O"],
-          ["", "R"],
-          ["", "B"],
-        ],
-        id: 3,
-        poolIndex: undefined,
-        dragGroupTop: undefined,
-        dragGroupLeft: undefined,
-        solutionTop: 3,
-        solutionLeft: 5,
-        boardLeft: 5,
-        boardTop: 3,
-      },
-      {
-        letters: [
-          ["", "I", ""],
-          ["S", "T", "S"],
-        ],
-        id: 5,
-        poolIndex: undefined,
-        dragGroupTop: undefined,
-        dragGroupLeft: undefined,
-        solutionTop: 6,
-        solutionLeft: 5,
-        boardLeft: 5,
-        boardTop: 6,
-      },
-      {
-        letters: [
-          ["B", "R", "O"],
-          ["A", "", ""],
-          ["B", "", ""],
-        ],
-        id: 0,
-        poolIndex: undefined,
-        dragGroupTop: undefined,
-        dragGroupLeft: undefined,
-        solutionTop: 1,
-        solutionLeft: 1,
-        boardLeft: 1,
-        boardTop: 1,
-      },
-    ];
-
-    const expectedGrids = [
-      [
-        [false, false, false, false, false, false, false, false, false, false],
         [false, false, false, false, false, false, false, false, false, false],
         [false, false, false, false, false, false, false, false, false, false],
         [false, true, true, true, true, true, true, false, false, false],
@@ -381,7 +394,6 @@ describe("getWordValidityGrids", () => {
       getWordValidityGrids({
         pieces,
         gridSize: 10,
-        includeOriginalSolution: false,
       }),
     ).toStrictEqual(expectedGrids);
   });

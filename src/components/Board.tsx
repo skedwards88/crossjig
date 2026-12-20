@@ -18,6 +18,13 @@ import type {
 import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
 import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {AdventureReducerPayload} from "../logic/adventure";
+import {getStringsFromPieces} from "../logic/getStringsFromPieces";
+
+function isPieceInGame(
+  piece: PieceInGame | PieceInCustom,
+): piece is PieceInGame {
+  return "solutionTop" in piece;
+}
 
 export default function Board({
   pieces,
@@ -48,13 +55,27 @@ export default function Board({
     ? undefined
     : getLetterCountPerSquare(gridSize, gridSize, boardPieces);
 
-  const [horizontalValidityGrid, verticalValidityGrid] = indicateValidity
-    ? getWordValidityGrids({
-        pieces,
-        gridSize,
-        includeOriginalSolution: !customCreation,
-      })
-    : [undefined, undefined];
+  const [horizontalValidityGrid, verticalValidityGrid] = (():
+    [boolean[][], boolean[][]] | [undefined, undefined] => {
+    if (!indicateValidity) {
+      return [undefined, undefined];
+    }
+
+    const originalWords =
+      !customCreation && pieces.every(isPieceInGame) // extra narrowing required for TS
+        ? getStringsFromPieces({
+            pieces,
+            gridSize,
+            solution: true,
+          })
+        : [];
+
+    return getWordValidityGrids({
+      pieces,
+      gridSize,
+      originalWords,
+    });
+  })();
 
   const pieceElements = boardPieces.map((piece) => (
     <Piece

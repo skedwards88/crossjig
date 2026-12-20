@@ -1,10 +1,5 @@
-import type {
-  LetterOrEmpty,
-  PieceInBoard,
-  PieceInGame,
-  PieceWithoutLocation,
-} from "../Types";
-import type {PieceInCustom, PieceInCustomBoard} from "./customCreationInit";
+import type {LetterOrEmpty, PieceInGame, PieceWithoutLocation} from "../Types";
+import type {PieceInCustom} from "./customCreationInit";
 
 export function getGridFromPieces({
   pieces,
@@ -26,17 +21,27 @@ export function getGridFromPieces({
   );
 
   for (const piece of pieces) {
-    if (!solution && (!("boardTop" in piece) || piece.boardTop === undefined)) {
-      continue;
+    let pieceTop: number;
+    let pieceLeft: number;
+    if (solution) {
+      // shouldn't get hit but required for ts
+      if (!("solutionTop" in piece)) {
+        throw new Error("not solution piece");
+      }
+
+      pieceTop = piece.solutionTop;
+      pieceLeft = piece.solutionLeft;
+    } else {
+      if (!("boardTop" in piece) || piece.boardTop === undefined) {
+        continue;
+      }
+      pieceTop = piece.boardTop;
+      pieceLeft = piece.boardLeft;
     }
-    const letters = piece.letters;
-    let top = solution
-      ? (piece as PieceWithoutLocation).solutionTop
-      : (piece as PieceInBoard | PieceInCustomBoard).boardTop;
-    for (const letterRow of letters) {
-      let left = solution
-        ? (piece as PieceWithoutLocation).solutionLeft
-        : (piece as PieceInBoard).boardLeft;
+
+    let top = pieceTop;
+    for (const letterRow of piece.letters) {
+      let left = pieceLeft;
       for (const letter of letterRow) {
         if (letter) {
           if (grid[top]?.[left] === undefined) {
@@ -49,5 +54,6 @@ export function getGridFromPieces({
       top += 1;
     }
   }
+
   return grid;
 }

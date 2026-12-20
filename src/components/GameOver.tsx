@@ -32,6 +32,7 @@ export default function GameOver({
         <div>Level {gameState.currentLevel + 1} Complete!</div>
         <button
           onClick={() => {
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- I didn't figure out a way around this
             (dispatchGameState as React.Dispatch<AdventureReducerPayload>)({
               action: "nextLevel",
             });

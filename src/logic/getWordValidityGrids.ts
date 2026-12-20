@@ -1,5 +1,4 @@
 import {getGridFromPieces} from "../logic/getGridFromPieces";
-import {getStringsFromPieces} from "../logic/getStringsFromPieces";
 import {transposeGrid} from "@skedwards88/word_logic";
 import {isKnown} from "@skedwards88/word_logic";
 import {trie} from "../logic/trie";
@@ -70,20 +69,12 @@ function getHorizontalValidityGrid({
 export function getWordValidityGrids({
   pieces,
   gridSize,
-  includeOriginalSolution = true,
+  originalWords = [],
 }: {
   pieces: (PieceInGame | PieceInCustom)[];
   gridSize: number;
-  includeOriginalSolution?: boolean;
+  originalWords?: string[];
 }): [boolean[][], boolean[][]] {
-  const originalWords = includeOriginalSolution
-    ? getStringsFromPieces({
-        pieces: pieces as PieceInGame[],
-        gridSize,
-        solution: true,
-      })
-    : [];
-
   const grid = getGridFromPieces({pieces, gridSize, solution: false});
 
   const horizontalValidityGrid = getHorizontalValidityGrid({

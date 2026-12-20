@@ -5,16 +5,11 @@ import type {
   Position,
   PieceInGame,
   PieceInBoard,
-  PieceInDrag,
   PieceInPool,
   DragState,
   LetterOrEmpty,
 } from "../Types";
-import type {
-  PieceInCustom,
-  PieceInCustomDrag,
-  CustomCreationState,
-} from "./customCreationInit";
+import type {PieceInCustom, CustomCreationState} from "./customCreationInit";
 import {updateCompletionState} from "./gameReducer";
 
 export type DragReducerPayload =
@@ -87,7 +82,7 @@ function updateStateForDragStart<S extends GameState | CustomCreationState>({
     return currentState;
   }
 
-  const newDragState = {
+  const newDragState: DragState = {
     pieceIDs: piecesBeingDragged.map((piece) => piece.id),
     boardIsShifting,
     dragHasMoved: false,
@@ -100,10 +95,10 @@ function updateStateForDragStart<S extends GameState | CustomCreationState>({
         ? {where: "board"}
         : {where: "pool", index: dragPoolIndex},
     destination:
-      dragGroupBoardTop !== undefined
+      dragGroupBoardTop !== undefined && dragGroupBoardLeft !== undefined
         ? {where: "board", top: dragGroupBoardTop, left: dragGroupBoardLeft}
         : {where: "pool", index: dragPoolIndex},
-  } as DragState;
+  };
 
   const newPieces = currentState.isCustomCreating
     ? updatePiecesForDragInCustomCreating({
@@ -114,7 +109,9 @@ function updateStateForDragStart<S extends GameState | CustomCreationState>({
         dragGroupBoardLeft,
       })
     : updatePiecesForDragNotInCustomCreating({
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- didn't find a great alternative
         piecesBeingDragged: piecesBeingDragged as PieceInGame[],
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- didn't find a great alternative
         piecesNotBeingDragged: piecesNotBeingDragged as PieceInGame[],
         dragGroupBoardTop,
         dragGroupBoardLeft,
@@ -324,7 +321,12 @@ function getDragPointerOffset<T extends PieceInGame | PieceInCustom>({
     // use previous pointerOffset, adjusted for the different group of pieces we have now.
     const previousPiece = currentPieces.find(
       (piece) => piece.id === previousDragState.pieceIDs[0],
-    ) as PieceInBoard; // typecasting to narrow from Piece to PieceInBoard since only pieces in the board are part of a multi-drag
+    );
+
+    // shouldn't get hit since only pieces in the board are part of a multi-drag, but required for TS
+    if (previousPiece?.boardTop === undefined) {
+      throw new Error("missing board info");
+    }
     const extraSquaresLeft = previousPiece.boardLeft - dragGroupBoardLeft;
     const extraSquaresTop = previousPiece.boardTop - dragGroupBoardTop;
     const boardRect = document.getElementById("board").getBoundingClientRect(); // todo later should use ref and pass board rect to this function instead
@@ -366,9 +368,9 @@ function pointerHasMovedQ(start: Position, pointer: Position): boolean {
   return Math.hypot(pointer.x - start.x, pointer.y - start.y) > NOT_FAR;
 }
 
-function updateStateForDragEndNotInCustomCreating<S extends GameState>(
-  currentState: S,
-): S {
+function updateStateForDragEndNotInCustomCreating(
+  currentState: GameState,
+): GameState {
   if (currentState.dragState === undefined) {
     console.warn("dragEnd called with no dragState");
     return currentState;
@@ -380,14 +382,20 @@ function updateStateForDragEndNotInCustomCreating<S extends GameState>(
   if (destination.where === "board") {
     mapper = (piece: PieceInGame): PieceInGame => {
       if (draggedPieceIDs.includes(piece.id)) {
+        // shouldn't get hit but required for ts
+        if (piece.dragGroupTop === undefined) {
+          throw new Error("missing drag info");
+        }
+
         return {
           ...piece,
-          boardTop: destination.top + (piece as PieceInDrag).dragGroupTop,
-          boardLeft: destination.left + (piece as PieceInDrag).dragGroupLeft,
+          boardTop: destination.top + piece.dragGroupTop,
+          boardLeft: destination.left + piece.dragGroupLeft,
           dragGroupTop: undefined,
           dragGroupLeft: undefined,
-        } as PieceInBoard;
+        } satisfies PieceInBoard;
       }
+
       return piece;
     };
   } else {
@@ -399,7 +407,9 @@ function updateStateForDragEndNotInCustomCreating<S extends GameState>(
           poolIndex: poolIndex++,
           dragGroupTop: undefined,
           dragGroupLeft: undefined,
-        } as PieceInPool;
+          boardTop: undefined,
+          boardLeft: undefined,
+        } satisfies PieceInPool;
       }
 
       if (
@@ -444,21 +454,29 @@ function updateStateForDragEndInCustomCreating(
         const overwrittenPositions: [number, number][] = [];
         for (const piece of currentState.pieces) {
           if (draggedPieceIDs.includes(piece.id)) {
+            // shouldn't get hit but required for ts
+            if (piece.dragGroupTop === undefined) {
+              throw new Error("missing drag info");
+            }
+
             overwrittenPositions.push([
-              destination.top + (piece as PieceInCustomDrag).dragGroupTop,
-              destination.left + (piece as PieceInCustomDrag).dragGroupLeft,
+              destination.top + piece.dragGroupTop,
+              destination.left + piece.dragGroupLeft,
             ]);
           }
         }
 
         for (const piece of currentState.pieces) {
           if (draggedPieceIDs.includes(piece.id)) {
+            // shouldn't get hit but required for ts
+            if (piece.dragGroupTop === undefined) {
+              throw new Error("missing drag info");
+            }
+
             newPieces.push({
               ...piece,
-              boardTop:
-                destination.top + (piece as PieceInCustomDrag).dragGroupTop,
-              boardLeft:
-                destination.left + (piece as PieceInCustomDrag).dragGroupLeft,
+              boardTop: destination.top + piece.dragGroupTop,
+              boardLeft: destination.left + piece.dragGroupLeft,
               dragGroupTop: undefined,
               dragGroupLeft: undefined,
               poolIndex: undefined,
@@ -539,10 +557,20 @@ function updateStateForDragEndInCustomCreating(
   };
 }
 
-export function dragReducer<S extends GameState | CustomCreationState>(
-  currentState: S,
+export function dragReducer(
+  currentState: GameState,
   payload: DragReducerPayload,
-): S {
+): GameState;
+
+export function dragReducer(
+  currentState: CustomCreationState,
+  payload: DragReducerPayload,
+): CustomCreationState;
+
+export function dragReducer(
+  currentState: GameState | CustomCreationState,
+  payload: DragReducerPayload,
+): GameState | CustomCreationState {
   switch (payload.action) {
     case "dragStart": {
       const {pieceID, pointerID, pointerStartPosition} = payload;
@@ -562,11 +590,9 @@ export function dragReducer<S extends GameState | CustomCreationState>(
         return currentState;
       }
 
-      const droppedGameState = (
-        currentState.isCustomCreating
-          ? updateStateForDragEndInCustomCreating(currentState)
-          : updateStateForDragEndNotInCustomCreating(currentState)
-      ) as S;
+      const droppedGameState = currentState.isCustomCreating
+        ? updateStateForDragEndInCustomCreating(currentState)
+        : updateStateForDragEndNotInCustomCreating(currentState);
 
       const connectedPieceIDs = getConnectedPieceIDs({
         pieces: droppedGameState.pieces,
@@ -574,7 +600,7 @@ export function dragReducer<S extends GameState | CustomCreationState>(
         draggedPieceID: dragState.pieceIDs[0],
       });
 
-      return updateStateForDragStart<S>({
+      return updateStateForDragStart({
         currentState: droppedGameState,
         isPartOfCurrentDrag: (piece) => connectedPieceIDs.includes(piece.id),
         pointerID: dragState.pointerID,
@@ -607,9 +633,9 @@ export function dragReducer<S extends GameState | CustomCreationState>(
       //
       // Drop all dragged pieces to `destination` and clear `dragState`.
       if (currentState.isCustomCreating) {
-        return updateStateForDragEndInCustomCreating(currentState) as S;
+        return updateStateForDragEndInCustomCreating(currentState);
       }
-      return updateStateForDragEndNotInCustomCreating(currentState) as S;
+      return updateStateForDragEndNotInCustomCreating(currentState);
     }
     case "shiftStart": {
       // Fired on pointerdown in an empty square on the board.

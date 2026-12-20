@@ -155,8 +155,7 @@ export default function Piece({
                 isOnBoard &&
                 overlapGrid &&
                 piece.boardTop != null // the extra boardTop check is required for TS
-              )
-              {
+              ) {
                 return (
                   overlapGrid[piece.boardTop + rowIndex][
                     piece.boardLeft + colIndex
