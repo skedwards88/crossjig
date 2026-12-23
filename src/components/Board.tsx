@@ -19,6 +19,7 @@ import type {CustomCreationReducerPayload} from "../logic/customCreationReducer"
 import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {AdventureReducerPayload} from "../logic/adventure";
 import {getStringsFromPieces} from "../logic/getStringsFromPieces";
+import {getFirstRowLength} from "../logic/getFirstRowLength";
 
 function isPieceInGame(
   piece: PieceInGame | PieceInCustom,
@@ -155,9 +156,10 @@ export function dragDestinationOnBoard({
         (piece) => piece.dragGroupTop + piece.letters.length,
       ),
     );
+
     const groupWidth = Math.max(
       ...draggedPieces.map(
-        (piece) => piece.dragGroupLeft + piece.letters[0].length,
+        (piece) => piece.dragGroupLeft + getFirstRowLength(piece.letters),
       ),
     );
     const maxTop = gridSize - groupHeight;

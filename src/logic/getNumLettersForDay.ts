@@ -13,5 +13,10 @@ export function getNumLettersForDay(
 ): number {
   const numLetters = numLettersByDay[dayNumber];
 
+  // shouldn't get hit but required for ts
+  if (numLetters === undefined) {
+    throw new Error("invalid day");
+  }
+
   return numLetters;
 }

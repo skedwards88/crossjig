@@ -8,6 +8,7 @@ import {
 } from "@skedwards88/word_lists";
 import type {LetterOrEmpty} from "../Types";
 import type seedrandom from "seedrandom";
+import {accessIndexSafely} from "./accessIndexSafely";
 
 function removeWordThatMatches(
   pattern: string,
@@ -70,31 +71,32 @@ export function generateGrid({
     orientationIsRows = true;
 
     //
-    // Initialize the grid with a random word (i.e. the first word from the randomly shuffled word list) at a random position
-    //
-    let startingWord: string;
-    [startingWord, wordList] = [
-      wordList[0],
-      wordList.slice(1, wordList.length),
-    ];
+    // Initialize the grid with a random word (i.e. the last word from the randomly shuffled word list) at a random position
+    const startingWord = wordList.pop();
+
+    // shouldn't get hit but required for ts
+    if (startingWord === undefined) {
+      throw new Error("no words");
+    }
+
     letterCount = startingWord.length;
     const startingRowIndex = Math.floor(pseudoRandomGenerator() * gridSize);
+
+    const row = accessIndexSafely(grid, startingRowIndex);
+
     const startingColIndex = Math.floor(
       pseudoRandomGenerator() * (gridSize - startingWord.length),
     );
-    for (
-      let index = startingColIndex;
-      index < startingColIndex + startingWord.length;
-      index++
-    ) {
-      const letter = startingWord[index - startingColIndex];
+
+    for (let wordIndex = 0; wordIndex < startingWord.length; wordIndex++) {
+      const letter = startingWord[wordIndex];
 
       // shouldn't get hit but required for ts
       if (!isLetter(letter)) {
         throw new Error("word contains non-letter");
       }
 
-      grid[startingRowIndex][index] = letter;
+      row[startingColIndex + wordIndex] = letter;
     }
 
     //
@@ -108,10 +110,13 @@ export function generateGrid({
       // to keep the puzzle spread out and to be more likely to find a match,
       // prefer to add a word to a row that has fewer letters
       const rowIndexesByCounts = grid
-        .map((row, index) => [row.filter((i) => i).length, index]) // get array like [[letterCount, rowIndex],...]
-        .filter((i) => i[0]) // toss out the rows with letterCount of 0
-        .sort((a, b) => a[0] - b[0]) // sort in order of lowest to highest letter count
-        .map((countAndIndex) => countAndIndex[1]); // just care about the indexes
+        .map((row, rowIndex) => ({
+          letterCount: row.filter((i) => i).length,
+          rowIndex,
+        })) // get [{letterCount, rowIndex}, ...]
+        .filter(({letterCount}) => letterCount !== 0) // toss out the rows with letterCount of 0
+        .sort((a, b) => a.letterCount - b.letterCount) // sort in order of lowest to highest letter count
+        .map(({rowIndex}) => rowIndex); // just care about the indexes
 
       for (const rowIndex of rowIndexesByCounts) {
         let matchingWord;
@@ -138,7 +143,9 @@ export function generateGrid({
                 throw new Error("word contains non-letter");
               }
 
-              grid[rowIndex][index] = letter;
+              const row = accessIndexSafely(grid, rowIndex);
+
+              row[index] = letter;
             }
             break;
           }

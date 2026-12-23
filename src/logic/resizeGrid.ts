@@ -1,5 +1,6 @@
 import {getMaxShifts} from "@skedwards88/word_logic";
 import type {LetterOrEmpty} from "../Types";
+import {getFirstRowLength} from "./getFirstRowLength";
 
 // Remove/add empty edge columns or rows to
 // get as close as possible to one empty row/column on each edge
@@ -21,7 +22,7 @@ export function resizeGrid(grid: LetterOrEmpty[][]): LetterOrEmpty[][] {
 
   // Get the width/height, not counting empty rows/cols on the edge
   const usedWidth = grid.length - maxShiftLeft - maxShiftRight;
-  const usedHeight = grid[0].length - maxShiftUp - maxShiftDown;
+  const usedHeight = getFirstRowLength(grid) - maxShiftUp - maxShiftDown;
 
   // The optimum dimension is 1 empty row/col on each side
   // but extra will be added to keep the grid square and at least 8x8
@@ -39,7 +40,7 @@ export function resizeGrid(grid: LetterOrEmpty[][]): LetterOrEmpty[][] {
   } else {
     // or pad
     const newRows = Array.from({length: targetPadTop - maxShiftUp}, () =>
-      Array<LetterOrEmpty>(paddedGrid[0].length).fill(""),
+      Array<LetterOrEmpty>(getFirstRowLength(paddedGrid)).fill(""),
     );
     paddedGrid = [...newRows, ...paddedGrid];
   }
@@ -50,7 +51,7 @@ export function resizeGrid(grid: LetterOrEmpty[][]): LetterOrEmpty[][] {
   } else {
     // or pad
     const newRows = Array.from({length: targetPadBottom - maxShiftDown}, () =>
-      Array<LetterOrEmpty>(paddedGrid[0].length).fill(""),
+      Array<LetterOrEmpty>(getFirstRowLength(paddedGrid)).fill(""),
     );
     paddedGrid = [...paddedGrid, ...newRows];
   }

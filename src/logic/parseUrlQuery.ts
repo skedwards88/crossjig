@@ -14,9 +14,17 @@ export function parseUrlQuery():
       seed: query.substring("custom-".length),
       numLetters: undefined,
     };
-  } else if (query != null) {
+  }
+
+  if (query != null) {
     const [seed, numLetters] = query.split("_");
+
+    if (seed === undefined || numLetters === undefined) {
+      return {isCustom: undefined, seed: undefined, numLetters: undefined};
+    }
+
     return {isCustom: false, seed, numLetters: parseInt(numLetters)};
   }
+
   return {isCustom: undefined, seed: undefined, numLetters: undefined};
 }

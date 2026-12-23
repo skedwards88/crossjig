@@ -8,84 +8,90 @@ export function makePieces(grid: LetterOrEmpty[][]): PieceWithoutLocation[] {
   const remainingGrid = structuredClone(grid);
   const piecesData = [];
 
-  for (let rowIndex = 0; rowIndex < grid.length; rowIndex++) {
-    for (let colIndex = 0; colIndex < grid[rowIndex].length; colIndex++) {
-      // at this index, check if there is a letter in the remaining grid
-      if (remainingGrid[rowIndex][colIndex]) {
-        // if there is a letter, remove the letter from the remaining grid and start a piece
-        const letter = remainingGrid[rowIndex][colIndex];
-        const pieceData = [
-          {
-            letter,
-            top: 0,
-            left: 0,
-          },
-        ];
-        remainingGrid[rowIndex][colIndex] = "";
-
-        // from this starting point, look in each direction for a letter
-        let pieceLevel = 0;
-        const directions = [
-          [0, 1],
-          [0, -1],
-          [1, 0],
-          [-1, 0],
-        ]; //todo can randomize order
-        // Keep adding letters to the piece
-        // until the piece has the max number of letters
-        // or until we have searched around all of the letters in the piece
-        while (
-          pieceData.length < maxPieceLetters &&
-          pieceLevel < pieceData.length
-        ) {
-          const surroundedPieceRow = pieceData[pieceLevel].top;
-          const surroundedPieceCol = pieceData[pieceLevel].left;
-          for (const direction of directions) {
-            const [rowOffset, colOffset] = direction;
-            // if there is a letter
-            if (
-              remainingGrid[rowIndex + surroundedPieceRow + rowOffset]?.[
-                colIndex + surroundedPieceCol + colOffset
-              ]
-            ) {
-              // and if adding this letter to the piece won't exceed the max piece dimension
-              const {numCols, numRows} = getPieceDimension([
-                ...pieceData,
-                {
-                  top: surroundedPieceRow + rowOffset,
-                  left: surroundedPieceCol + colOffset,
-                },
-              ]);
-              if (
-                numCols <= maxPieceDimension &&
-                numRows <= maxPieceDimension
-              ) {
-                // remove the letter from the remaining grid and add it to the piece
-                const surroundingLetter =
-                  remainingGrid[rowIndex + surroundedPieceRow + rowOffset][
-                    colIndex + surroundedPieceCol + colOffset
-                  ];
-                pieceData.push({
-                  letter: surroundingLetter,
-                  top: surroundedPieceRow + rowOffset,
-                  left: surroundedPieceCol + colOffset,
-                });
-                remainingGrid[rowIndex + surroundedPieceRow + rowOffset][
-                  colIndex + surroundedPieceCol + colOffset
-                ] = "";
-              }
-            }
-          }
-          pieceLevel++;
-        }
-        piecesData.push({
-          pieceData,
-          rowIndex,
-          colIndex,
-        });
+  for (const [rowIndex, row] of remainingGrid.entries()) {
+    for (const [colIndex, letter] of row.entries()) {
+      if (!letter) {
+        continue;
       }
+
+      // if there is a letter at this index in the remaining grid,
+      // remove the letter from the remaining grid and start a piece
+      const pieceData = [
+        {
+          letter,
+          top: 0,
+          left: 0,
+        },
+      ];
+      row[colIndex] = "";
+
+      // from this starting point, look in each direction for a letter
+      const directions: [number, number][] = [
+        [0, 1],
+        [0, -1],
+        [1, 0],
+        [-1, 0],
+      ]; //todo can randomize order
+
+      // Keep adding letters to the piece
+      // until the piece has the max number of letters
+      // or until we have searched around all of the letters in the piece
+      for (const pieceDatum of pieceData) {
+        for (const [rowOffset, colOffset] of directions) {
+          if (pieceData.length >= maxPieceLetters) {
+            break;
+          }
+
+          const top = pieceDatum.top;
+          const left = pieceDatum.left;
+
+          const newTop = top + rowOffset;
+          const newLeft = left + colOffset;
+
+          const neighborRow = remainingGrid[rowIndex + newTop];
+          const neighbor = neighborRow?.[colIndex + newLeft];
+
+          // skip if not a letter
+          if (
+            neighborRow === undefined ||
+            neighbor === undefined ||
+            neighbor === ""
+          ) {
+            continue;
+          }
+
+          const {numCols, numRows} = getPieceDimension([
+            ...pieceData,
+            {
+              top: newTop,
+              left: newLeft,
+            },
+          ]);
+
+          // if adding this letter to the piece would exceed the max piece dimension, skip
+
+          if (numCols > maxPieceDimension || numRows > maxPieceDimension) {
+            continue;
+          }
+
+          // remove the letter from the remaining grid and add it to the piece
+          pieceData.push({
+            letter: neighbor,
+            top: newTop,
+            left: newLeft,
+          });
+
+          neighborRow[colIndex + newLeft] = "";
+        }
+      }
+      piecesData.push({
+        pieceData,
+        rowIndex,
+        colIndex,
+      });
     }
   }
+
   const pieces = piecesData.map((data, index) =>
     assemblePiece({
       pieceData: data.pieceData,

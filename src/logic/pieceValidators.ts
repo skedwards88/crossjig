@@ -17,6 +17,7 @@ import type {
   PieceWithoutLocation,
   PoolLocation,
 } from "../Types";
+import {getFirstRowLength} from "./getFirstRowLength";
 
 function isUndefined(input: unknown): input is undefined {
   return input === undefined;
@@ -38,7 +39,8 @@ function isPieceLetters(
     isArrayOfArrayOf(input, isLetterOrEmpty, false) &&
     input.length <= maxPieceSize &&
     input.every(
-      (row) => row.length <= maxPieceSize && row.length === input[0].length,
+      (row) =>
+        row.length <= maxPieceSize && row.length === getFirstRowLength(input),
     ) &&
     (allowSoloEmpty || input.some((row) => row.some((cell) => cell !== "")))
   );

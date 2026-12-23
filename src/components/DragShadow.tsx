@@ -1,3 +1,4 @@
+import {getFirstRowLength} from "../logic/getFirstRowLength";
 import type {CSSPropertiesWithVars} from "../Types";
 
 function DragShadowSquare({
@@ -34,9 +35,9 @@ export default function DragShadow({
       left: number;
     }): React.JSX.Element {
   const squares = [];
-  for (let rowIndex = 0; rowIndex < grid.length; rowIndex++) {
-    for (let colIndex = 0; colIndex < grid[0].length; colIndex++) {
-      if (grid[rowIndex][colIndex] > 0) {
+  for (const [rowIndex, row] of grid.entries()) {
+    for (const [colIndex, cell] of row.entries()) {
+      if (cell > 0) {
         squares.push(
           <DragShadowSquare
             key={`${String(rowIndex)}-${String(colIndex)}`}
@@ -50,7 +51,7 @@ export default function DragShadow({
 
   const styles = {
     "--grid-rows": grid.length,
-    "--grid-columns": grid[0].length,
+    "--grid-columns": getFirstRowLength(grid),
   } as CSSPropertiesWithVars;
   // For the drag shadow on the board, need to specify the position of shadow on the board
   if (top !== undefined) {

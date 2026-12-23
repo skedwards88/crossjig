@@ -1,4 +1,5 @@
 import type {GameState, PieceInGame} from "../Types";
+import {accessIndexSafely} from "./accessIndexSafely";
 import {getConnectedPieceIDs} from "./getConnectedPieceIDs";
 
 function pieceToKey(piece: PieceInGame): string {
@@ -7,25 +8,23 @@ function pieceToKey(piece: PieceInGame): string {
 
 // Used to sort duplicate pieces by their distance to the net commonestRealignment
 function getDistanceFromRealignment({
-  pieceIndex,
+  piece,
   boardTop,
   boardLeft,
   commonestRealignmentTop,
   commonestRealignmentLeft,
-  pieces,
   effectiveShiftUp,
   effectiveShiftLeft,
 }: {
-  pieceIndex: number;
+  piece: PieceInGame;
   boardTop: number;
   boardLeft: number;
   commonestRealignmentTop: number;
   commonestRealignmentLeft: number;
-  pieces: PieceInGame[];
   effectiveShiftUp: number;
   effectiveShiftLeft: number;
 }): number {
-  const {solutionTop, solutionLeft} = pieces[pieceIndex];
+  const {solutionTop, solutionLeft} = piece;
   return (
     Math.abs(
       commonestRealignmentTop - (boardTop - (solutionTop - effectiveShiftUp)),
@@ -103,8 +102,14 @@ export function giveHint(currentState: GameState): PieceInGame[] {
     // if the piece is on the board, check whether it (or any of its duplicates) is within the shift range
     // (i.e. if the diff between the piece's actual position and its official solution position is <= the maximum amount that the official solution can shift)
     // if yes, set the shift and break loop
-    for (const duplicatePieceIndex of groupedPieceIndexes[pieceToKey(piece)]) {
-      const {solutionLeft, solutionTop} = pieces[duplicatePieceIndex];
+    for (const duplicatePieceIndex of groupedPieceIndexes[pieceToKey(piece)] ??
+      []) {
+      // the [] fallback shouldn't get hit but is required for ts
+
+      const {solutionLeft, solutionTop} = accessIndexSafely(
+        pieces,
+        duplicatePieceIndex,
+      );
 
       const actualShiftLeft = solutionLeft - boardLeft;
       const actualShiftUp = solutionTop - boardTop;
@@ -141,12 +146,13 @@ export function giveHint(currentState: GameState): PieceInGame[] {
     boardLeft: number,
     boardTop: number,
   ): void {
-    const {solutionLeft, solutionTop} = pieces[pieceIndex];
-    const newLeft = solutionLeft - effectiveShiftLeft;
-    const newTop = solutionTop - effectiveShiftUp;
+    const piece = accessIndexSafely(pieces, pieceIndex);
+
+    const newLeft = piece.solutionLeft - effectiveShiftLeft;
+    const newTop = piece.solutionTop - effectiveShiftUp;
 
     realignedPieces[pieceIndex] = {
-      ...pieces[pieceIndex],
+      ...piece,
       boardLeft: newLeft,
       boardTop: newTop,
       poolIndex: undefined,
@@ -173,13 +179,15 @@ export function giveHint(currentState: GameState): PieceInGame[] {
     if (grouping.length > 1) {
       duplicateGroupedIndexes.push(grouping);
     } else {
-      nonDuplicateIndexes.push(grouping[0]);
+      const firstGroup = accessIndexSafely(grouping, 0);
+
+      nonDuplicateIndexes.push(firstGroup);
     }
   });
 
   // Align the non duplicates first:
   nonDuplicateIndexes.forEach((pieceIndex) => {
-    const {boardLeft, boardTop} = pieces[pieceIndex];
+    const {boardLeft, boardTop} = accessIndexSafely(pieces, pieceIndex);
 
     // if the piece is not on the board, skip to the next piece
     if (boardLeft === undefined) {
@@ -193,7 +201,7 @@ export function giveHint(currentState: GameState): PieceInGame[] {
   duplicateGroupedIndexes.forEach((duplicateGroup) => {
     // Find the duplicates within the duplicate group that are on the board
     const boardPieceIndexes = duplicateGroup.filter(
-      (pieceIndex) => pieces[pieceIndex].boardLeft != null,
+      (pieceIndex) => accessIndexSafely(pieces, pieceIndex).boardLeft != null,
     );
 
     // if none of the pieces in the duplicate group are on the board, continue
@@ -213,11 +221,18 @@ export function giveHint(currentState: GameState): PieceInGame[] {
 
     // This is the pool indexes of the pieces in the pool (not the piece indexes of those pieces)
     const poolIndexes = duplicateGroup
-      .map((pieceIndex) => realignedPieces[pieceIndex].poolIndex)
+      .map(
+        (pieceIndex) =>
+          accessIndexSafely(realignedPieces, pieceIndex).poolIndex,
+      )
       .filter((i) => i != null);
 
-    boardPieceIndexes.forEach((boardPieceIndex) => {
-      const {boardLeft, boardTop} = pieces[boardPieceIndex];
+    const boardPieces = pieces.filter((_, index) =>
+      boardPieceIndexes.includes(index),
+    );
+
+    boardPieces.forEach((boardPiece) => {
+      const {boardLeft, boardTop} = boardPiece;
 
       // shouldn't get hit but required for TS
       if (boardLeft === undefined) {
@@ -227,7 +242,7 @@ export function giveHint(currentState: GameState): PieceInGame[] {
       const connectedPieceIds = getConnectedPieceIDs({
         pieces,
         gridSize: currentState.gridSize,
-        draggedPieceID: pieces[boardPieceIndex].id,
+        draggedPieceID: boardPiece.id,
       });
 
       const {commonestRealignmentTop, commonestRealignmentLeft} =
@@ -240,35 +255,36 @@ export function giveHint(currentState: GameState): PieceInGame[] {
                 ): realignment is {topDiff: number; leftDiff: number} =>
                   // TS needs this extra hint because it can't handle multiple && in filter
                   realignment != null &&
-                  connectedPieceIds.includes(pieces[index].id),
+                  connectedPieceIds.includes(
+                    accessIndexSafely(pieces, index).id,
+                  ),
               )
             : realignments.filter((realignment) => realignment != null),
         );
 
       // Sort so that the one whose realignment is closest to the net commonestRealignment is first
-      unresolvedDuplicates.sort(
-        (indexA, indexB) =>
+      unresolvedDuplicates.sort((indexA, indexB) => {
+        return (
           getDistanceFromRealignment({
-            pieceIndex: indexA,
+            piece: accessIndexSafely(pieces, indexA),
             boardTop,
             boardLeft,
             commonestRealignmentTop,
             commonestRealignmentLeft,
-            pieces,
             effectiveShiftUp,
             effectiveShiftLeft,
           }) -
           getDistanceFromRealignment({
-            pieceIndex: indexB,
+            piece: accessIndexSafely(pieces, indexB),
             boardTop,
             boardLeft,
             commonestRealignmentTop,
             commonestRealignmentLeft,
-            pieces,
             effectiveShiftUp,
             effectiveShiftLeft,
-          }),
-      );
+          })
+        );
+      });
 
       // Remove the best fit from the unresolved group
       const bestFitIndex = unresolvedDuplicates.shift();
@@ -291,7 +307,7 @@ export function giveHint(currentState: GameState): PieceInGame[] {
       }
 
       realignedPieces[pieceIndex] = {
-        ...pieces[pieceIndex],
+        ...accessIndexSafely(pieces, pieceIndex),
         boardLeft: undefined,
         boardTop: undefined,
         poolIndex,
@@ -303,17 +319,12 @@ export function giveHint(currentState: GameState): PieceInGame[] {
 
   // if we didn't need to move any pieces that are already on the board, move one new piece onto the board
   if (numRealigned === 0) {
-    for (
-      let pieceIndex = 0;
-      pieceIndex < realignedPieces.length;
-      pieceIndex++
-    ) {
-      const {boardLeft, solutionLeft, solutionTop} =
-        realignedPieces[pieceIndex];
+    for (const [pieceIndex, piece] of realignedPieces.entries()) {
+      const {boardLeft, solutionLeft, solutionTop} = piece;
       // if the piece is not on the board, add it to the board and break the loop
       if (boardLeft === undefined) {
         realignedPieces[pieceIndex] = {
-          ...realignedPieces[pieceIndex],
+          ...piece,
           boardLeft: solutionLeft - effectiveShiftLeft,
           boardTop: solutionTop - effectiveShiftUp,
           poolIndex: undefined,

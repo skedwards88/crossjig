@@ -15,55 +15,40 @@ function getHorizontalValidityGrid({
   // return a 2D array of bools indicating whether
   // the position corresponds to a letter on the board
   // that is part of a valid horizontal word
-  const height = grid.length;
-  const width = grid[0].length;
 
-  const horizontalValidityGrid = Array(height)
-    .fill(undefined)
-    .map(() => Array<boolean>(width).fill(false));
-
-  for (const [rowIndex, row] of grid.entries()) {
+  return grid.map((row) => {
+    const validityRow = Array<boolean>(row.length).fill(false);
     let word = "";
-    let indexes = [];
-    for (const [columnIndex, letter] of row.entries()) {
-      if (letter !== "") {
-        word += letter;
-        indexes.push(columnIndex);
-      } else {
-        if (word.length > 1) {
-          // If the word is one of the original words, always consider it valid (in case we updated the dictionary in the interim).
-          // Otherwise, check whether it is a word in the trie.
-          let isWord = originalWords.includes(word);
-          if (!isWord) {
-            ({isWord} = isKnown(word, trie));
-          }
-          if (isWord) {
-            indexes.forEach(
-              (index) => (horizontalValidityGrid[rowIndex][index] = true),
-            );
-          }
-        }
-        word = "";
-        indexes = [];
-      }
-    }
-    // Also end the word if we reach the end of the row
-    if (word.length > 1) {
-      // If the word is one of the original words, always consider it valid (in case we updated the dictionary in the interim).
-      // Otherwise, check whether it is a word in the trie.
-      let isWord = originalWords.includes(word);
-      if (!isWord) {
-        ({isWord} = isKnown(word, trie));
-      }
-      if (isWord) {
-        indexes.forEach(
-          (index) => (horizontalValidityGrid[rowIndex][index] = true),
-        );
-      }
-    }
-  }
+    let startIndex = 0;
 
-  return horizontalValidityGrid;
+    // append a "" to the row to force a word ending at the end of the row
+    for (const [columnIndex, letter] of [...row, ""].entries()) {
+      // If there is a letter at the spot,
+      // record the word start index if needed
+      // and append the letter to the current word
+      if (letter !== "") {
+        if (word === "") {
+          startIndex = columnIndex;
+        }
+        word += letter;
+        continue;
+      }
+
+      // If there isn't a letter at the spot,
+      // if the word is longer than 1 letter
+      // and is one of the original words (in case the dictionary changed) or is a word in the dictionary
+      // fill in the validity row.
+      // Either way, reset the word
+      if (
+        word.length > 1 &&
+        (originalWords.includes(word) || isKnown(word, trie).isWord)
+      ) {
+        validityRow.fill(true, startIndex, columnIndex);
+      }
+      word = "";
+    }
+    return validityRow;
+  });
 }
 
 export function getWordValidityGrids({

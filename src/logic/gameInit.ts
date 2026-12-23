@@ -21,6 +21,7 @@ import {
   guardGameStateDaily,
   guardGameStateRandom,
 } from "./gameStateValidators";
+import {accessIndexSafely} from "./accessIndexSafely";
 
 type BaseArgs = {
   seed: string;
@@ -325,7 +326,7 @@ function adventureInit({
     ...applyBaseState({
       seed: resolvedSeed,
       puzzle,
-      numLetters: ADVENTURE_LEVELS[levelIndex],
+      numLetters: accessIndexSafely(ADVENTURE_LEVELS, levelIndex),
       isAdventure: true,
       currentLevel: levelIndex,
       totalHints: 0,

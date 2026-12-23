@@ -1,4 +1,5 @@
 import type {LetterOrEmpty, PieceWithoutLocation} from "../Types";
+import {accessIndexSafely} from "./accessIndexSafely";
 import {getPieceDimension} from "./getPieceDimension";
 
 export function assemblePiece({
@@ -24,9 +25,13 @@ export function assemblePiece({
   const grid: LetterOrEmpty[][] = Array.from({length: numRows}, () =>
     Array.from({length: numCols}, () => ""),
   );
+
   for (const piece of pieceData) {
-    grid[piece.top + topAdjust][piece.left + leftAdjust] = piece.letter;
+    const row = accessIndexSafely(grid, piece.top + topAdjust);
+
+    row[piece.left + leftAdjust] = piece.letter;
   }
+
   return {
     letters: grid,
     id,

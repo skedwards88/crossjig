@@ -23,8 +23,8 @@ function getPieceIDGrid(
       let left = piece.boardLeft;
       for (const letter of letterRow) {
         if (letter) {
-          // to account for overlapping pieces, use array if IDs instead of singleton ID
-          grid[top][left].push(id);
+          // to account for overlapping pieces, use array of IDs instead of singleton ID
+          grid[top]?.[left]?.push(id);
         }
         left += 1;
       }
@@ -54,35 +54,33 @@ export function getConnectedPieceIDs({
     // For each grid entry, check top/bottom/left/right of grid spaces that contain the current ID
     // If we find a surrounding ID that is not the current ID and we haven't already recorded the ID as touching
     // add the new ID to the list of touching IDs and the list of IDs to check
-    for (let rowIndex = 0; rowIndex < pieceIDGrid.length; rowIndex++) {
-      for (
-        let colIndex = 0;
-        colIndex < pieceIDGrid[rowIndex].length;
-        colIndex++
-      ) {
-        if (pieceIDGrid[rowIndex][colIndex].includes(idToCheck)) {
-          const surroundingIndexes = [
-            [rowIndex - 1, colIndex],
-            [rowIndex + 1, colIndex],
-            [rowIndex, colIndex - 1],
-            [rowIndex, colIndex + 1],
-          ];
-          for (const [
-            surroundingRowIndex,
-            surroundingColIndex,
-          ] of surroundingIndexes) {
-            const neighboringIDs =
-              pieceIDGrid[surroundingRowIndex]?.[surroundingColIndex] ?? [];
-            if (neighboringIDs.length) {
-              neighboringIDs.forEach((neighboringID) => {
-                if (
-                  !touchingIDs.has(neighboringID) &&
-                  neighboringID !== idToCheck
-                ) {
-                  touchingIDs.add(neighboringID);
-                  idsToCheck.push(neighboringID);
-                }
-              });
+    for (const [rowIndex, row] of pieceIDGrid.entries()) {
+      for (const [colIndex, cellIDs] of row.entries()) {
+        if (!cellIDs.includes(idToCheck)) {
+          continue;
+        }
+
+        const surroundingIndexes: [number, number][] = [
+          [rowIndex - 1, colIndex],
+          [rowIndex + 1, colIndex],
+          [rowIndex, colIndex - 1],
+          [rowIndex, colIndex + 1],
+        ];
+
+        for (const [
+          surroundingRowIndex,
+          surroundingColIndex,
+        ] of surroundingIndexes) {
+          const neighboringIDs =
+            pieceIDGrid[surroundingRowIndex]?.[surroundingColIndex] ?? [];
+
+          for (const neighboringID of neighboringIDs) {
+            if (
+              !touchingIDs.has(neighboringID) &&
+              neighboringID !== idToCheck
+            ) {
+              touchingIDs.add(neighboringID);
+              idsToCheck.push(neighboringID);
             }
           }
         }

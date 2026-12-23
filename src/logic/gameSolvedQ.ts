@@ -20,11 +20,12 @@ function getPieceOverlaps(
       let left = boardPiece.boardLeft;
       for (const letter of letterRow) {
         if (letter) {
-          if (grid[top][left]) {
+          const row = grid[top];
+          if (row?.[left] !== "") {
             overlappingPiecesQ = true;
             break;
           }
-          grid[top][left] = letter;
+          row[left] = letter;
         }
         left += 1;
       }

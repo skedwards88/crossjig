@@ -35,7 +35,14 @@ function numberToLetter(number: number): Letter {
     "Y",
     "Z",
   ];
-  return letters[number % letters.length];
+
+  const letter = letters[number % letters.length];
+
+  if (letter === undefined) {
+    throw new Error("invalid number to letter");
+  }
+
+  return letter;
 }
 function fillInUndefinedPieceFields(
   partialPiece: {
@@ -193,6 +200,10 @@ describe("giveHint", () => {
 
     const result = giveHint(state);
 
+    if (state.pieces[0] === undefined) {
+      throw new Error("piece not defined");
+    }
+
     const expectedNewPiece = {
       ...state.pieces[0],
       boardLeft: state.pieces[0].solutionLeft,
@@ -205,7 +216,13 @@ describe("giveHint", () => {
     expect(result[0]).toMatchObject(expectedNewPiece);
 
     for (let index = 1; index < state.pieces.length; index++) {
-      expect(result[index]).toMatchObject(state.pieces[index]);
+      const piece = state.pieces[index];
+
+      if (piece === undefined) {
+        throw new Error("piece not defined");
+      }
+
+      expect(result[index]).toMatchObject(piece);
     }
   });
 
@@ -251,6 +268,9 @@ describe("giveHint", () => {
 
     // board pieces moved to original solution
     boardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });
@@ -297,6 +317,9 @@ describe("giveHint", () => {
 
     // board pieces moved to original solution with offset top -1, left 2
     boardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 2);
     });
@@ -347,6 +370,9 @@ describe("giveHint", () => {
 
     // board pieces moved to original solution with offset top 1, left -1
     boardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 1);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft - 1);
     });
@@ -397,6 +423,9 @@ describe("giveHint", () => {
 
     // board pieces moved to original solution
     boardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });
@@ -447,6 +476,9 @@ describe("giveHint", () => {
 
     // board pieces moved to original solution
     boardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });
@@ -480,6 +512,13 @@ describe("giveHint", () => {
 
     const adjustedIndex = 2;
 
+    if (
+      result[adjustedIndex] === undefined ||
+      state.pieces[adjustedIndex] === undefined
+    ) {
+      throw new Error("piece not defined");
+    }
+
     expect(result[adjustedIndex].poolIndex).toBe(undefined);
 
     expect(result[adjustedIndex].boardTop).toBe(
@@ -496,6 +535,10 @@ describe("giveHint", () => {
 
       const originalPiece = state.pieces[index];
       const updatedPiece = result[index];
+
+      if (originalPiece === undefined || updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece).toMatchObject(originalPiece);
     }
   });
@@ -528,6 +571,13 @@ describe("giveHint", () => {
 
     const adjustedIndex = 2;
 
+    if (
+      result[adjustedIndex] === undefined ||
+      state.pieces[adjustedIndex] === undefined
+    ) {
+      throw new Error("piece not defined");
+    }
+
     expect(result[adjustedIndex].poolIndex).toBe(undefined);
 
     expect(result[adjustedIndex].boardTop).toBe(
@@ -544,6 +594,11 @@ describe("giveHint", () => {
 
       const originalPiece = state.pieces[index];
       const updatedPiece = result[index];
+
+      if (originalPiece === undefined || updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
+
       expect(updatedPiece).toMatchObject(originalPiece);
     }
   });
@@ -593,7 +648,10 @@ describe("giveHint", () => {
     const piece111 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 111,
     );
-    if (piece111 === undefined) {
+    if (
+      piece111?.originalPiece === undefined ||
+      piece111.updatedPiece === undefined
+    ) {
       throw new Error("piece111 not defined");
     }
     expect(piece111.updatedPiece.boardTop).toBe(3);
@@ -604,7 +662,10 @@ describe("giveHint", () => {
     const piece222 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 222,
     );
-    if (piece222 === undefined) {
+    if (
+      piece222?.originalPiece === undefined ||
+      piece222.updatedPiece === undefined
+    ) {
       throw new Error("piece222 not defined");
     }
     expect(piece222.updatedPiece.boardTop).toBe(undefined);
@@ -632,6 +693,9 @@ describe("giveHint", () => {
 
     // other board pieces moved to original solution
     otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });
@@ -683,6 +747,10 @@ describe("giveHint", () => {
 
     const addedPiece = originalVsUpdated[adjustedIndex];
 
+    if (addedPiece?.updatedPiece === undefined) {
+      throw new Error("piece not defined");
+    }
+
     expect(addedPiece.updatedPiece.poolIndex).toBe(undefined);
 
     expect(addedPiece.updatedPiece.boardTop).toBe(
@@ -697,7 +765,10 @@ describe("giveHint", () => {
     const piece111 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 111,
     );
-    if (piece111 === undefined) {
+    if (
+      piece111?.originalPiece === undefined ||
+      piece111.updatedPiece === undefined
+    ) {
       throw new Error("piece111 not defined");
     }
     expect(piece111.updatedPiece.boardTop).toBe(3);
@@ -708,7 +779,10 @@ describe("giveHint", () => {
     const piece222 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 222,
     );
-    if (piece222 === undefined) {
+    if (
+      piece222?.originalPiece === undefined ||
+      piece222.updatedPiece === undefined
+    ) {
       throw new Error("piece222 not defined");
     }
     expect(piece222.updatedPiece.boardTop).toBe(undefined);
@@ -738,6 +812,9 @@ describe("giveHint", () => {
 
     // other board pieces moved to original solution
     otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });
@@ -788,7 +865,10 @@ describe("giveHint", () => {
     const piece111 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 111,
     );
-    if (piece111 === undefined) {
+    if (
+      piece111?.originalPiece === undefined ||
+      piece111.updatedPiece === undefined
+    ) {
       throw new Error("piece111 not defined");
     }
     expect(piece111.updatedPiece.boardTop).toBe(
@@ -803,7 +883,10 @@ describe("giveHint", () => {
     const piece222 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 222,
     );
-    if (piece222 === undefined) {
+    if (
+      piece222?.originalPiece === undefined ||
+      piece222.updatedPiece === undefined
+    ) {
       throw new Error("piece222 not defined");
     }
     expect(piece222.updatedPiece.boardTop).toBe(undefined);
@@ -831,6 +914,9 @@ describe("giveHint", () => {
 
     // other board pieces moved to original solution with offset top -1, left 2
     otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 2);
     });
@@ -898,7 +984,10 @@ describe("giveHint", () => {
     const piece111 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 111,
     );
-    if (piece111 === undefined) {
+    if (
+      piece111?.originalPiece === undefined ||
+      piece111.updatedPiece === undefined
+    ) {
       throw new Error("piece111 not defined");
     }
     expect(piece111.updatedPiece.boardTop).toBe(
@@ -913,7 +1002,10 @@ describe("giveHint", () => {
     const piece222 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 222,
     );
-    if (piece222 === undefined) {
+    if (
+      piece222?.originalPiece === undefined ||
+      piece222.updatedPiece === undefined
+    ) {
       throw new Error("piece222 not defined");
     }
     expect(piece222.updatedPiece.boardTop).toBe(
@@ -928,7 +1020,10 @@ describe("giveHint", () => {
     const piece333 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 333,
     );
-    if (piece333 === undefined) {
+    if (
+      piece333?.originalPiece === undefined ||
+      piece333.updatedPiece === undefined
+    ) {
       throw new Error("piece333 not defined");
     }
     expect(piece333.updatedPiece.boardTop).toBe(undefined);
@@ -939,7 +1034,10 @@ describe("giveHint", () => {
     const piece444 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 444,
     );
-    if (piece444 === undefined) {
+    if (
+      piece444?.originalPiece === undefined ||
+      piece444.updatedPiece === undefined
+    ) {
       throw new Error("piece444 not defined");
     }
     expect(piece444.updatedPiece.boardTop).toBe(undefined);
@@ -971,6 +1069,9 @@ describe("giveHint", () => {
 
     // other board pieces moved to original solution with offset 0, 0
     otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });
@@ -1039,7 +1140,10 @@ describe("giveHint", () => {
     const piece111 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 111,
     );
-    if (piece111 === undefined) {
+    if (
+      piece111?.originalPiece === undefined ||
+      piece111.updatedPiece === undefined
+    ) {
       throw new Error("piece111 not defined");
     }
     expect(piece111.updatedPiece.boardTop).toBe(undefined);
@@ -1050,7 +1154,10 @@ describe("giveHint", () => {
     const piece222 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 222,
     );
-    if (piece222 === undefined) {
+    if (
+      piece222?.originalPiece === undefined ||
+      piece222.updatedPiece === undefined
+    ) {
       throw new Error("piece222 not defined");
     }
     expect(piece222.updatedPiece.boardTop).toBe(undefined);
@@ -1061,7 +1168,10 @@ describe("giveHint", () => {
     const piece333 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 333,
     );
-    if (piece333 === undefined) {
+    if (
+      piece333?.originalPiece === undefined ||
+      piece333.updatedPiece === undefined
+    ) {
       throw new Error("piece333 not defined");
     }
     expect(piece333.updatedPiece.boardTop).toBe(
@@ -1076,7 +1186,10 @@ describe("giveHint", () => {
     const piece444 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 444,
     );
-    if (piece444 === undefined) {
+    if (
+      piece444?.originalPiece === undefined ||
+      piece444.updatedPiece === undefined
+    ) {
       throw new Error("piece444 not defined");
     }
     expect(piece444.updatedPiece.boardTop).toBe(
@@ -1112,6 +1225,9 @@ describe("giveHint", () => {
 
     // other board pieces moved to original solution
     otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });
@@ -1180,7 +1296,10 @@ describe("giveHint", () => {
     const piece111 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 111,
     );
-    if (piece111 === undefined) {
+    if (
+      piece111?.originalPiece === undefined ||
+      piece111.updatedPiece === undefined
+    ) {
       throw new Error("piece111 not defined");
     }
     expect(piece111.updatedPiece.boardTop).toBe(undefined);
@@ -1191,7 +1310,10 @@ describe("giveHint", () => {
     const piece222 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 222,
     );
-    if (piece222 === undefined) {
+    if (
+      piece222?.originalPiece === undefined ||
+      piece222.updatedPiece === undefined
+    ) {
       throw new Error("piece222 not defined");
     }
     expect(piece222.updatedPiece.boardTop).toBe(undefined);
@@ -1202,7 +1324,10 @@ describe("giveHint", () => {
     const piece333 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 333,
     );
-    if (piece333 === undefined) {
+    if (
+      piece333?.originalPiece === undefined ||
+      piece333.updatedPiece === undefined
+    ) {
       throw new Error("piece333 not defined");
     }
     expect(piece333.updatedPiece.boardTop).toBe(
@@ -1217,7 +1342,10 @@ describe("giveHint", () => {
     const piece444 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 444,
     );
-    if (piece444 === undefined) {
+    if (
+      piece444?.originalPiece === undefined ||
+      piece444.updatedPiece === undefined
+    ) {
       throw new Error("piece444 not defined");
     }
     expect(piece444.updatedPiece.boardTop).toBe(
@@ -1253,6 +1381,9 @@ describe("giveHint", () => {
 
     // other board pieces moved to original solution with offset top -1, left 0
     otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });
@@ -1315,7 +1446,10 @@ describe("giveHint", () => {
     const piece111 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 111,
     );
-    if (piece111 === undefined) {
+    if (
+      piece111?.originalPiece === undefined ||
+      piece111.updatedPiece === undefined
+    ) {
       throw new Error("piece111 not defined");
     }
     expect(piece111.updatedPiece.boardTop).toBe(
@@ -1329,7 +1463,10 @@ describe("giveHint", () => {
     const piece222 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 222,
     );
-    if (piece222 === undefined) {
+    if (
+      piece222?.originalPiece === undefined ||
+      piece222.updatedPiece === undefined
+    ) {
       throw new Error("piece222 not defined");
     }
     expect(piece222.updatedPiece.boardTop).toBe(
@@ -1343,7 +1480,10 @@ describe("giveHint", () => {
     const piece333 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 333,
     );
-    if (piece333 === undefined) {
+    if (
+      piece333?.originalPiece === undefined ||
+      piece333.updatedPiece === undefined
+    ) {
       throw new Error("piece333 not defined");
     }
     expect(piece333.updatedPiece.boardTop).toBe(undefined);
@@ -1371,6 +1511,9 @@ describe("giveHint", () => {
     });
 
     otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });
@@ -1432,7 +1575,10 @@ describe("giveHint", () => {
     const piece111 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 111,
     );
-    if (piece111 === undefined) {
+    if (
+      piece111?.originalPiece === undefined ||
+      piece111.updatedPiece === undefined
+    ) {
       throw new Error("piece111 not defined");
     }
     expect(piece111.updatedPiece.boardTop).toBe(
@@ -1446,7 +1592,10 @@ describe("giveHint", () => {
     const piece222 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 222,
     );
-    if (piece222 === undefined) {
+    if (
+      piece222?.originalPiece === undefined ||
+      piece222.updatedPiece === undefined
+    ) {
       throw new Error("piece222 not defined");
     }
     expect(piece222.updatedPiece.boardTop).toBe(undefined);
@@ -1456,7 +1605,10 @@ describe("giveHint", () => {
     const piece333 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 333,
     );
-    if (piece333 === undefined) {
+    if (
+      piece333?.originalPiece === undefined ||
+      piece333.updatedPiece === undefined
+    ) {
       throw new Error("piece333 not defined");
     }
     expect(piece333.updatedPiece.boardTop).toBe(
@@ -1488,6 +1640,9 @@ describe("giveHint", () => {
     });
 
     otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop + 3);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });
@@ -1551,6 +1706,9 @@ describe("giveHint", () => {
 
     // other board pieces moved to original solution with offset top -1, left 2
     boardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 2);
     });
@@ -1600,6 +1758,10 @@ describe("giveHint", () => {
 
     const addedPiece = originalVsUpdated[adjustedIndex];
 
+    if (addedPiece?.updatedPiece === undefined) {
+      throw new Error("piece not defined");
+    }
+
     expect(addedPiece.updatedPiece.poolIndex).toBe(undefined);
 
     expect(addedPiece.updatedPiece.boardTop).toBe(
@@ -1627,6 +1789,9 @@ describe("giveHint", () => {
 
     // // other board pieces moved to original solution
     otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });
@@ -1686,6 +1851,9 @@ describe("giveHint", () => {
 
     // other board pieces moved to original solution
     boardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });
@@ -1741,7 +1909,10 @@ describe("giveHint", () => {
     const piece111 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 111,
     );
-    if (piece111 === undefined) {
+    if (
+      piece111?.originalPiece === undefined ||
+      piece111.updatedPiece === undefined
+    ) {
       throw new Error("piece111 not defined");
     }
     expect(piece111.updatedPiece.boardTop).toBe(3 - 1);
@@ -1752,7 +1923,10 @@ describe("giveHint", () => {
     const piece222 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 222,
     );
-    if (piece222 === undefined) {
+    if (
+      piece222?.originalPiece === undefined ||
+      piece222.updatedPiece === undefined
+    ) {
       throw new Error("piece222 not defined");
     }
     expect(piece222.updatedPiece.boardTop).toBe(undefined);
@@ -1780,6 +1954,9 @@ describe("giveHint", () => {
 
     // board pieces moved to original solution with offset 1, -1
     otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop - 1);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft + 1);
     });
@@ -1857,7 +2034,10 @@ describe("giveHint", () => {
     const piece444 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 444,
     );
-    if (piece444 === undefined) {
+    if (
+      piece444?.originalPiece === undefined ||
+      piece444.updatedPiece === undefined
+    ) {
       throw new Error("piece444 not defined");
     }
     expect(piece444.updatedPiece.boardTop).toBe(
@@ -1871,7 +2051,10 @@ describe("giveHint", () => {
     const piece555 = originalVsUpdated.find(
       ({originalPiece}) => originalPiece.id === 555,
     );
-    if (piece555 === undefined) {
+    if (
+      piece555?.originalPiece === undefined ||
+      piece555.updatedPiece === undefined
+    ) {
       throw new Error("piece555 not defined");
     }
     expect(piece555.updatedPiece.boardTop).toBe(undefined);
@@ -1899,6 +2082,9 @@ describe("giveHint", () => {
 
     // board pieces moved to original solution with offset 0, 0
     otherBoardPieces.map(({originalPiece, updatedPiece}) => {
+      if (updatedPiece === undefined) {
+        throw new Error("piece not defined");
+      }
       expect(updatedPiece.boardTop).toBe(originalPiece.solutionTop);
       expect(updatedPiece.boardLeft).toBe(originalPiece.solutionLeft);
     });

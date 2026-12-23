@@ -3,6 +3,7 @@ import type {PieceInCustom} from "../logic/customCreationInit";
 import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
 import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {GameReducerPayload} from "../logic/gameReducer";
+import {getFirstRowLength} from "../logic/getFirstRowLength";
 import type {
   Letter as LetterType,
   PieceInGame,
@@ -139,9 +140,9 @@ export default function Piece({
   const letters = piece.letters;
   const letterElements = [];
   const borderElements = [];
-  for (let rowIndex = 0; rowIndex < letters.length; rowIndex++) {
-    for (let colIndex = 0; colIndex < letters[rowIndex].length; colIndex++) {
-      const letter = letters[rowIndex][colIndex];
+
+  for (const [rowIndex, letterRow] of letters.entries()) {
+    for (const [colIndex, letter] of letterRow.entries()) {
       if (letter) {
         letterElements.push(
           <Letter
@@ -156,12 +157,19 @@ export default function Piece({
                 overlapGrid &&
                 piece.boardTop != null // the extra boardTop check is required for TS
               ) {
-                return (
-                  overlapGrid[piece.boardTop + rowIndex][
+                const overlapValue =
+                  overlapGrid[piece.boardTop + rowIndex]?.[
                     piece.boardLeft + colIndex
-                  ] > 1
-                );
+                  ];
+
+                // shouldn't get hit but required for ts
+                if (overlapValue === undefined) {
+                  throw new Error("out of bounds");
+                }
+
+                return overlapValue > 1;
               }
+
               return false;
             })()}
             isHorizontallyValid={((): boolean => {
@@ -194,10 +202,10 @@ export default function Piece({
             rowIndex={rowIndex}
             colIndex={colIndex}
             border={{
-              top: !letters[rowIndex - 1]?.[colIndex],
-              bottom: !letters[rowIndex + 1]?.[colIndex],
-              left: !letters[rowIndex][colIndex - 1],
-              right: !letters[rowIndex][colIndex + 1],
+              top: (letters[rowIndex - 1]?.[colIndex] ?? "") === "",
+              bottom: (letters[rowIndex + 1]?.[colIndex] ?? "") === "",
+              left: (letters[rowIndex]?.[colIndex - 1] ?? "") === "",
+              right: (letters[rowIndex]?.[colIndex + 1] ?? "") === "",
             }}
           />,
         );
@@ -210,7 +218,7 @@ export default function Piece({
     gridColumn: "",
   };
   const numRows = letters.length;
-  const numCols = letters[0].length;
+  const numCols = getFirstRowLength(letters);
   if (isOnBoard) {
     // shouldn't get hit but required for ts
     if (piece.boardTop == null) {
@@ -241,8 +249,8 @@ export default function Piece({
       className="piece"
       style={
         {
-          "--grid-rows": String(letters.length),
-          "--grid-columns": String(letters[0].length),
+          "--grid-rows": String(numRows),
+          "--grid-columns": String(numCols),
           ...layoutStyle,
         } as CSSPropertiesWithVars
       }

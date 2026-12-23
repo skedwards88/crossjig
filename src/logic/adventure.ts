@@ -1,4 +1,5 @@
 import type {GameStateAdventure, Puzzle} from "../Types";
+import {accessIndexSafely} from "./accessIndexSafely";
 import {applyBaseState, gameInit} from "./gameInit";
 import {gameReducer, type GameReducerPayload} from "./gameReducer";
 import {generatePuzzle} from "./generatePuzzle";
@@ -11,7 +12,8 @@ export function generateAdventurePuzzle(
   levelIndex: number,
   seed: string,
 ): Puzzle {
-  const minLetters = ADVENTURE_LEVELS[levelIndex];
+  const minLetters = accessIndexSafely(ADVENTURE_LEVELS, levelIndex);
+
   return generatePuzzle({
     gridSize: getGridSizeForLetters(minLetters),
     minLetters,
@@ -34,11 +36,13 @@ function advanceAdventureLevel(
 
   const puzzle = generateAdventurePuzzle(nextLevel, currentState.seed);
 
+  const numLetters = accessIndexSafely(ADVENTURE_LEVELS, nextLevel);
+
   return {
     ...applyBaseState({
       seed: currentState.seed,
       puzzle,
-      numLetters: ADVENTURE_LEVELS[nextLevel],
+      numLetters,
       isAdventure: true,
       currentLevel: nextLevel,
       totalHints: currentState.totalHints,
@@ -46,6 +50,7 @@ function advanceAdventureLevel(
     }),
   };
 }
+
 export type AdventureReducerPayload =
   | GameReducerPayload
   | {

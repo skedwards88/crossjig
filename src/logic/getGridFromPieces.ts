@@ -44,10 +44,11 @@ export function getGridFromPieces({
       let left = pieceLeft;
       for (const letter of letterRow) {
         if (letter) {
-          if (grid[top]?.[left] === undefined) {
+          const row = grid[top];
+          if (row?.[left] === undefined) {
             throw new Error("A piece falls outside of the grid boundary.");
           }
-          grid[top][left] = letter;
+          row[left] = letter;
         }
         left += 1;
       }

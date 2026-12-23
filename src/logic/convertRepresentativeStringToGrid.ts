@@ -17,14 +17,14 @@ export function convertRepresentativeStringToGrid(
   }
 
   // error if the first character is not an integer
-  if (!/^\d+$/.test(string[0])) {
+  if (!/^\d+$/.test(string.charAt(0))) {
     throw new Error(
       "First character in input string must be an integer that represents the cipher shift",
     );
   }
 
   // The first character in the string is the cipher shift; the rest is the grid representation
-  const cipherShift = parseInt(string[0]);
+  const cipherShift = parseInt(string.charAt(0));
   const representativeString = string.slice(1);
 
   // Convert the string to a list of stringified integers and single letters

@@ -7,9 +7,10 @@ export default function getDailySeed(): [string, boolean] {
   // Check if there is a custom puzzle for today
   // Otherwise, use the date as the seed
   const customDaily = customDailyPuzzles[seedFromDate];
-  const seed = customDaily || seedFromDate;
 
-  const isCustom = customDaily ? true : false;
+  if (customDaily != null) {
+    return [customDaily, true];
+  }
 
-  return [seed, isCustom];
+  return [seedFromDate, false];
 }

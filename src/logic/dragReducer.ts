@@ -11,6 +11,7 @@ import type {
 } from "../Types";
 import type {PieceInCustom, CustomCreationState} from "./customCreationInit";
 import {updateCompletionState} from "./gameReducer";
+import {accessIndexSafely} from "./accessIndexSafely";
 
 export type DragReducerPayload =
   | {
@@ -179,19 +180,31 @@ function updatePiecesForDragNotInCustomCreating({
   // Only for game (Don't bother updating the pool index for custom creation since the pool will never be depleted)
   if (piecesBeingDragged.some((piece) => piece.poolIndex !== undefined)) {
     // A piece was removed from the pool, so recompute poolIndex for the other pieces.
-    const remainingPoolPieces = newPieces.filter(
-      (piece) => piece.poolIndex !== undefined,
+
+    const newPoolIndexById = new Map(
+      newPieces
+        // omit pieces that aren't in the pool
+        .filter((piece) => piece.poolIndex !== undefined)
+        // sort the pieces by their current pool index
+        .sort((a, b) => a.poolIndex - b.poolIndex)
+        // then make a map of pieceID to index in the sorted list (which will become the new pool index)
+        .map((piece, index) => [piece.id, index]),
     );
-    remainingPoolPieces.sort((a, b) => a.poolIndex - b.poolIndex);
-    const poolIndices = Array<number>(newPieces.length).fill(-1);
-    remainingPoolPieces.forEach((piece, index) => {
-      poolIndices[piece.id] = index;
+
+    newPieces = newPieces.map((piece) => {
+      if (piece.poolIndex === undefined) {
+        return piece;
+      }
+
+      const poolIndex = newPoolIndexById.get(piece.id);
+
+      // shouldn't get hit but required for ts
+      if (poolIndex === undefined) {
+        throw new Error("no pool index");
+      }
+
+      return {...piece, poolIndex};
     });
-    newPieces = newPieces.map((piece) =>
-      piece.poolIndex === undefined
-        ? piece
-        : {...piece, poolIndex: poolIndices[piece.id]},
-    );
   }
 
   return newPieces;
@@ -496,7 +509,7 @@ function updateStateForDragEndInCustomCreating(
               });
             }
           } else if (
-            piece.letters[0][0] !== "" &&
+            piece.letters[0]?.[0] !== "" &&
             !overwrittenPositions.some(
               (position) =>
                 position[0] === piece.boardTop &&
@@ -516,7 +529,7 @@ function updateStateForDragEndInCustomCreating(
         for (const piece of currentState.pieces) {
           if (draggedPieceIDs.includes(piece.id)) {
             continue;
-          } else if (piece.letters[0][0] !== "") {
+          } else if (piece.letters[0]?.[0] !== "") {
             newPieces.push(piece);
           }
         }
@@ -538,7 +551,7 @@ function updateStateForDragEndInCustomCreating(
               boardTop: undefined,
               boardLeft: undefined,
             });
-          } else if (piece.letters[0][0] !== "") {
+          } else if (piece.letters[0]?.[0] !== "") {
             newPieces.push(piece);
           }
         }
@@ -597,7 +610,7 @@ export function dragReducer(
       const connectedPieceIDs = getConnectedPieceIDs({
         pieces: droppedGameState.pieces,
         gridSize: droppedGameState.gridSize,
-        draggedPieceID: dragState.pieceIDs[0],
+        draggedPieceID: accessIndexSafely(dragState.pieceIDs, 0),
       });
 
       return updateStateForDragStart({

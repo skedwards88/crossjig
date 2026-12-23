@@ -13,5 +13,10 @@ export function cipherLetter(letter: Letter, shift: number): Letter {
 
   const cipheredLetter = letters[shiftedIndex];
 
+  // shouldn't get hit due to the math above, but required for ts
+  if (cipheredLetter === undefined) {
+    throw new Error("invalid cipher");
+  }
+
   return cipheredLetter;
 }

@@ -3,6 +3,7 @@ import {generateGrid} from "./generateGrid";
 import {makePieces} from "./makePieces";
 import {shuffleArray, centerGrid, getMaxShifts} from "@skedwards88/word_logic";
 import type {PieceInPool, Puzzle} from "../Types";
+import {getFirstRowLength} from "./getFirstRowLength";
 
 export function generatePuzzle({
   gridSize,
@@ -55,7 +56,7 @@ export function generatePuzzle({
     const numSingletons = pieceData
       .map((piece) => piece.letters)
       .filter(
-        (letters) => letters.length === 1 && letters[0].length === 1,
+        (letters) => letters.length === 1 && getFirstRowLength(letters) === 1,
       ).length;
     const numPieces = pieceData.length;
     foundPuzzleWithAcceptableSingletons =

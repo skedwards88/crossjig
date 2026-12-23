@@ -1,4 +1,5 @@
 import type {PieceInBoard, PieceInDrag} from "../Types";
+import {accessIndexSafely} from "./accessIndexSafely";
 import type {PieceInCustomBoard, PieceInCustomDrag} from "./customCreationInit";
 
 // Returns a grid with the number of letters at each location in the grid
@@ -20,7 +21,10 @@ export function getLetterCountPerSquare(
       let left = piece.boardLeft ?? piece.dragGroupLeft;
       for (const letter of letterRow) {
         if (letter) {
-          grid[top][left]++;
+          const row = accessIndexSafely(grid, top);
+          const currentCount = accessIndexSafely(row, left);
+
+          row[left] = currentCount + 1;
         }
         left++;
       }
