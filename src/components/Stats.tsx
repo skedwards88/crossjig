@@ -63,13 +63,13 @@ function StatsNumber({
 }
 
 export default function Stats({
-  stats,
+  dailyStats,
   setDisplay,
 }: {
-  stats: StatsType;
+  dailyStats: StatsType;
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
 }): React.JSX.Element {
-  const maxDays = Object.values(stats.days).reduce(
+  const maxDays = Object.values(dailyStats.days).reduce(
     (currentMax, comparison) =>
       currentMax > comparison.won ? currentMax : comparison.won,
     0,
@@ -83,7 +83,7 @@ export default function Stats({
     bars.push(
       <StatBar
         dayNumber={key}
-        won={stats.days[key].won}
+        won={dailyStats.days[key].won}
         maxDays={maxDays}
         key={key}
       />,
@@ -93,21 +93,23 @@ export default function Stats({
     <div className="App stats">
       <div>
         <StatsNumber
-          formattedNumber={String(stats.streak)}
+          formattedNumber={String(dailyStats.streak)}
           text="daily challenge streak"
         />
 
-        {stats.streak ? (
+        {dailyStats.streak ? (
           <StatsNumber
             formattedNumber={`${String(
-              Math.round((100 * stats.numHintlessInStreak) / stats.streak),
+              Math.round(
+                (100 * dailyStats.numHintlessInStreak) / dailyStats.streak,
+              ),
             )}%`}
             text="streak without hints"
           />
         ) : null}
 
         <StatsNumber
-          formattedNumber={String(stats.maxStreak)}
+          formattedNumber={String(dailyStats.maxStreak)}
           text="max streak"
         />
       </div>

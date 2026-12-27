@@ -47,6 +47,7 @@ import {
   isYYYYMMDDString,
   parseFromGuard,
 } from "@skedwards88/shared-components/src/logic/validators";
+import {dailyStatsInit} from "../logic/dailyStatsInit";
 
 const displayStates = [
   "game",
@@ -132,11 +133,11 @@ export default function App(): React.JSX.Element {
     (arg) => (arg.isCustom ? gameInit(arg) : gameInit(arg)), // yes these branches take the same action. This grossness is required for ts to correctly resolve the overloads; the other options I found felt even messier
   );
 
-  const [dailyGameState, dailyDispatchGameState] = React.useReducer(
-    dailyReducer,
-    {isDaily: true} as const,
-    (arg) => gameInit(arg), // this syntax (instead of just gameInit) is required for TS to correctly interpret the overloads
-  );
+  const [{dailyGameState, dailyStats}, dailyDispatchGameState] =
+    React.useReducer(dailyReducer, undefined, () => ({
+      dailyGameState: gameInit({isDaily: true}),
+      dailyStats: dailyStatsInit(),
+    }));
 
   const [customCreationState, dispatchCustomCreationState] = React.useReducer(
     customCreationReducer,
@@ -225,6 +226,10 @@ export default function App(): React.JSX.Element {
   React.useEffect(() => {
     saveToStorage("dailyCrossjigState", dailyGameState);
   }, [dailyGameState]);
+
+  React.useEffect(() => {
+    saveToStorage("crossjigDailyStats", dailyStats);
+  }, [dailyStats]);
 
   React.useEffect(() => {
     saveToStorage("crossjigCustomCreation", customCreationState);
@@ -406,7 +411,7 @@ export default function App(): React.JSX.Element {
       );
 
     case "dailyStats":
-      return <Stats setDisplay={setDisplay} stats={dailyGameState.stats} />;
+      return <Stats setDisplay={setDisplay} dailyStats={dailyStats} />;
 
     case "custom":
       return (

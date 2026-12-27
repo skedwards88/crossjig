@@ -6,36 +6,37 @@ import {
 } from "@skedwards88/shared-components/src/logic/isNDaysAgo";
 import {gameReducer, type GameReducerPayload} from "./gameReducer";
 
-function getNewDailyStats(currentState: GameStateDaily): Stats | undefined {
+function getNewDailyStats(
+  updatedGameState: GameStateDaily,
+  oldStats: Stats,
+): Stats {
   const today = new Date();
-  const lastDateWon = currentState.stats.lastDateWon;
+  const lastDateWon = oldStats.lastDateWon;
   const wonYesterday = lastDateWon != null && isYesterday(lastDateWon);
 
   // exit early if we already recorded stats for today
   const wonToday = lastDateWon != null && isToday(lastDateWon);
   if (wonToday) {
-    return;
+    return oldStats;
   }
 
   // If won yesterday, add 1 to the streak
   // Otherwise, reset the streak to 1
-  const newStreak = wonYesterday ? currentState.stats.streak + 1 : 1;
+  const newStreak = wonYesterday ? oldStats.streak + 1 : 1;
 
-  const newMaxStreak = Math.max(newStreak, currentState.stats.maxStreak);
+  const newMaxStreak = Math.max(newStreak, oldStats.maxStreak);
 
   // If didn't use any hints today, increment number of wins in the streak without hints
-  const hintsUsedToday = currentState.hintTally;
+  const hintsUsedToday = updatedGameState.hintTally;
   const prevNumHintlessInStreak = wonYesterday
-    ? currentState.stats.numHintlessInStreak
+    ? oldStats.numHintlessInStreak
     : 0;
   const newNumHintlessInStreak = hintsUsedToday
     ? prevNumHintlessInStreak
     : prevNumHintlessInStreak + 1;
 
   // Tally the number of hints used in the streak
-  const prevNumHintsInStreak = wonYesterday
-    ? currentState.stats.numHintsInStreak
-    : 0;
+  const prevNumHintsInStreak = wonYesterday ? oldStats.numHintsInStreak : 0;
   const newNumHintsInStreak = prevNumHintsInStreak + hintsUsedToday;
 
   // Update the number of games won for this weekday
@@ -46,19 +47,19 @@ function getNewDailyStats(currentState: GameStateDaily): Stats | undefined {
     throw new Error("not day number");
   }
 
-  const numWeekdayWon = currentState.stats.days[dayNumber].won + 1;
+  const numWeekdayWon = oldStats.days[dayNumber].won + 1;
 
   const numWeekdayWonWithoutHints = hintsUsedToday
-    ? currentState.stats.days[dayNumber].noHints
-    : currentState.stats.days[dayNumber].noHints + 1;
+    ? oldStats.days[dayNumber].noHints
+    : oldStats.days[dayNumber].noHints + 1;
 
   const newDays = {
-    ...currentState.stats.days,
+    ...oldStats.days,
     [dayNumber]: {won: numWeekdayWon, noHints: numWeekdayWonWithoutHints},
   };
 
   return {
-    ...currentState.stats,
+    ...oldStats,
     lastDateWon: today.toISOString(),
     streak: newStreak,
     maxStreak: newMaxStreak,
@@ -75,45 +76,70 @@ export type DailyReducerPayload =
     }
   | {action: "clearStreakIfNeeded"};
 
+type DailyPlusStats = {
+  dailyGameState: GameStateDaily;
+  dailyStats: Stats;
+};
+
 export function dailyReducer(
-  currentState: GameStateDaily,
+  currentComboState: DailyPlusStats,
   payload: DailyReducerPayload,
-): GameStateDaily {
+): DailyPlusStats {
   if (payload.action === "newGame") {
-    return gameInit({
-      useSaved: false,
-      isDaily: true,
-    });
+    return {
+      dailyGameState: gameInit({
+        useSaved: false,
+        isDaily: true,
+      }),
+      dailyStats: currentComboState.dailyStats,
+    };
   } else if (payload.action === "clearStreakIfNeeded") {
-    const lastDateWon = currentState.stats.lastDateWon;
+    const lastDateWon = currentComboState.dailyStats.lastDateWon;
     const wonYesterday = lastDateWon != null && isYesterday(lastDateWon);
     const wonToday = lastDateWon != null && isToday(lastDateWon);
 
     if (wonYesterday || wonToday) {
       // if won in the past day, don't need to clear the streak
-      return currentState;
+      return currentComboState;
     }
+
     // otherwise clear the streak but leave other stats intact
     const newStats = {
-      ...currentState.stats,
+      ...currentComboState.dailyStats,
       streak: 0,
       numHintlessInStreak: 0,
       numHintsInStreak: 0,
     };
 
     return {
-      ...currentState,
-      stats: newStats,
+      dailyGameState: currentComboState.dailyGameState,
+      dailyStats: newStats,
     };
   }
-  const updatedState = gameReducer(currentState, payload);
 
-  if (updatedState.gameIsSolved && !currentState.gameIsSolved) {
-    const newStats = getNewDailyStats(currentState);
+  // use the core reducer for other game state updates, then update the stats as needed
+  const updatedGameState = gameReducer(
+    currentComboState.dailyGameState,
+    payload,
+  );
+
+  if (
+    updatedGameState.gameIsSolved &&
+    !currentComboState.dailyGameState.gameIsSolved
+  ) {
+    const newStats = getNewDailyStats(
+      updatedGameState,
+      currentComboState.dailyStats,
+    );
+
     return {
-      ...updatedState,
-      ...(newStats && {stats: newStats}),
+      dailyGameState: updatedGameState,
+      dailyStats: newStats,
     };
   }
-  return updatedState;
+
+  return {
+    dailyGameState: updatedGameState,
+    dailyStats: currentComboState.dailyStats,
+  };
 }

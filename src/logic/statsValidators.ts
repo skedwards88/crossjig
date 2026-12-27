@@ -42,3 +42,7 @@ const statsValidators: Validators<Stats> = {
 export function isStats(input: unknown): input is Stats {
   return validateObject(input, statsValidators);
 }
+
+export function guardStats(input: unknown): Stats | undefined {
+  return isStats(input) ? input : undefined;
+}

@@ -47,7 +47,7 @@ describe.each<{
     name: "guardGameStateDaily",
     guard: guardGameStateDaily,
     freshGame: freshDailyGame,
-    extraInvalidTests: [["stats", null]],
+    extraInvalidTests: [],
   },
   {
     name: "guardGameStateCustom",

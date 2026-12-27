@@ -16,7 +16,6 @@ import type {
 } from "../Types";
 import {isDragState} from "./dragStateValidators";
 import {isPieceInGame} from "./pieceValidators";
-import {isStats} from "./statsValidators";
 
 const baseGameStateValidators: Validators<BaseGameState> = {
   seed: isString,
@@ -56,7 +55,6 @@ const gameStateDailyValidators: Validators<GameStateDaily> = {
   isCustom: isBoolean,
   isDaily: (input) => input === true,
   isAdventure: (input) => input === false,
-  stats: isStats,
 };
 
 const gameStateAdventureValidators: Validators<GameStateAdventure> = {
