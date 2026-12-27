@@ -137,7 +137,14 @@ export function dragDestinationOnBoard({
   gridSize: number;
   pieces: (PieceInGame | PieceInCustom)[];
 }): DragDestinationBoard | undefined {
-  const boardRect = document.getElementById("board").getBoundingClientRect();
+  const boardElement = document.getElementById("board");
+
+  if (boardElement === null) {
+    throw new Error("missing board element");
+  }
+
+  const boardRect = boardElement.getBoundingClientRect();
+
   if (
     dragState.destination.where === "board" ||
     (boardRect.left <= pointer.x &&

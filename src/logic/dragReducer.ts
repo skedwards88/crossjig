@@ -342,7 +342,14 @@ function getDragPointerOffset<T extends PieceInGame | PieceInCustom>({
     }
     const extraSquaresLeft = previousPiece.boardLeft - dragGroupBoardLeft;
     const extraSquaresTop = previousPiece.boardTop - dragGroupBoardTop;
-    const boardRect = document.getElementById("board").getBoundingClientRect(); // todo later should use ref and pass board rect to this function instead
+    const boardElement = document.getElementById("board");
+
+    if (boardElement === null) {
+      throw new Error("missing board element");
+    }
+
+    const boardRect = boardElement.getBoundingClientRect();
+
     const squareWidth = (boardRect.width - 1) / gridSize;
     const squareHeight = (boardRect.height - 1) / gridSize;
     pointerOffset = {
@@ -352,7 +359,7 @@ function getDragPointerOffset<T extends PieceInGame | PieceInCustom>({
   } else {
     // Find the top left of the group in client coordinates, to get pointerOffset.
     const rectangles = piecesBeingDragged.flatMap((piece) => {
-      const element = document.getElementById(`piece-${String(piece.id)}`); // todo later should use ref and pass this value to this function instead?
+      const element = document.getElementById(`piece-${String(piece.id)}`);
       if (!element) {
         console.warn(
           `dragStart: element for piece ${String(piece.id)} not found in DOM`,

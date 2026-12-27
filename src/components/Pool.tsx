@@ -71,6 +71,11 @@ export function dragDestinationInPool(
 ): DragDestinationPool | undefined {
   const poolElement =
     document.getElementById("pool") ?? document.getElementById("result");
+
+  if (poolElement === null) {
+    throw new Error("missing pool element");
+  }
+
   const poolRect = poolElement.getBoundingClientRect();
   if (
     poolRect.left <= pointer.x &&
