@@ -62,7 +62,7 @@ describe("inferEventsToLog", () => {
       ...genericBase,
       isDaily: false,
       isCustom: false,
-      isAdventure: false, // todo why do I need this is fields? they are already in base
+      isAdventure: false,
       hintTally: 4,
     };
 
@@ -86,7 +86,7 @@ describe("inferEventsToLog", () => {
       ...genericBase,
       isDaily: false,
       isCustom: false,
-      isAdventure: false, // todo why do I need this is fields? they are already in base
+      isAdventure: false,
       hintTally: 5,
     };
 

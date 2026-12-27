@@ -31,7 +31,7 @@ export function makePieces(grid: LetterOrEmpty[][]): PieceWithoutLocation[] {
         [0, -1],
         [1, 0],
         [-1, 0],
-      ]; //todo can randomize order
+      ];
 
       // Keep adding letters to the piece
       // until the piece has the max number of letters
