@@ -1,5 +1,5 @@
 import type {GameState, PieceInGame} from "../Types";
-import {accessIndexSafely} from "./accessIndexSafely";
+import {accessIndexSafely} from "@skedwards88/word_logic";
 import {getConnectedPieceIDs} from "./getConnectedPieceIDs";
 
 function pieceToKey(piece: PieceInGame): string {

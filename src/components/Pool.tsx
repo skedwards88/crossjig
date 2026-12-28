@@ -12,7 +12,7 @@ import type {PieceInCustom} from "../logic/customCreationInit";
 import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
 import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {AdventureReducerPayload} from "../logic/adventure";
-import {getFirstRowLength} from "../logic/getFirstRowLength";
+import {getFirstRowLength} from "@skedwards88/word_logic";
 
 export default function Pool({
   pieces,

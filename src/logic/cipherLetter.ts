@@ -1,4 +1,4 @@
-import {letters, type Letter} from "../Types";
+import {type Letter, letters} from "@skedwards88/word_logic";
 
 export function cipherLetter(letter: Letter, shift: number): Letter {
   // Error if the shift is not an integer

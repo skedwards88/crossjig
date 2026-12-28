@@ -1,6 +1,6 @@
 import {isLetter} from "@skedwards88/word_logic";
 import type {LetterOrEmpty} from "../Types";
-import {accessIndexSafely} from "./accessIndexSafely";
+import {accessIndexSafely} from "@skedwards88/word_logic";
 
 export default function getPatternsForRow(
   grid: LetterOrEmpty[][],

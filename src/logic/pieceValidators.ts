@@ -2,6 +2,7 @@ import type {Validators} from "@skedwards88/shared-components/src/logic/validato
 import {
   isArrayOfArrayOf,
   isNonNegativeInteger,
+  isUndefined,
   validateObject,
 } from "@skedwards88/shared-components/src/logic/validators";
 import type {
@@ -17,11 +18,7 @@ import type {
   PieceWithoutLocation,
   PoolLocation,
 } from "../Types";
-import {getFirstRowLength} from "./getFirstRowLength";
-
-function isUndefined(input: unknown): input is undefined {
-  return input === undefined;
-}
+import {getFirstRowLength} from "@skedwards88/word_logic";
 
 function isLetterOrEmpty(input: unknown): input is LetterOrEmpty {
   return input === "" || isLetter(input);

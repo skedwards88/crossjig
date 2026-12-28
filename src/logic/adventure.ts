@@ -1,5 +1,5 @@
 import type {GameStateAdventure, Puzzle} from "../Types";
-import {accessIndexSafely} from "./accessIndexSafely";
+import {accessIndexSafely} from "@skedwards88/word_logic";
 import {applyBaseState, gameInit} from "./gameInit";
 import {gameReducer, type GameReducerPayload} from "./gameReducer";
 import {generatePuzzle} from "./generatePuzzle";

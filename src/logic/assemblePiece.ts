@@ -1,5 +1,5 @@
 import type {LetterOrEmpty, PieceWithoutLocation} from "../Types";
-import {accessIndexSafely} from "./accessIndexSafely";
+import {accessIndexSafely} from "@skedwards88/word_logic";
 import {getPieceDimension} from "./getPieceDimension";
 
 export function assemblePiece({

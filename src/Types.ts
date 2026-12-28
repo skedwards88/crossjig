@@ -1,3 +1,5 @@
+import type {Letter} from "@skedwards88/word_logic";
+
 export type PoolLocation = {
   poolIndex: number; // The position of the piece in the pool. Undefined if the piece is on the board or being dragged.
   boardTop: undefined;
@@ -147,37 +149,6 @@ export type Stats = {
   numHintsInStreak: number;
   days: Record<DayNumber, DayStats>;
 };
-
-export const letters = [
-  "A",
-  "B",
-  "C",
-  "D",
-  "E",
-  "F",
-  "G",
-  "H",
-  "I",
-  "J",
-  "K",
-  "L",
-  "M",
-  "N",
-  "O",
-  "P",
-  "Q",
-  "R",
-  "S",
-  "T",
-  "U",
-  "V",
-  "W",
-  "X",
-  "Y",
-  "Z",
-] as const;
-
-export type Letter = (typeof letters)[number];
 
 export type LetterOrEmpty = Letter | "";
 

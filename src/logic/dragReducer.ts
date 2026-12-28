@@ -11,7 +11,7 @@ import type {
 } from "../Types";
 import type {PieceInCustom, CustomCreationState} from "./customCreationInit";
 import {updateCompletionState} from "./gameReducer";
-import {accessIndexSafely} from "./accessIndexSafely";
+import {accessIndexSafely} from "@skedwards88/word_logic";
 
 export type DragReducerPayload =
   | {

@@ -1,37 +1,8 @@
 import type {ReactNode} from "react";
 import {commonWords} from "@skedwards88/word_lists";
-import type {Letter} from "../Types";
 import type {DisplayState} from "./App";
 import React from "react";
-
-const alphabet: Letter[] = [
-  "A",
-  "B",
-  "C",
-  "D",
-  "E",
-  "F",
-  "G",
-  "H",
-  "I",
-  "J",
-  "K",
-  "L",
-  "M",
-  "N",
-  "O",
-  "P",
-  "Q",
-  "R",
-  "S",
-  "T",
-  "U",
-  "V",
-  "W",
-  "X",
-  "Y",
-  "Z",
-];
+import {letters} from "@skedwards88/word_logic";
 
 function getMatches(lookupString: string): ReactNode {
   if (lookupString === "") {
@@ -59,7 +30,7 @@ export default function CustomLookup({
 }): React.JSX.Element {
   const [lookupString, setLookupString] = React.useState<string>("");
 
-  const letterElements = alphabet.map((letter) => (
+  const letterElements = letters.map((letter) => (
     <button
       key={letter}
       id="lookupLetter"

@@ -3,11 +3,11 @@ import type {
   BoardLocation,
   DragLocation,
   GameStateRandom,
-  Letter,
   LetterOrEmpty,
   PoolLocation,
 } from "../Types";
 import {guardCustomCreationState} from "./customCreationStateValidation";
+import {letters} from "@skedwards88/word_logic";
 
 export type CustomCreationState = Omit<
   GameStateRandom,
@@ -67,36 +67,7 @@ export function customCreationInit({
     return savedState;
   }
 
-  const alphabet: Letter[] = [
-    "A",
-    "B",
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "H",
-    "I",
-    "J",
-    "K",
-    "L",
-    "M",
-    "N",
-    "O",
-    "P",
-    "Q",
-    "R",
-    "S",
-    "T",
-    "U",
-    "V",
-    "W",
-    "X",
-    "Y",
-    "Z",
-  ];
-
-  const pieces: PieceInCustomPool[] = alphabet.map((letter, index) => {
+  const pieces: PieceInCustomPool[] = letters.map((letter, index) => {
     return {
       letters: [[letter]],
       boardTop: undefined,

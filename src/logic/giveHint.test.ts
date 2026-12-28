@@ -1,41 +1,8 @@
 import {giveHint} from "./giveHint";
-import type {
-  GameStateRandom,
-  Letter,
-  LetterOrEmpty,
-  PieceInGame,
-} from "../Types";
+import type {GameStateRandom, LetterOrEmpty, PieceInGame} from "../Types";
+import {type Letter, letters} from "@skedwards88/word_logic";
 
 function numberToLetter(number: number): Letter {
-  const letters: Letter[] = [
-    "A",
-    "B",
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "H",
-    "I",
-    "J",
-    "K",
-    "L",
-    "M",
-    "N",
-    "O",
-    "P",
-    "Q",
-    "R",
-    "S",
-    "T",
-    "U",
-    "V",
-    "W",
-    "X",
-    "Y",
-    "Z",
-  ];
-
   const letter = letters[number % letters.length];
 
   if (letter === undefined) {

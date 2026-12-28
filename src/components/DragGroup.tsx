@@ -18,7 +18,7 @@ import type {
 import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
 import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {AdventureReducerPayload} from "../logic/adventure";
-import {getFirstRowLength} from "../logic/getFirstRowLength";
+import {getFirstRowLength} from "@skedwards88/word_logic";
 
 // This component is mounted each time a drag starts.
 export default function DragGroup({

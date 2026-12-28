@@ -1,4 +1,4 @@
-import {getFirstRowLength} from "../logic/getFirstRowLength";
+import {getFirstRowLength} from "@skedwards88/word_logic";
 import type {CSSPropertiesWithVars} from "../Types";
 
 function DragShadowSquare({

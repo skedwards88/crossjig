@@ -1,5 +1,5 @@
 import type {PieceInBoard, PieceInDrag} from "../Types";
-import {accessIndexSafely} from "./accessIndexSafely";
+import {accessIndexSafely} from "@skedwards88/word_logic";
 import type {PieceInCustomBoard, PieceInCustomDrag} from "./customCreationInit";
 
 // Returns a grid with the number of letters at each location in the grid

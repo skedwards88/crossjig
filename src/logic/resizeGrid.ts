@@ -1,6 +1,6 @@
 import {getMaxShifts} from "@skedwards88/word_logic";
 import type {LetterOrEmpty} from "../Types";
-import {getFirstRowLength} from "./getFirstRowLength";
+import {getFirstRowLength} from "@skedwards88/word_logic";
 
 // Remove/add empty edge columns or rows to
 // get as close as possible to one empty row/column on each edge

@@ -3,7 +3,7 @@ import {generateGrid} from "./generateGrid";
 import {makePieces} from "./makePieces";
 import {shuffleArray, centerGrid, getMaxShifts} from "@skedwards88/word_logic";
 import type {PieceInPool, Puzzle} from "../Types";
-import {getFirstRowLength} from "./getFirstRowLength";
+import {getFirstRowLength} from "@skedwards88/word_logic";
 
 export function generatePuzzle({
   gridSize,

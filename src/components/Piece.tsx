@@ -3,12 +3,11 @@ import type {PieceInCustom} from "../logic/customCreationInit";
 import type {CustomCreationReducerPayload} from "../logic/customCreationReducer";
 import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {GameReducerPayload} from "../logic/gameReducer";
-import {getFirstRowLength} from "../logic/getFirstRowLength";
-import type {
-  Letter as LetterType,
-  PieceInGame,
-  CSSPropertiesWithVars,
-} from "../Types";
+import {
+  getFirstRowLength,
+  type Letter as LetterType,
+} from "@skedwards88/word_logic";
+import type {PieceInGame, CSSPropertiesWithVars} from "../Types";
 
 function Letter({
   pieceID,

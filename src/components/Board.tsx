@@ -19,7 +19,7 @@ import type {CustomCreationReducerPayload} from "../logic/customCreationReducer"
 import type {DailyReducerPayload} from "../logic/dailyReducer";
 import type {AdventureReducerPayload} from "../logic/adventure";
 import {getStringsFromPieces} from "../logic/getStringsFromPieces";
-import {getFirstRowLength} from "../logic/getFirstRowLength";
+import {getFirstRowLength} from "@skedwards88/word_logic";
 
 function isPieceInGame(
   piece: PieceInGame | PieceInCustom,

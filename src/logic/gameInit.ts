@@ -20,7 +20,7 @@ import {
   guardGameStateDaily,
   guardGameStateRandom,
 } from "./gameStateValidators";
-import {accessIndexSafely} from "./accessIndexSafely";
+import {accessIndexSafely} from "@skedwards88/word_logic";
 
 type BaseArgs = {
   seed: string;

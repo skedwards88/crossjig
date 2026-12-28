@@ -8,7 +8,7 @@ import {
 } from "@skedwards88/word_lists";
 import type {LetterOrEmpty} from "../Types";
 import type seedrandom from "seedrandom";
-import {accessIndexSafely} from "./accessIndexSafely";
+import {accessIndexSafely} from "@skedwards88/word_logic";
 
 function removeWordThatMatches(
   pattern: string,
